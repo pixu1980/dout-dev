@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>dout.dev — Latest Posts</title>
     <link>https://dout.dev/</link>
-    <description>Vanilla-first static blog with WCAG 2.2 AAA accessibility</description>
-    <lastBuildDate>Tue, 09 Sep 2025 08:29:13 GMT</lastBuildDate>
+    <description>Vanilla-first static blog with WCAG 2.2 AA accessibility</description>
+    <atom:link href="https://dout.dev/feed.rss" rel="self" type="application/rss+xml" />
+    <language>en</language>
+    <lastBuildDate>Mon, 20 Apr 2026 11:44:22 GMT</lastBuildDate>
+    <item>
+      <title>How I Built dout.dev</title>
+      <link>https://dout.dev/posts/2026-04-04-how-i-built-dout-dev.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-04-04-how-i-built-dout-dev.html</guid>
+      <pubDate>Sat, 04 Apr 2026 00:00:00 GMT</pubDate>
+      <description>The Goal: an editorial blog without runtime ballast</description>
+    </item>
     <item>
       <title>Welcome to dout.dev 2.0</title>
       <link>https://dout.dev/posts/2025-08-15-welcome-to-dout-dev-2.html</link>
@@ -17,7 +26,7 @@
       <link>https://dout.dev/posts/2024-12-27-m4-template-test.html</link>
       <guid isPermaLink="true">https://dout.dev/posts/2024-12-27-m4-template-test.html</guid>
       <pubDate>Fri, 27 Dec 2024 10:00:00 GMT</pubDate>
-      <description>Questo è un post di test per verificare tutte le funzionalità implementate nel M4 Post Page.</description>
+      <description>Questo è un post di test per verificare tutte le funzionalità implementate nel M4 - Post Page.</description>
     </item>
     <item>
       <title>Introducing CSS Grid - The Future of Web Layout 🎨</title>
@@ -31,14 +40,14 @@
       <link>https://dout.dev/posts/2024-05-19-a11y-by-design.html</link>
       <guid isPermaLink="true">https://dout.dev/posts/2024-05-19-a11y-by-design.html</guid>
       <pubDate>Sun, 19 May 2024 00:41:22 GMT</pubDate>
-      <description>We live in an era where technology permeates every aspect of our daily lives. However, not everyone can benefit equally from these advancements. This is where Accessibility by Des</description>
+      <description>We live in an era where technology permeates every aspect of our daily lives. However, not everyone can benefit equally from these advancements. This is where Accessibility by Desi</description>
     </item>
     <item>
       <title>Say hello to 2023 🎉</title>
       <link>https://dout.dev/posts/2023-01-01-say-hello-2023.html</link>
       <guid isPermaLink="true">https://dout.dev/posts/2023-01-01-say-hello-2023.html</guid>
       <pubDate>Sun, 01 Jan 2023 14:41:22 GMT</pubDate>
-      <description>!example alt text../assets/images/20220225youcanexpresstagstoday.jpg &apos;example Title&apos;</description>
+      <description>addEventListener(&apos;DOMContentLoaded&apos;, (e) =&gt; { console.log(e); }); anotherFunctionCallGoesHere({}, () =&gt; { selectOther(); });</description>
     </item>
     <item>
       <title>Concerning…</title>
@@ -59,7 +68,7 @@
       <link>https://dout.dev/posts/2022-03-22-building-dout-dev-blog-part-2.html</link>
       <guid isPermaLink="true">https://dout.dev/posts/2022-03-22-building-dout-dev-blog-part-2.html</guid>
       <pubDate>Tue, 22 Mar 2022 00:00:00 GMT</pubDate>
-      <description>Building dout.dev blog Part II</description>
+      <description>Building dout.dev blog - Part II</description>
     </item>
     <item>
       <title>Building dout.dev blog</title>
@@ -73,21 +82,21 @@
       <link>https://dout.dev/posts/2022-03-18-css-properties-hierarchy.html</link>
       <guid isPermaLink="true">https://dout.dev/posts/2022-03-18-css-properties-hierarchy.html</guid>
       <pubDate>Fri, 18 Mar 2022 00:00:00 GMT</pubDate>
-      <description>css :root { borderradius: 5px; }</description>
+      <description>:root { --border-radius: 5px; } .element { /* css custom properties */ --var--example: 1; ​ /* position */ position: absolute; inset: 0; /* top, right, bottom, left */ z-index: 1; </description>
     </item>
     <item>
       <title>Testing CodePen</title>
       <link>https://dout.dev/posts/2022-03-16-test-codepen.html</link>
       <guid isPermaLink="true">https://dout.dev/posts/2022-03-16-test-codepen.html</guid>
       <pubDate>Wed, 16 Mar 2022 00:00:00 GMT</pubDate>
-      <description>&lt;iframe height=&quot;521&quot; style=&quot;width: 100%; minheight: 30rem&quot; scrolling=&quot;no&quot; title=&quot;Pure CSS Slider using ScrollSnap&quot; src=&quot;https://codepen.io/blackmirror1980/embed/aPRXzv?height=521&amp;</description>
+      <description>See the Pen &lt;a href=&apos;https://codepen.io/blackmirror1980/pen/aPRXzv&apos;&gt;Pure CSS Slider using Scroll-Snap&lt;/a&gt; by blackmirror1980 (&lt;a href=&apos;https://codepen.io/blackmirror1980&apos;&gt;@blackmir</description>
     </item>
     <item>
       <title>You can edit CSS</title>
       <link>https://dout.dev/posts/2022-03-12-you-can-edit-css.html</link>
       <guid isPermaLink="true">https://dout.dev/posts/2022-03-12-you-can-edit-css.html</guid>
       <pubDate>Sat, 12 Mar 2022 00:00:00 GMT</pubDate>
-      <description>You can edit CSShttps://codepen.io/davatron5000/pen/mddmRJe</description>
+      <description>You can edit CSS</description>
     </item>
     <item>
       <title>Marked - Markdown Parser</title>
@@ -108,21 +117,20 @@
       <link>https://dout.dev/posts/2022-02-25-you-can-express-tags-today.html</link>
       <guid isPermaLink="true">https://dout.dev/posts/2022-02-25-you-can-express-tags-today.html</guid>
       <pubDate>Fri, 25 Feb 2022 00:00:00 GMT</pubDate>
-      <description>HTML6 is coming, we know it very well, &apos;cause we&apos;re strongly waiting for features like described herehttps://www.htmlgoodies.com/guides/expectednewfeaturesinhtml6/ &apos;Expected new f</description>
+      <description>HTML6 is coming, we know it very well, &apos;cause we&apos;re strongly waiting for features like described here.</description>
     </item>
     <item>
       <title>Say hello to 2022 🎉</title>
       <link>https://dout.dev/posts/2022-01-01-say-hello-2022.html</link>
       <guid isPermaLink="true">https://dout.dev/posts/2022-01-01-say-hello-2022.html</guid>
       <pubDate>Sat, 01 Jan 2022 14:41:22 GMT</pubDate>
-      <description>!example alt text../assets/images/20220225youcanexpresstagstoday.jpg &apos;example Title&apos;</description>
     </item>
     <item>
       <title>A NEW post with a NEW cover image</title>
       <link>https://dout.dev/posts/2021-03-08-a-new-post-with-a-new-cover.html</link>
       <guid isPermaLink="true">https://dout.dev/posts/2021-03-08-a-new-post-with-a-new-cover.html</guid>
       <pubDate>Mon, 08 Mar 2021 00:00:00 GMT</pubDate>
-      <description>Readability, however, is emphasized above all else. A Markdownformatted document should be publishable asis, as plain text, without looking like it&apos;s been marked up with tags or f</description>
+      <description>Readability, however, is emphasized above all else. A Markdown-formatted document should be publishable as-is, as plain text, without looking like it&apos;s been marked up with tags or</description>
     </item>
     <item>
       <title>Testing CodePen</title>
@@ -137,13 +145,6 @@
       <guid isPermaLink="true">https://dout.dev/posts/2021-03-05-gradient-borders.html</guid>
       <pubDate>Fri, 05 Mar 2021 00:00:00 GMT</pubDate>
       <description>GRADIENT BORDERS</description>
-    </item>
-    <item>
-      <title>Say Hello to Gridsome NEW</title>
-      <link>https://dout.dev/posts/2021-03-01-say-hello-to-gridsome-new.html</link>
-      <guid isPermaLink="true">https://dout.dev/posts/2021-03-01-say-hello-to-gridsome-new.html</guid>
-      <pubDate>Mon, 01 Mar 2021 00:00:00 GMT</pubDate>
-      <description>Well.... that&apos;s all</description>
     </item>
   </channel>
 </rss>
