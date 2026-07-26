@@ -1,7 +1,7 @@
 ---
 title: 'Accessibility by Design (Not by Audit, Not by Checklist, by Design)'
 date: '2026-07-25'
-published: false
+published: true
 tags: ['accessibility', 'design', 'responsive-design']
 series: ['How I made it', 'Accessibility']
 description: 'The Importance of Accessibility by Design: Inclusivity, Responsiveness, Usability, and Marketing. No, it is not an afterthought.'

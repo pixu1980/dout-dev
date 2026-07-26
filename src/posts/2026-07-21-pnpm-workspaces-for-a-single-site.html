@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)</title>
+    <meta name="theme-color" content="#ff6b3d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="The question I keep getting" />
+    <meta name="author" content='Emiliano "pixu1980" Pisu' />
+    <meta name="robots" content="index,follow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; style-src 'self' 'unsafe-inline'; connect-src 'self' https://giscus.app; frame-src https://giscus.app https://codepen.io"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="dout:analytics-endpoint" content="" />
+    <meta name="dout:analytics-dashboard" content="/privacy.html" />
+    <link rel="canonical" href="https://dout.dev/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html" />
+    <meta property="og:site_name" content="dout.dev" />
+    <meta property="og:locale" content="en-US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="dout.dev" href="/feed.rss" />
+    <link rel="alternate" type="application/feed+json" title="dout.dev JSON Feed" href="/feed.json" />
+    <script>
+      document.documentElement.dataset.userPreferences = 'ready';
+      if (location.protocol === 'file:') {
+        document.documentElement.dataset.previewMode = 'file';
+      }
+
+      (function () {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) return;
+
+        function updateThemeColor() {
+          var root = document.documentElement;
+          var scheme = root.getAttribute('data-color-scheme') || '';
+          var isDark = scheme === 'dark' || (!scheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var h = root.style.getPropertyValue('--dout--accent-h').trim() || '16';
+          var s = root.style.getPropertyValue('--dout--accent-s').trim() || '95%';
+          var l = isDark ? '22%' : '58%';
+          meta.content = 'hsl(' + h + ', ' + s + ', ' + l + ')';
+        }
+
+        updateThemeColor();
+
+        var observer = new MutationObserver(function () {
+          updateThemeColor();
+        });
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-color-scheme', 'style'],
+        });
+
+        var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mediaQuery.addEventListener) {
+          mediaQuery.addEventListener('change', updateThemeColor);
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --dout--file-preview-border: #d9a441;
+        --dout--file-preview-bg: #fff3cd;
+        --dout--file-preview-text: #5c3b00;
+      }
+
+      [data-file-preview-warning] {
+        display: none;
+        margin: 0;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--dout--file-preview-border);
+        background: var(--dout--file-preview-bg);
+        color: var(--dout--file-preview-text);
+        font:
+          600 0.95rem/1.4 'Avenir Next',
+          'Segoe UI Variable Text',
+          'Helvetica Neue',
+          sans-serif;
+      }
+
+      html[data-preview-mode='file'] [data-file-preview-warning] {
+        display: block;
+      }
+
+      [data-file-preview-warning] code {
+        font:
+          700 0.92em/1.2 'SFMono-Regular',
+          'SF Mono',
+          'Consolas',
+          'Liberation Mono',
+          monospace;
+      }
+    </style>
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)" />
+    <meta property="og:description" content="The question I keep getting" />
+    <meta property="og:url" content="https://dout.dev/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html" />
+    <meta
+      property="og:image"
+      content="https://dout.dev/assets/og/posts/2026-07-21-pnpm-workspaces-for-a-single-site.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Preview image for pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="article:published_time" content="2026-07-21T00:00:00.000Z" />
+    <meta property="article:modified_time" content="2026-07-21T00:00:00.000Z" />
+    <meta property="article:author" content='Emiliano "pixu1980" Pisu' />
+    <meta name="twitter:title" content="pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)" />
+    <meta name="twitter:description" content="The question I keep getting" />
+    <meta
+      name="twitter:image"
+      content="https://dout.dev/assets/og/posts/2026-07-21-pnpm-workspaces-for-a-single-site.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Preview image for pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)",
+        "description": "The question I keep getting",
+        "datePublished": "2026-07-21T00:00:00.000Z",
+        "dateModified": "2026-07-21T00:00:00.000Z",
+        "author": {
+          "@type": "Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://dout.dev/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html"
+        },
+        "image": ["https://dout.dev/assets/og/posts/2026-07-21-pnpm-workspaces-for-a-single-site.png"],
+        "keywords": "workspace, package, pnpm, packages, one, repo, have, root, monorepo, workspaces, single, site"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dout.dev" },
+          { "@type": "ListItem", "position": 2, "name": "Archive", "item": "https://dout.dev/archive.html" },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)",
+            "item": "https://dout.dev/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="stylesheet" href="/styles/index.css" />
+    <script type="module" src="/scripts/user-preferences-bootstrap.js"></script>
+  </head>
+  <body data-site-shell="">
+    <p data-file-preview-warning="" role="alert">
+      This page was opened from <code>file://</code>. Chromium blocks the local CSS and JS for this site in that mode.
+      Preview it over HTTP with <code>pnpm dev</code> or <code>pnpm preview</code>.
+    </p>
+    <a data-skip-link="" href="#main">Skip to main content</a>
+    <div id="page-announcer" data-visually-hidden="" aria-live="polite" aria-atomic="true"></div>
+    <header role="banner" data-site-header="">
+      <div data-container="" data-header-bar="">
+        <a data-brand="" href="/">
+          <span data-brand-mark="">dout.dev</span>
+          <span data-brand-tag="">Frontend notes, design systems, and the sharp edges of shipping.</span>
+        </a>
+        <nav id="mainmenu" data-main-nav="" aria-label="Main">
+          <ul data-main-links="" role="list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/archive.html">Archive</a></li>
+            <li><a href="/search.html">Search</a></li>
+            <li><a href="/about.html">About</a></li>
+          </ul>
+        </nav>
+        <div data-header-actions="">
+          <color-scheme-switcher></color-scheme-switcher>
+          <display-preferences-popover></display-preferences-popover>
+          <button data-menu-toggle="" aria-controls="mainmenu" aria-expanded="false" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path
+                d="M2.5 5h15M2.5 10h15M2.5 15h15"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main data-site-main="" id="main" tabindex="-1" aria-label="Main content">
+      <article data-post-layout="" itemscope="" itemtype="https://schema.org/BlogPosting">
+        <header data-post-hero="" data-reveal="">
+          <p data-eyebrow="">Article</p>
+          <p data-post-meta="">
+            <time datetime="2026-07-21" itemprop="datePublished"> July 21, 2026 </time>
+            <span data-post-divider="">/</span>
+            <a href="/archive.html">Archive</a>
+
+            <span data-post-divider="">/</span>
+            <span itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+              <a href="https://pixu.dev" itemprop="url" rel="author"
+                ><span itemprop="name">Emiliano "pixu1980" Pisu</span></a
+              >
+            </span>
+          </p>
+          <h1 itemprop="headline" tabindex="0">
+            pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)
+          </h1>
+
+          <p data-post-description="">The question I keep getting</p>
+
+          <ul data-tag-list="" aria-label="Tags">
+            <li><a data-tag="" href="/tags/tooling.html">tooling</a></li>
+
+            <li><a data-tag="" href="/tags/architecture.html">architecture</a></li>
+          </ul>
+
+          <figure data-post-cover="">
+            <img
+              src="/assets/og/posts/2026-07-21-pnpm-workspaces-for-a-single-site-card.png"
+              alt="pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)"
+              fetchpriority="high"
+              decoding="async"
+              width="1200"
+              height="900"
+            />
+          </figure>
+        </header>
+
+        <section data-post-shell="" role="region">
+          <h2 data-visually-hidden="">Article content</h2>
+
+          <section data-prose="" itemprop="articleBody">
+            <h2 id="the-question-i-keep-getting" tabindex="0" data-toc-anchor="true">The question I keep getting</h2>
+            <p>"Your repo has <code>pnpm-workspace.yaml</code>. Why? It is one site."</p>
+            <p>
+              Fair question. A workspace implies multiple packages that share tooling. A single site does not have
+              multiple packages. On the face of it, <code>pnpm-workspace.yaml</code> in a single-site repo is overkill.
+              Sometimes it is. On dout.dev it is not, and this post is the reasoning.
+            </p>
+            <h2 id="what-a-workspace-actually-costs" tabindex="0" data-toc-anchor="true">
+              What a workspace actually costs
+            </h2>
+            <p>Turning a repo into a pnpm workspace adds:</p>
+            <ul>
+              <li data-reveal="">One file, <code>pnpm-workspace.yaml</code>, with the packages glob.</li>
+              <li data-reveal="">
+                The <code>workspace:</code> protocol for internal package references, if you use it.
+              </li>
+              <li data-reveal="">
+                A mental model where <code>node_modules</code> is hoisted at the workspace root, with per-package
+                exceptions.
+              </li>
+            </ul>
+            <p>
+              That is all. No different commands. No different build time. The incremental cost is almost zero if you
+              stop there.
+            </p>
+            <h2 id="what-it-lets-you-do-later" tabindex="0" data-toc-anchor="true">What it lets you do later</h2>
+            <p>Three things, each of which I expected to eventually need on dout.dev.</p>
+            <p>
+              <strong>Extract a package.</strong> If the template engine, the CMS, or the syntax highlighter becomes
+              useful outside this repo, it moves into <code>packages/pix-template-engine/</code> without restructuring
+              anything. The workspace already knows how to build and test sub-packages.
+            </p>
+            <p>
+              <strong>Share dev tooling across packages.</strong> Biome config, Prettier config, TypeScript config,
+              Playwright config - any of these can live at the root and be inherited by packages. A workspace makes this
+              natural.
+            </p>
+            <p>
+              <strong>Run scripts across the graph.</strong> <code>pnpm -r test</code>, <code>pnpm -r build</code>,
+              <code>pnpm -r lint</code>. If there are multiple packages, you get parallel execution and topological
+              ordering for free.
+            </p>
+            <p>
+              None of these is free-as-in-beer to retrofit. Adding a workspace to an established single-package repo
+              means moving files, updating imports, reshuffling <code>package.json</code> entries, and fixing a week of
+              small breakages. Starting with a workspace costs nothing and avoids that migration.
+            </p>
+            <h2 id="when-i-would-skip-it" tabindex="0" data-toc-anchor="true">When I would skip it</h2>
+            <p>
+              On a throwaway project that will never be more than one package: skip it. On a learning project where the
+              workspace concept itself is a distraction: skip it. The workspace is a bet on future-you wanting to
+              extract something; if that bet is clearly wrong, do not place it.
+            </p>
+            <h2 id="the-actual-file" tabindex="0" data-toc-anchor="true">The actual file</h2>
+            <pre is="pix-highlighter" data-lang="yaml"><code>packages:
+  - '.'</code></pre>
+            <p>
+              That is it. The root itself is the one package in the workspace. Adding more later is a one-line change.
+            </p>
+            <p>
+              Compare to the alternative where the repo grows a second package and you have to migrate on the spot. The
+              migration is mechanical, not hard, but every "mechanical" task on a side project is a chance to stall. I
+              prefer the inert one-line file.
+            </p>
+            <h2 id="the-hoisting-detail" tabindex="0" data-toc-anchor="true">The hoisting detail</h2>
+            <p>pnpm workspaces hoist shared dependencies to the root <code>node_modules</code>. That means:</p>
+            <ul>
+              <li data-reveal="">
+                Packages resolve common dependencies from the root, which reduces duplication and disk usage.
+              </li>
+              <li data-reveal="">Per-package versions are respected when they differ.</li>
+              <li data-reveal=""><code>node_modules/.bin</code> at the root contains the CLIs from any package.</li>
+            </ul>
+            <p>
+              The hoisting is usually invisible and always correct. The one case where it is not invisible is when a
+              tool reads <code>node_modules</code> directly and makes assumptions - older tools occasionally get
+              confused. I have not hit this on dout.dev, but it is the reason some projects still prefer yarn 1 or npm
+              with explicit workspaces.
+            </p>
+            <h2 id="per-package-package-json" tabindex="0" data-toc-anchor="true">
+              Per-package <code>package.json</code>?
+            </h2>
+            <p>
+              Currently there is only the root <code>package.json</code>. If I extracted the template engine into
+              <code>packages/pix-template-engine/</code>, it would have its own <code>package.json</code> with
+              <code>name</code>, <code>version</code>, <code>exports</code>, and dependencies declared there. The main
+              repo would reference it as <code>"pix-template-engine": "workspace:*"</code>.
+            </p>
+            <p>
+              The <code>workspace:*</code> protocol means "use the current version in the workspace, whatever that is."
+              It is the feature that makes local development across packages painless - you do not
+              <code>npm link</code>, you do not publish to a test registry. You just work across the tree.
+            </p>
+            <h2 id="monorepo-vs-workspace" tabindex="0" data-toc-anchor="true">Monorepo vs workspace</h2>
+            <p>
+              These terms get conflated. A monorepo is a repository that contains multiple projects. A workspace is a
+              package-manager feature that supports monorepos. You can have a monorepo without workspaces (you can have
+              a monorepo without any package manager conventions at all, like the Linux kernel). You cannot really have
+              workspaces without a monorepo - it would be pointless.
+            </p>
+            <p>
+              For dout.dev, I currently have a monorepo-of-one, with workspace tooling ready for the day it becomes a
+              monorepo-of-several.
+            </p>
+            <h2 id="the-takeaway" tabindex="0" data-toc-anchor="true">The takeaway</h2>
+            <p>
+              A pnpm workspace on a single-site repo is cheap insurance. It costs nothing today and avoids a migration
+              tomorrow. On a throwaway project, skip it. On a project you expect to live for years, the one-line
+              <code>pnpm-workspace.yaml</code> is worth adding upfront.
+            </p>
+            <h2 id="references" tabindex="0" data-toc-anchor="true">References</h2>
+            <ul>
+              <li data-reveal="">
+                <a
+                  href="https://pnpm.io/workspaces?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >pnpm workspaces</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://pnpm.io/workspaces?from=dout.dev#workspace-protocol-workspace"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >The <code>workspace:</code> protocol</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://monorepo.tools/?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >Monorepo tooling comparison - monorepo.tools</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://nx.dev/?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >Nx</a
+                >
+                - if the workspace grows beyond pnpm-native capabilities
+              </li>
+            </ul>
+          </section>
+        </section>
+
+        <aside data-post-sidebar="" role="complementary">
+          <nav data-post-toc="">
+            <h2>TOC</h2>
+            <ol data-post-toc-list="">
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-question-i-keep-getting"
+                  >The question I keep getting</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#what-a-workspace-actually-costs"
+                  >What a workspace actually costs</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#what-it-lets-you-do-later">What it lets you do later</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#when-i-would-skip-it">When I would skip it</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-actual-file">The actual file</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-hoisting-detail">The hoisting detail</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#per-package-package-json">Per-package package.json?</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#monorepo-vs-workspace">Monorepo vs workspace</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-takeaway">The takeaway</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#references">References</a>
+              </li>
+            </ol>
+          </nav>
+        </aside>
+
+        <section data-comments-shell="" data-reveal="">
+          <header data-section-heading="">
+            <p data-eyebrow="">Discussion</p>
+            <h2>Comments live in GitHub Discussions</h2>
+          </header>
+          <p data-comments-note="">Each thread is keyed to the source markdown entry for this post.</p>
+          <script
+            src="https://giscus.app/client.js"
+            data-repo="pixu1980/dout-dev"
+            data-repo-id="MDEwOlJlcG9zaXRvcnkzNDU3NDQ3MDU="
+            data-category="General"
+            data-category-id="DIC_kwDOFJulQc4CjlkE"
+            data-mapping="url"
+            data-term="data/posts/2026-07-21-pnpm-workspaces-for-a-single-site.md"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="1"
+            data-input-position="top"
+            data-theme="dark"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async=""
+          ></script>
+        </section>
+
+        <nav data-series-navigation="" aria-label="Series navigation">
+          <section data-series-navigation-group="">
+            <p data-eyebrow="" data-muted="">Series</p>
+            <h2>In this series: How I made it</h2>
+            <ol data-series-navigation-links="">
+              <li>
+                <a href="/posts/2026-04-04-how-i-built-dout-dev.html" aria-current="false" data-reveal=""
+                  >How I Built dout.dev (and why I did not use a framework like a normal person)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-07-cms-and-markdown-processing.html" aria-current="false" data-reveal=""
+                  >CMS and Markdown Processing (Or: How I Learned to Stop Worrying and Love the Flat File)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-11-rebuilding-dout-dev-with-ai-copilot.html" aria-current="false" data-reveal=""
+                  >Rebuilding dout.dev With an AI Copilot: Less Boilerplate, Same Amount of Existential Dread</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-14-why-no-astro-eleventy-next.html" aria-current="false" data-reveal=""
+                  >Why I Skipped Astro, Eleventy and Next.js (And Built My Own SSG Like a Goddamn Caveman)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-18-custom-ssg-pipeline.html" aria-current="false" data-reveal=""
+                  >Custom SSG Pipeline: From Markdown to Static HTML (Without Losing Your Mind)</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="/posts/2026-04-21-template-engine-and-template-structure.html"
+                  aria-current="false"
+                  data-reveal=""
+                  >Template Engine and Template Structure (Or: Why I Didn't Use Handlebars Like a Normal Person)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-25-archives-tags-months-series.html" aria-current="false" data-reveal=""
+                  >Archives, Tags, Months, and Series (Or: How I Learned to Stop Worrying and Love Pagination)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-28-progressive-enhancement-as-contract.html" aria-current="false" data-reveal=""
+                  >Progressive Enhancement as Contract (Yes, It Works Without JS. No, I'm Not Kidding.)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-02-design-tokens-before-pages.html" aria-current="false" data-reveal=""
+                  >Design Tokens Before Pages (Yes, I Wrote the CSS Before the First Line of HTML)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-05-build-assets-pipeline.html" aria-current="false" data-reveal=""
+                  >Build Assets Pipeline (Or: How I Turned a Simple Blog Into an Image Processing Factory)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-09-feeds-and-sitemaps-at-build-time.html" aria-current="false" data-reveal=""
+                  >Feeds and Sitemaps at Build Time (RSS Is Dead, Long Live RSS. Also JSON Feed.)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-12-og-images-at-build-time.html" aria-current="false" data-reveal=""
+                  >OG Images at Build Time (Or: How I Stopped Worrying and Learned to Love Sharp)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-16-seo-metadata-without-rituals.html" aria-current="false" data-reveal=""
+                  >SEO Metadata Without Rituals (Or: I Read 47 SEO Blog Posts So You Don't Have To)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-19-quality-gate-lint-format-verify.html" aria-current="false" data-reveal=""
+                  >Quality Gate: Linting, Formatting, and Verify (Or: How I Stopped Shipping Broken HTML)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-23-ci-cd-around-github-pages.html" aria-current="false" data-reveal=""
+                  >CI/CD Around GitHub Pages (Or: How I Got Deploy Previews Without Paying Netlify)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-26-vibe-coding-with-rigor.html" aria-current="false" data-reveal=""
+                  >Vibe Coding With Rigor (Or: How to Use AI Without Your Codebase Turning Into a Dumpster Fire)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-30-modern-css-is-enough.html" aria-current="false" data-reveal=""
+                  >Modern CSS Is Enough (Container Queries, Nesting, `:has()` - No Framework Required)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-02-wcag-22-aa-without-aria-spam.html" aria-current="false" data-reveal=""
+                  >WCAG 2.2 AA Without ARIA-Spam (Landmarks, Heading Order, Skip-Links - That's 80% of It)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-06-how-pixhighlighter-is-built.html" aria-current="false" data-reveal=""
+                  >How PixHighlighter Is Built (Or: I Wrote a Syntax Highlighter Because Prism Was Too Bloaty)</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="/posts/2026-06-09-why-display-preferences-popover-exists.html"
+                  aria-current="false"
+                  data-reveal=""
+                  >Why DisplayPreferencesPopover Exists (Accessibility Is Not a Checklist, It's User Preferences)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-16-client-side-search-static-dataset.html" aria-current="false" data-reveal=""
+                  >Client-Side Search on a Static Dataset (No Server, No Algolia, No Bullshit)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-23-custom-element-syntax-highlight.html" aria-current="false" data-reveal=""
+                  >A Custom Element for Syntax Highlight: Why I Wrote `pix-highlighter`</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-27-accessible-scrollspy-outline.html" aria-current="false" data-reveal=""
+                  >Accessible Scrollspy and Outline Without contenteditable (Yes, It Can Be Done)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-30-honest-lazy-loading.html" aria-current="false" data-reveal=""
+                  >Honest Lazy Loading: IntersectionObserver vs Native loading=lazy (The Real Difference)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-04-pragmatic-service-worker.html" aria-current="false" data-reveal=""
+                  >A Pragmatic Service Worker: Cache Strategy, Offline, No Abuse (80 Lines, No Drama)</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.html"
+                  aria-current="false"
+                  data-reveal=""
+                  >Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-11-strict-csp-self-hosted-fonts.html" aria-current="false" data-reveal=""
+                  >Strict CSP + Self-Hosted Fonts: unsafe-inline Is a Bad Friend (And I Will Die on This Hill)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-14-honest-focus-traps-escape.html" aria-current="false" data-reveal=""
+                  >Honest Focus Traps and Escape: Keyboard-First Menus (Without Locking Users In)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-18-core-web-vitals-in-production.html" aria-current="false" data-reveal=""
+                  >Core Web Vitals in Production: LCP, CLS, INP on a Static Blog (Real Numbers, No Bullshit)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html" aria-current="page" data-reveal=""
+                  >pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends) (you are here)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-23-manual-a11y-audit.html" aria-current="false" data-reveal=""
+                  >Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-25-accessibility-by-design.html" aria-current="false" data-reveal=""
+                  >Accessibility by Design (Not by Audit, Not by Checklist, by Design)</a
+                >
+              </li>
+            </ol>
+          </section>
+        </nav>
+      </article>
+
+      <nav data-post-nav="" aria-label="Post navigation">
+        <a data-post-nav-card="" data-reveal="" rel="prev" href="/posts/2026-07-18-core-web-vitals-in-production.html">
+          <span data-post-nav-label="">Previous</span>
+          <strong>Core Web Vitals in Production: LCP, CLS, INP on a Static Blog (Real Numbers, No Bullshit)</strong>
+        </a>
+
+        <a data-post-nav-card="" data-reveal="" rel="next" href="/posts/2026-07-23-manual-a11y-audit.html">
+          <span data-post-nav-label="">Next</span>
+          <strong>Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)</strong>
+        </a>
+      </nav>
+    </main>
+
+    <footer role="contentinfo" data-site-footer="">
+      <div data-container="" data-footer-grid="">
+        <div data-footer-copy="">
+          <p data-footer-brand="">dout.dev</p>
+          <p>Independent writing about interfaces, systems, accessibility, and the texture of the modern web.</p>
+          <p>© 2026 dout.dev</p>
+        </div>
+        <nav data-footer-nav="" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/archive.html">Archive</a>
+          <a href="/search.html">Search</a>
+          <a href="/about.html">About</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/feed.rss">RSS</a>
+          <a href="/feed.json">JSON Feed</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="/scripts/main.js"></script>
+  </body>
+</html>

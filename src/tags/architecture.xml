@@ -6,7 +6,21 @@
     <description>RSS feed for posts tagged with architecture</description>
     <atom:link href="https://dout.dev/tags/architecture.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Sat, 04 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 21 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)</title>
+      <link>https://dout.dev/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The question I keep getting</description>
+    </item>
+    <item>
+      <title>Strict CSP + Self-Hosted Fonts: unsafe-inline Is a Bad Friend (And I Will Die on This Hill)</title>
+      <link>https://dout.dev/posts/2026-07-11-strict-csp-self-hosted-fonts.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-11-strict-csp-self-hosted-fonts.html</guid>
+      <pubDate>Sat, 11 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The claim</description>
+    </item>
     <item>
       <title>A Pragmatic Service Worker: Cache Strategy, Offline, No Abuse (80 Lines, No Drama)</title>
       <link>https://dout.dev/posts/2026-07-04-pragmatic-service-worker.html</link>

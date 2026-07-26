@@ -1,7 +1,7 @@
 ---
 title: 'Core Web Vitals in Production: LCP, CLS, INP on a Static Blog (Real Numbers, No Bullshit)'
 date: '2026-07-18'
-published: false
+published: true
 tags: ['performance', 'seo', 'vanilla-js']
 series: 'How I made it'
 description: 'How dout.dev measures and defends the three Core Web Vitals in production, what the numbers look like, and the specific engineering choices that made them achievable.'

@@ -6,7 +6,21 @@
     <description>RSS feed for posts tagged with vanilla-js</description>
     <atom:link href="https://dout.dev/tags/vanilla-js.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Sat, 04 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 18 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Core Web Vitals in Production: LCP, CLS, INP on a Static Blog (Real Numbers, No Bullshit)</title>
+      <link>https://dout.dev/posts/2026-07-18-core-web-vitals-in-production.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-18-core-web-vitals-in-production.html</guid>
+      <pubDate>Sat, 18 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The three numbers that matter</description>
+    </item>
+    <item>
+      <title>Honest Focus Traps and Escape: Keyboard-First Menus (Without Locking Users In)</title>
+      <link>https://dout.dev/posts/2026-07-14-honest-focus-traps-escape.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-14-honest-focus-traps-escape.html</guid>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The misconception</description>
+    </item>
     <item>
       <title>A Pragmatic Service Worker: Cache Strategy, Offline, No Abuse (80 Lines, No Drama)</title>
       <link>https://dout.dev/posts/2026-07-04-pragmatic-service-worker.html</link>

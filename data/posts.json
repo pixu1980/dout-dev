@@ -2696,7 +2696,7 @@
     "title": "Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch",
     "date": "2026-07-07T00:00:00.000Z",
     "dateString": "Tue Jul 07 2026",
-    "published": false,
+    "published": true,
     "tags": [
       {
         "key": "design-systems",
@@ -2800,7 +2800,7 @@
     "title": "Strict CSP + Self-Hosted Fonts: unsafe-inline Is a Bad Friend (And I Will Die on This Hill)",
     "date": "2026-07-11T00:00:00.000Z",
     "dateString": "Sat Jul 11 2026",
-    "published": false,
+    "published": true,
     "tags": [
       {
         "key": "security",
@@ -2909,7 +2909,7 @@
     "title": "Honest Focus Traps and Escape: Keyboard-First Menus (Without Locking Users In)",
     "date": "2026-07-14T00:00:00.000Z",
     "dateString": "Tue Jul 14 2026",
-    "published": false,
+    "published": true,
     "tags": [
       {
         "key": "accessibility",
@@ -2998,7 +2998,7 @@
     "title": "Core Web Vitals in Production: LCP, CLS, INP on a Static Blog (Real Numbers, No Bullshit)",
     "date": "2026-07-18T00:00:00.000Z",
     "dateString": "Sat Jul 18 2026",
-    "published": false,
+    "published": true,
     "tags": [
       {
         "key": "performance",
@@ -3092,7 +3092,7 @@
     "title": "pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)",
     "date": "2026-07-21T00:00:00.000Z",
     "dateString": "Tue Jul 21 2026",
-    "published": false,
+    "published": true,
     "tags": [
       {
         "key": "tooling",
@@ -3191,7 +3191,7 @@
     "title": "Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)",
     "date": "2026-07-23T00:00:00.000Z",
     "dateString": "Thu Jul 23 2026",
-    "published": false,
+    "published": true,
     "tags": [
       {
         "key": "accessibility",
@@ -3288,7 +3288,7 @@
     "title": "Accessibility by Design (Not by Audit, Not by Checklist, by Design)",
     "date": "2026-07-25T00:00:00.000Z",
     "dateString": "Sat Jul 25 2026",
-    "published": false,
+    "published": true,
     "tags": [
       {
         "key": "accessibility",

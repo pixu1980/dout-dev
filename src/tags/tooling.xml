@@ -6,7 +6,21 @@
     <description>RSS feed for posts tagged with tooling</description>
     <atom:link href="https://dout.dev/tags/tooling.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Sat, 20 Jun 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 23 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)</title>
+      <link>https://dout.dev/posts/2026-07-23-manual-a11y-audit.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-23-manual-a11y-audit.html</guid>
+      <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The claim</description>
+    </item>
+    <item>
+      <title>pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)</title>
+      <link>https://dout.dev/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The question I keep getting</description>
+    </item>
     <item>
       <title>Pi and DeepSeek V4 Flash: The Daily Coding Loop That Costs Almost Nothing</title>
       <link>https://dout.dev/posts/2026-06-20-pi-dev-deepseek-v4-flash-daily-loop.html</link>

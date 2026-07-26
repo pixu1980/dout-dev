@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch</title>
+    <meta name="theme-color" content="#ff6b3d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="The feature, and the three traps" />
+    <meta name="author" content='Emiliano "pixu1980" Pisu' />
+    <meta name="robots" content="index,follow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; style-src 'self' 'unsafe-inline'; connect-src 'self' https://giscus.app; frame-src https://giscus.app https://codepen.io"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="dout:analytics-endpoint" content="" />
+    <meta name="dout:analytics-dashboard" content="/privacy.html" />
+    <link rel="canonical" href="https://dout.dev/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.html" />
+    <meta property="og:site_name" content="dout.dev" />
+    <meta property="og:locale" content="en-US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="dout.dev" href="/feed.rss" />
+    <link rel="alternate" type="application/feed+json" title="dout.dev JSON Feed" href="/feed.json" />
+    <script>
+      document.documentElement.dataset.userPreferences = 'ready';
+      if (location.protocol === 'file:') {
+        document.documentElement.dataset.previewMode = 'file';
+      }
+
+      (function () {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) return;
+
+        function updateThemeColor() {
+          var root = document.documentElement;
+          var scheme = root.getAttribute('data-color-scheme') || '';
+          var isDark = scheme === 'dark' || (!scheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var h = root.style.getPropertyValue('--dout--accent-h').trim() || '16';
+          var s = root.style.getPropertyValue('--dout--accent-s').trim() || '95%';
+          var l = isDark ? '22%' : '58%';
+          meta.content = 'hsl(' + h + ', ' + s + ', ' + l + ')';
+        }
+
+        updateThemeColor();
+
+        var observer = new MutationObserver(function () {
+          updateThemeColor();
+        });
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-color-scheme', 'style'],
+        });
+
+        var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mediaQuery.addEventListener) {
+          mediaQuery.addEventListener('change', updateThemeColor);
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --dout--file-preview-border: #d9a441;
+        --dout--file-preview-bg: #fff3cd;
+        --dout--file-preview-text: #5c3b00;
+      }
+
+      [data-file-preview-warning] {
+        display: none;
+        margin: 0;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--dout--file-preview-border);
+        background: var(--dout--file-preview-bg);
+        color: var(--dout--file-preview-text);
+        font:
+          600 0.95rem/1.4 'Avenir Next',
+          'Segoe UI Variable Text',
+          'Helvetica Neue',
+          sans-serif;
+      }
+
+      html[data-preview-mode='file'] [data-file-preview-warning] {
+        display: block;
+      }
+
+      [data-file-preview-warning] code {
+        font:
+          700 0.92em/1.2 'SFMono-Regular',
+          'SF Mono',
+          'Consolas',
+          'Liberation Mono',
+          monospace;
+      }
+    </style>
+
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch"
+    />
+    <meta property="og:description" content="The feature, and the three traps" />
+    <meta property="og:url" content="https://dout.dev/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.html" />
+    <meta
+      property="og:image"
+      content="https://dout.dev/assets/og/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Preview image for Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="article:published_time" content="2026-07-07T00:00:00.000Z" />
+    <meta property="article:modified_time" content="2026-07-07T00:00:00.000Z" />
+    <meta property="article:author" content='Emiliano "pixu1980" Pisu' />
+    <meta
+      name="twitter:title"
+      content="Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch"
+    />
+    <meta name="twitter:description" content="The feature, and the three traps" />
+    <meta
+      name="twitter:image"
+      content="https://dout.dev/assets/og/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Preview image for Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch",
+        "description": "The feature, and the three traps",
+        "datePublished": "2026-07-07T00:00:00.000Z",
+        "dateModified": "2026-07-07T00:00:00.000Z",
+        "author": {
+          "@type": "Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://dout.dev/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.html"
+        },
+        "image": ["https://dout.dev/assets/og/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.png"],
+        "keywords": "theme, color, dark, accent, light, css, scheme, auto, user, script, system, data"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dout.dev" },
+          { "@type": "ListItem", "position": 2, "name": "Archive", "item": "https://dout.dev/archive.html" },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch",
+            "item": "https://dout.dev/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.html"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="stylesheet" href="/styles/index.css" />
+    <script type="module" src="/scripts/user-preferences-bootstrap.js"></script>
+  </head>
+  <body data-site-shell="">
+    <p data-file-preview-warning="" role="alert">
+      This page was opened from <code>file://</code>. Chromium blocks the local CSS and JS for this site in that mode.
+      Preview it over HTTP with <code>pnpm dev</code> or <code>pnpm preview</code>.
+    </p>
+    <a data-skip-link="" href="#main">Skip to main content</a>
+    <div id="page-announcer" data-visually-hidden="" aria-live="polite" aria-atomic="true"></div>
+    <header role="banner" data-site-header="">
+      <div data-container="" data-header-bar="">
+        <a data-brand="" href="/">
+          <span data-brand-mark="">dout.dev</span>
+          <span data-brand-tag="">Frontend notes, design systems, and the sharp edges of shipping.</span>
+        </a>
+        <nav id="mainmenu" data-main-nav="" aria-label="Main">
+          <ul data-main-links="" role="list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/archive.html">Archive</a></li>
+            <li><a href="/search.html">Search</a></li>
+            <li><a href="/about.html">About</a></li>
+          </ul>
+        </nav>
+        <div data-header-actions="">
+          <color-scheme-switcher></color-scheme-switcher>
+          <display-preferences-popover></display-preferences-popover>
+          <button data-menu-toggle="" aria-controls="mainmenu" aria-expanded="false" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path
+                d="M2.5 5h15M2.5 10h15M2.5 15h15"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main data-site-main="" id="main" tabindex="-1" aria-label="Main content">
+      <article data-post-layout="" itemscope="" itemtype="https://schema.org/BlogPosting">
+        <header data-post-hero="" data-reveal="">
+          <p data-eyebrow="">Article</p>
+          <p data-post-meta="">
+            <time datetime="2026-07-07" itemprop="datePublished"> July 7, 2026 </time>
+            <span data-post-divider="">/</span>
+            <a href="/archive.html">Archive</a>
+
+            <span data-post-divider="">/</span>
+            <span itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+              <a href="https://pixu.dev" itemprop="url" rel="author"
+                ><span itemprop="name">Emiliano "pixu1980" Pisu</span></a
+              >
+            </span>
+          </p>
+          <h1 itemprop="headline" tabindex="0">
+            Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch
+          </h1>
+
+          <p data-post-description="">The feature, and the three traps</p>
+
+          <ul data-tag-list="" aria-label="Tags">
+            <li><a data-tag="" href="/tags/design-systems.html">design-systems</a></li>
+
+            <li><a data-tag="" href="/tags/css.html">css</a></li>
+
+            <li><a data-tag="" href="/tags/accessibility.html">accessibility</a></li>
+          </ul>
+
+          <figure data-post-cover="">
+            <img
+              src="/assets/og/posts/2026-07-07-dark-mode-accent-prefers-color-scheme-card.png"
+              alt="Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch"
+              fetchpriority="high"
+              decoding="async"
+              width="1200"
+              height="900"
+            />
+          </figure>
+        </header>
+
+        <section data-post-shell="" role="region">
+          <h2 data-visually-hidden="">Article content</h2>
+
+          <section data-prose="" itemprop="articleBody">
+            <h2 id="the-feature-and-the-three-traps" tabindex="0" data-toc-anchor="true">
+              The feature, and the three traps
+            </h2>
+            <p>
+              A theme switcher looks simple. Light mode, dark mode, auto. Maybe an accent color. In practice it has
+              three common bugs I see in almost every implementation.
+            </p>
+            <ol>
+              <li data-reveal="">
+                <strong>Flash of wrong theme.</strong> The page loads in light, the script runs, the theme swaps to
+                dark. For a fraction of a second the user sees the wrong colors.
+              </li>
+              <li data-reveal="">
+                <strong>System preference ignored after a manual override.</strong> The user picks "dark," closes the
+                tab, comes back later. The site is still dark even though the user has since switched their OS to light.
+                That is correct. The inverse bug: user picked "auto," OS switches to dark, the site stays light because
+                the script does not listen for the change.
+              </li>
+              <li data-reveal="">
+                <strong>Preference lost on refresh.</strong> The theme was in memory, not persisted.
+              </li>
+            </ol>
+            <p>The switcher on dout.dev addresses each explicitly. The code is under 50 lines.</p>
+            <h2 id="the-token-architecture-it-relies-on" tabindex="0" data-toc-anchor="true">
+              The token architecture it relies on
+            </h2>
+            <p>
+              The switcher only works because the CSS is already token-driven. Every component reads semantic tokens;
+              semantic tokens are defined on <code>:root</code> and overridden per theme.
+            </p>
+            <pre is="pix-highlighter" data-lang="css"><code>:root {
+  --color-bg: var(--surface-1);
+  --color-fg: var(--text-primary);
+  --color-accent: #ff6b3d;
+}
+
+[data-color-scheme='light'] {
+  --color-bg: #fafafa;
+  --color-fg: #1a1a1a;
+}
+
+[data-color-scheme='dark'] {
+  --color-bg: #0b0b0f;
+  --color-fg: #e7e7ef;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-scheme]) {
+    --color-bg: #0b0b0f;
+    --color-fg: #e7e7ef;
+  }
+}</code></pre>
+            <p>The rules:</p>
+            <ul>
+              <li data-reveal="">
+                <code>:root</code> defines the defaults (the "auto" case without system preference).
+              </li>
+              <li data-reveal="">
+                <code>[data-color-scheme='light']</code> and <code>[data-color-scheme='dark']</code> override for
+                explicit choices.
+              </li>
+              <li data-reveal="">
+                The <code>@media (prefers-color-scheme: dark)</code> block kicks in only when no explicit
+                <code>data-color-scheme</code> is set - the <code>:not([data-color-scheme])</code> selector - so user
+                choice always wins over system preference.
+              </li>
+            </ul>
+            <h2 id="no-flash-of-wrong-theme" tabindex="0" data-toc-anchor="true">No flash of wrong theme</h2>
+            <p>
+              The browser must know the theme before it paints the first frame. That means the theme resolution happens
+              in an inline script in the <code>&lt;head&gt;</code>, before any CSS that depends on it.
+            </p>
+            <pre is="pix-highlighter" data-lang="html"><code>&lt;script&gt;
+  (function () {
+    try {
+      var stored = localStorage.getItem('color-scheme');
+      var stored_accent = localStorage.getItem('accent');
+      if (stored === 'light' || stored === 'dark') {
+        document.documentElement.dataset.colorScheme = stored;
+      }
+      if (stored_accent) {
+        document.body.dataset.accent = stored_accent;
+      }
+    } catch (_) {
+      /* localStorage unavailable */
+    }
+  })();
+&lt;&#x2F;script&gt;</code></pre>
+            <p>
+              This script is blocking and synchronous and that is exactly what you want. It runs before the body parses,
+              sets the attribute, and the initial CSS cascade applies the correct theme before paint.
+            </p>
+            <p>
+              If the user has never made a choice, no attribute is set, and the <code>prefers-color-scheme</code> media
+              query rules. That is the "auto" path.
+            </p>
+            <h2 id="the-toggle-button" tabindex="0" data-toc-anchor="true">The toggle button</h2>
+            <p>
+              The toggle is a button that cycles Auto → Dark → Light → Auto. The current state is mirrored to
+              <code>aria-pressed</code> or announced via text for screen readers.
+            </p>
+            <pre
+              is="pix-highlighter"
+              data-lang="html"
+            ><code>&lt;button class="theme-toggle" aria-label="Change theme"&gt;
+  &lt;span class="theme-toggle__label"&gt;Auto&lt;&#x2F;span&gt;
+&lt;&#x2F;button&gt;</code></pre>
+            <pre is="pix-highlighter" data-lang="js"><code>const toggle = document.querySelector('.theme-toggle');
+const label = toggle.querySelector('.theme-toggle__label');
+const order = [null, 'dark', 'light'];
+
+function setTheme(value) {
+  if (value === null) {
+    delete document.documentElement.dataset.colorScheme;
+    localStorage.removeItem('color-scheme');
+    label.textContent = 'Auto';
+  } else {
+    document.documentElement.dataset.colorScheme = value;
+    localStorage.setItem('color-scheme', value);
+    label.textContent = value === 'dark' ? 'Dark' : 'Light';
+  }
+}
+
+toggle.addEventListener('click', () =&gt; {
+  const current = document.documentElement.dataset.colorScheme ?? null;
+  const next = order[(order.indexOf(current) + 1) % order.length];
+  setTheme(next);
+});
+
+const currentOnLoad = document.documentElement.dataset.colorScheme ?? null;
+label.textContent = currentOnLoad === null ? 'Auto' : currentOnLoad === 'dark' ? 'Dark' : 'Light';</code></pre>
+            <p>
+              The initial <code>label.textContent</code> assignment is subtle: on page load, the inline script has
+              already applied the theme, so we read back from the DOM to render the correct label.
+            </p>
+            <h2 id="listening-for-system-preference-changes" tabindex="0" data-toc-anchor="true">
+              Listening for system preference changes
+            </h2>
+            <p>
+              In "auto" mode, when the OS switches theme, the site should update live. The <code>matchMedia</code> API
+              emits change events:
+            </p>
+            <pre is="pix-highlighter" data-lang="js"><code>const media = matchMedia('(prefers-color-scheme: dark)');
+media.addEventListener('change', () =&gt; {
+  // The CSS handles the color change automatically via the media query.
+  // Nothing for us to do - the media query in CSS observes the same source.
+});</code></pre>
+            <p>
+              Actually, nothing for us to do. The CSS already responds to the system change; this event is only useful
+              if you want to mirror the state somewhere in the UI. If the toggle's label shows "Auto," the visible state
+              on screen updates naturally through CSS.
+            </p>
+            <h2 id="accent-color-picker" tabindex="0" data-toc-anchor="true">Accent color picker</h2>
+            <p>
+              Accent is orthogonal to light/dark. A user can pick a dark theme with a green accent or a light theme with
+              a violet accent. The primary accent is a separate attribute on <code>body</code>.
+            </p>
+            <pre is="pix-highlighter" data-lang="css"><code>body[data-accent='violet'] {
+  --color-accent: #8b5cf6;
+}
+body[data-accent='green'] {
+  --color-accent: #22c55e;
+}</code></pre>
+            <p>
+              The picker is a radio group or a row of swatches. Selection writes to <code>body[data-accent]</code> and
+              persists to <code>localStorage</code>.
+            </p>
+            <p>
+              The one detail that makes this land: the CSS <code>--color-accent</code> is referenced by derived tokens
+              (like <code>--color-accent-soft</code> via <code>color-mix()</code>), so the whole accent-tinted surface
+              updates in one paint.
+            </p>
+            <h2 id="syncing-the-giscus-theme" tabindex="0" data-toc-anchor="true">Syncing the Giscus theme</h2>
+            <p>
+              Giscus is an iframe, so its theme does not inherit from the parent page CSS. The page has to postMessage
+              the theme into the iframe whenever it changes.
+            </p>
+            <pre is="pix-highlighter" data-lang="js"><code>function syncGiscusTheme(theme) {
+  const frame = document.querySelector('iframe.giscus-frame');
+  if (!frame) return;
+  const giscusTheme = theme === 'dark' ? 'dark' : 'light';
+  frame.contentWindow?.postMessage({ giscus: { setConfig: { theme: giscusTheme } } }, 'https://giscus.app');
+}</code></pre>
+            <p>
+              A MutationObserver on <code>document.documentElement</code> watches for
+              <code>data-color-scheme</code> changes and calls <code>syncGiscusTheme</code>. That keeps comments
+              visually in sync with the rest of the page. Without this, switching from dark to light leaves the comments
+              in a contrast mismatch.
+            </p>
+            <h2 id="keyboard-focus-motion" tabindex="0" data-toc-anchor="true">Keyboard, focus, motion</h2>
+            <p>
+              The toggle is a real <code>&lt;button&gt;</code>, which means it is keyboard-focusable by default. Its
+              focus ring uses <code>:focus-visible</code>, and clicking it does not steal focus.
+            </p>
+            <p>
+              For users with <code>prefers-reduced-motion: reduce</code>, the accent color transition is disabled. That
+              is a two-line CSS rule:
+            </p>
+            <pre is="pix-highlighter" data-lang="css"><code>body {
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}</code></pre>
+            <h2 id="the-takeaway" tabindex="0" data-toc-anchor="true">The takeaway</h2>
+            <p>
+              A theme switcher that does not flash, respects the system, persists the user's choice, and syncs
+              third-party iframes is about 50 lines of code and one well-structured CSS layer. The trick is the inline
+              pre-paint script and the attribute-plus-media-query architecture. Neither requires a framework.
+            </p>
+            <h2 id="references" tabindex="0" data-toc-anchor="true">References</h2>
+            <ul>
+              <li data-reveal="">
+                <a
+                  href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  ><code>prefers-color-scheme</code> - MDN</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  ><code>matchMedia</code> - MDN</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://web.dev/articles/color-scheme?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >Theme switcher without FART - web.dev</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://giscus.app/?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >Giscus customization API</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  ><code>color-mix()</code> - MDN</a
+                >
+              </li>
+            </ul>
+          </section>
+        </section>
+
+        <aside data-post-sidebar="" role="complementary">
+          <nav data-post-toc="">
+            <h2>TOC</h2>
+            <ol data-post-toc-list="">
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-feature-and-the-three-traps"
+                  >The feature, and the three traps</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-token-architecture-it-relies-on"
+                  >The token architecture it relies on</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#no-flash-of-wrong-theme">No flash of wrong theme</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-toggle-button">The toggle button</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#listening-for-system-preference-changes"
+                  >Listening for system preference changes</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#accent-color-picker">Accent color picker</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#syncing-the-giscus-theme">Syncing the Giscus theme</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#keyboard-focus-motion">Keyboard, focus, motion</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-takeaway">The takeaway</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#references">References</a>
+              </li>
+            </ol>
+          </nav>
+        </aside>
+
+        <section data-comments-shell="" data-reveal="">
+          <header data-section-heading="">
+            <p data-eyebrow="">Discussion</p>
+            <h2>Comments live in GitHub Discussions</h2>
+          </header>
+          <p data-comments-note="">Each thread is keyed to the source markdown entry for this post.</p>
+          <script
+            src="https://giscus.app/client.js"
+            data-repo="pixu1980/dout-dev"
+            data-repo-id="MDEwOlJlcG9zaXRvcnkzNDU3NDQ3MDU="
+            data-category="General"
+            data-category-id="DIC_kwDOFJulQc4CjlkE"
+            data-mapping="url"
+            data-term="data/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.md"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="1"
+            data-input-position="top"
+            data-theme="dark"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async=""
+          ></script>
+        </section>
+
+        <nav data-series-navigation="" aria-label="Series navigation">
+          <section data-series-navigation-group="">
+            <p data-eyebrow="" data-muted="">Series</p>
+            <h2>In this series: How I made it</h2>
+            <ol data-series-navigation-links="">
+              <li>
+                <a href="/posts/2026-04-04-how-i-built-dout-dev.html" aria-current="false" data-reveal=""
+                  >How I Built dout.dev (and why I did not use a framework like a normal person)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-07-cms-and-markdown-processing.html" aria-current="false" data-reveal=""
+                  >CMS and Markdown Processing (Or: How I Learned to Stop Worrying and Love the Flat File)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-11-rebuilding-dout-dev-with-ai-copilot.html" aria-current="false" data-reveal=""
+                  >Rebuilding dout.dev With an AI Copilot: Less Boilerplate, Same Amount of Existential Dread</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-14-why-no-astro-eleventy-next.html" aria-current="false" data-reveal=""
+                  >Why I Skipped Astro, Eleventy and Next.js (And Built My Own SSG Like a Goddamn Caveman)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-18-custom-ssg-pipeline.html" aria-current="false" data-reveal=""
+                  >Custom SSG Pipeline: From Markdown to Static HTML (Without Losing Your Mind)</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="/posts/2026-04-21-template-engine-and-template-structure.html"
+                  aria-current="false"
+                  data-reveal=""
+                  >Template Engine and Template Structure (Or: Why I Didn't Use Handlebars Like a Normal Person)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-25-archives-tags-months-series.html" aria-current="false" data-reveal=""
+                  >Archives, Tags, Months, and Series (Or: How I Learned to Stop Worrying and Love Pagination)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-28-progressive-enhancement-as-contract.html" aria-current="false" data-reveal=""
+                  >Progressive Enhancement as Contract (Yes, It Works Without JS. No, I'm Not Kidding.)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-02-design-tokens-before-pages.html" aria-current="false" data-reveal=""
+                  >Design Tokens Before Pages (Yes, I Wrote the CSS Before the First Line of HTML)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-05-build-assets-pipeline.html" aria-current="false" data-reveal=""
+                  >Build Assets Pipeline (Or: How I Turned a Simple Blog Into an Image Processing Factory)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-09-feeds-and-sitemaps-at-build-time.html" aria-current="false" data-reveal=""
+                  >Feeds and Sitemaps at Build Time (RSS Is Dead, Long Live RSS. Also JSON Feed.)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-12-og-images-at-build-time.html" aria-current="false" data-reveal=""
+                  >OG Images at Build Time (Or: How I Stopped Worrying and Learned to Love Sharp)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-16-seo-metadata-without-rituals.html" aria-current="false" data-reveal=""
+                  >SEO Metadata Without Rituals (Or: I Read 47 SEO Blog Posts So You Don't Have To)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-19-quality-gate-lint-format-verify.html" aria-current="false" data-reveal=""
+                  >Quality Gate: Linting, Formatting, and Verify (Or: How I Stopped Shipping Broken HTML)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-23-ci-cd-around-github-pages.html" aria-current="false" data-reveal=""
+                  >CI/CD Around GitHub Pages (Or: How I Got Deploy Previews Without Paying Netlify)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-26-vibe-coding-with-rigor.html" aria-current="false" data-reveal=""
+                  >Vibe Coding With Rigor (Or: How to Use AI Without Your Codebase Turning Into a Dumpster Fire)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-30-modern-css-is-enough.html" aria-current="false" data-reveal=""
+                  >Modern CSS Is Enough (Container Queries, Nesting, `:has()` - No Framework Required)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-02-wcag-22-aa-without-aria-spam.html" aria-current="false" data-reveal=""
+                  >WCAG 2.2 AA Without ARIA-Spam (Landmarks, Heading Order, Skip-Links - That's 80% of It)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-06-how-pixhighlighter-is-built.html" aria-current="false" data-reveal=""
+                  >How PixHighlighter Is Built (Or: I Wrote a Syntax Highlighter Because Prism Was Too Bloaty)</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="/posts/2026-06-09-why-display-preferences-popover-exists.html"
+                  aria-current="false"
+                  data-reveal=""
+                  >Why DisplayPreferencesPopover Exists (Accessibility Is Not a Checklist, It's User Preferences)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-16-client-side-search-static-dataset.html" aria-current="false" data-reveal=""
+                  >Client-Side Search on a Static Dataset (No Server, No Algolia, No Bullshit)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-23-custom-element-syntax-highlight.html" aria-current="false" data-reveal=""
+                  >A Custom Element for Syntax Highlight: Why I Wrote `pix-highlighter`</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-27-accessible-scrollspy-outline.html" aria-current="false" data-reveal=""
+                  >Accessible Scrollspy and Outline Without contenteditable (Yes, It Can Be Done)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-30-honest-lazy-loading.html" aria-current="false" data-reveal=""
+                  >Honest Lazy Loading: IntersectionObserver vs Native loading=lazy (The Real Difference)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-04-pragmatic-service-worker.html" aria-current="false" data-reveal=""
+                  >A Pragmatic Service Worker: Cache Strategy, Offline, No Abuse (80 Lines, No Drama)</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.html"
+                  aria-current="page"
+                  data-reveal=""
+                  >Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch (you are here)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-11-strict-csp-self-hosted-fonts.html" aria-current="false" data-reveal=""
+                  >Strict CSP + Self-Hosted Fonts: unsafe-inline Is a Bad Friend (And I Will Die on This Hill)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-14-honest-focus-traps-escape.html" aria-current="false" data-reveal=""
+                  >Honest Focus Traps and Escape: Keyboard-First Menus (Without Locking Users In)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-18-core-web-vitals-in-production.html" aria-current="false" data-reveal=""
+                  >Core Web Vitals in Production: LCP, CLS, INP on a Static Blog (Real Numbers, No Bullshit)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html" aria-current="false" data-reveal=""
+                  >pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-23-manual-a11y-audit.html" aria-current="false" data-reveal=""
+                  >Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-25-accessibility-by-design.html" aria-current="false" data-reveal=""
+                  >Accessibility by Design (Not by Audit, Not by Checklist, by Design)</a
+                >
+              </li>
+            </ol>
+          </section>
+        </nav>
+      </article>
+
+      <nav data-post-nav="" aria-label="Post navigation">
+        <a data-post-nav-card="" data-reveal="" rel="prev" href="/posts/2026-07-05-css-properties-hierarchy.html">
+          <span data-post-nav-label="">Previous</span>
+          <strong>CSS Properties Hierarchy (Or: How I Learned Custom Properties Can Replace Preprocessors)</strong>
+        </a>
+
+        <a data-post-nav-card="" data-reveal="" rel="next" href="/posts/2026-07-11-strict-csp-self-hosted-fonts.html">
+          <span data-post-nav-label="">Next</span>
+          <strong>Strict CSP + Self-Hosted Fonts: unsafe-inline Is a Bad Friend (And I Will Die on This Hill)</strong>
+        </a>
+      </nav>
+    </main>
+
+    <footer role="contentinfo" data-site-footer="">
+      <div data-container="" data-footer-grid="">
+        <div data-footer-copy="">
+          <p data-footer-brand="">dout.dev</p>
+          <p>Independent writing about interfaces, systems, accessibility, and the texture of the modern web.</p>
+          <p>© 2026 dout.dev</p>
+        </div>
+        <nav data-footer-nav="" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/archive.html">Archive</a>
+          <a href="/search.html">Search</a>
+          <a href="/about.html">About</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/feed.rss">RSS</a>
+          <a href="/feed.json">JSON Feed</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="/scripts/main.js"></script>
+  </body>
+</html>

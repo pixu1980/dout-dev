@@ -6,7 +6,14 @@
     <description>RSS feed for posts tagged with responsive-design</description>
     <atom:link href="https://dout.dev/tags/responsive-design.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Tue, 09 Jun 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 25 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Accessibility by Design (Not by Audit, Not by Checklist, by Design)</title>
+      <link>https://dout.dev/posts/2026-07-25-accessibility-by-design.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-25-accessibility-by-design.html</guid>
+      <pubDate>Sat, 25 Jul 2026 00:00:00 GMT</pubDate>
+      <description>We live in an era where technology permeates every aspect of our daily lives. However, not everyone can benefit equally from these advancements. This is where Accessibility by Desi</description>
+    </item>
     <item>
       <title>Why DisplayPreferencesPopover Exists (Accessibility Is Not a Checklist, It&apos;s User Preferences)</title>
       <link>https://dout.dev/posts/2026-06-09-why-display-preferences-popover-exists.html</link>

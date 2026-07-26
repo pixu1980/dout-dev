@@ -1,7 +1,7 @@
 ---
 title: 'Strict CSP + Self-Hosted Fonts: unsafe-inline Is a Bad Friend (And I Will Die on This Hill)'
 date: '2026-07-11'
-published: false
+published: true
 tags: ['security', 'performance', 'architecture']
 series: 'How I made it'
 description: 'The CSP and font policy on dout.dev: why I serve fonts from the same origin, why I dropped unsafe-inline, and the practical rules that make strict CSP livable.'
