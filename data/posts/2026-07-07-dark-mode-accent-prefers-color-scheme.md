@@ -1,7 +1,7 @@
 ---
 title: 'Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch'
 date: '2026-07-07'
-published: false
+published: true
 tags: ['design-systems', 'css', 'accessibility']
 series: 'How I made it'
 description: 'How the theme switcher on dout.dev cycles light/dark/auto, respects system preference, and lets users pick an accent color - without a framework.'

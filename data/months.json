@@ -1043,14 +1043,230 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-07-07-dark-mode-accent-prefers-color-scheme",
+        "title": "Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch",
+        "date": "2026-07-07T00:00:00.000Z",
+        "dateString": "Tue Jul 07 2026",
+        "path": "./src/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.html",
+        "url": "/posts/2026-07-07-dark-mode-accent-prefers-color-scheme/",
+        "excerpt": "The feature, and the three traps",
+        "coverImage": null,
+        "coverAlt": "Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch",
+        "tags": [
+          {
+            "key": "design-systems",
+            "label": "design-systems",
+            "url": "./tags/design-systems.html"
+          },
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "accessibility",
+            "label": "accessibility",
+            "url": "./tags/accessibility.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-07-11-strict-csp-self-hosted-fonts",
+        "title": "Strict CSP + Self-Hosted Fonts: unsafe-inline Is a Bad Friend (And I Will Die on This Hill)",
+        "date": "2026-07-11T00:00:00.000Z",
+        "dateString": "Sat Jul 11 2026",
+        "path": "./src/posts/2026-07-11-strict-csp-self-hosted-fonts.html",
+        "url": "/posts/2026-07-11-strict-csp-self-hosted-fonts/",
+        "excerpt": "The claim",
+        "coverImage": null,
+        "coverAlt": "Strict CSP + Self-Hosted Fonts: unsafe-inline Is a Bad Friend (And I Will Die on This Hill)",
+        "tags": [
+          {
+            "key": "security",
+            "label": "security",
+            "url": "./tags/security.html"
+          },
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-07-14-honest-focus-traps-escape",
+        "title": "Honest Focus Traps and Escape: Keyboard-First Menus (Without Locking Users In)",
+        "date": "2026-07-14T00:00:00.000Z",
+        "dateString": "Tue Jul 14 2026",
+        "path": "./src/posts/2026-07-14-honest-focus-traps-escape.html",
+        "url": "/posts/2026-07-14-honest-focus-traps-escape/",
+        "excerpt": "The misconception",
+        "coverImage": null,
+        "coverAlt": "Honest Focus Traps and Escape: Keyboard-First Menus (Without Locking Users In)",
+        "tags": [
+          {
+            "key": "accessibility",
+            "label": "accessibility",
+            "url": "./tags/accessibility.html"
+          },
+          {
+            "key": "vanilla-js",
+            "label": "vanilla-js",
+            "url": "./tags/vanilla-js.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-07-18-core-web-vitals-in-production",
+        "title": "Core Web Vitals in Production: LCP, CLS, INP on a Static Blog (Real Numbers, No Bullshit)",
+        "date": "2026-07-18T00:00:00.000Z",
+        "dateString": "Sat Jul 18 2026",
+        "path": "./src/posts/2026-07-18-core-web-vitals-in-production.html",
+        "url": "/posts/2026-07-18-core-web-vitals-in-production/",
+        "excerpt": "The three numbers that matter",
+        "coverImage": null,
+        "coverAlt": "Core Web Vitals in Production: LCP, CLS, INP on a Static Blog (Real Numbers, No Bullshit)",
+        "tags": [
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          },
+          {
+            "key": "seo",
+            "label": "seo",
+            "url": "./tags/seo.html"
+          },
+          {
+            "key": "vanilla-js",
+            "label": "vanilla-js",
+            "url": "./tags/vanilla-js.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-07-21-pnpm-workspaces-for-a-single-site",
+        "title": "pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)",
+        "date": "2026-07-21T00:00:00.000Z",
+        "dateString": "Tue Jul 21 2026",
+        "path": "./src/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html",
+        "url": "/posts/2026-07-21-pnpm-workspaces-for-a-single-site/",
+        "excerpt": "The question I keep getting",
+        "coverImage": null,
+        "coverAlt": "pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)",
+        "tags": [
+          {
+            "key": "tooling",
+            "label": "tooling",
+            "url": "./tags/tooling.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-07-23-manual-a11y-audit",
+        "title": "Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)",
+        "date": "2026-07-23T00:00:00.000Z",
+        "dateString": "Thu Jul 23 2026",
+        "path": "./src/posts/2026-07-23-manual-a11y-audit.html",
+        "url": "/posts/2026-07-23-manual-a11y-audit/",
+        "excerpt": "The claim",
+        "coverImage": null,
+        "coverAlt": "Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)",
+        "tags": [
+          {
+            "key": "accessibility",
+            "label": "accessibility",
+            "url": "./tags/accessibility.html"
+          },
+          {
+            "key": "tooling",
+            "label": "tooling",
+            "url": "./tags/tooling.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-07-25-accessibility-by-design",
+        "title": "Accessibility by Design (Not by Audit, Not by Checklist, by Design)",
+        "date": "2026-07-25T00:00:00.000Z",
+        "dateString": "Sat Jul 25 2026",
+        "path": "./src/posts/2026-07-25-accessibility-by-design.html",
+        "url": "/posts/2026-07-25-accessibility-by-design/",
+        "excerpt": "We live in an era where technology permeates every aspect of our daily lives. However, not everyone can benefit equally from these advancements. This is where Accessibility by Desi",
+        "coverImage": null,
+        "coverAlt": "Accessibility by Design (Not by Audit, Not by Checklist, by Design)",
+        "tags": [
+          {
+            "key": "accessibility",
+            "label": "accessibility",
+            "url": "./tags/accessibility.html"
+          },
+          {
+            "key": "design",
+            "label": "design",
+            "url": "./tags/design.html"
+          },
+          {
+            "key": "responsive-design",
+            "label": "responsive-design",
+            "url": "./tags/responsive-design.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "July 2026",
     "number": 7,
     "slug": "2026-07",
     "url": "./months/2026-07.html",
-    "count": 2,
+    "count": 9,
     "from": "2026-07-04T00:00:00.000Z",
-    "to": "2026-07-05T00:00:00.000Z"
+    "to": "2026-07-25T00:00:00.000Z"
   }
 ]

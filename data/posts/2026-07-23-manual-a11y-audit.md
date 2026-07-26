@@ -1,7 +1,7 @@
 ---
 title: 'Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)'
 date: '2026-07-23'
-published: false
+published: true
 tags: ['accessibility', 'tooling']
 series: ['How I made it', 'Accessibility']
 description: 'A reproducible accessibility audit for a static blog: axe for the automated pass, keyboard-only for interaction, screen reader for announcement correctness. Under four hours.'

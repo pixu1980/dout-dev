@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)</title>
+    <meta name="theme-color" content="#ff6b3d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="The claim" />
+    <meta name="author" content='Emiliano "pixu1980" Pisu' />
+    <meta name="robots" content="index,follow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; style-src 'self' 'unsafe-inline'; connect-src 'self' https://giscus.app; frame-src https://giscus.app https://codepen.io"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="dout:analytics-endpoint" content="" />
+    <meta name="dout:analytics-dashboard" content="/privacy.html" />
+    <link rel="canonical" href="https://dout.dev/posts/2026-07-23-manual-a11y-audit.html" />
+    <meta property="og:site_name" content="dout.dev" />
+    <meta property="og:locale" content="en-US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="dout.dev" href="/feed.rss" />
+    <link rel="alternate" type="application/feed+json" title="dout.dev JSON Feed" href="/feed.json" />
+    <script>
+      document.documentElement.dataset.userPreferences = 'ready';
+      if (location.protocol === 'file:') {
+        document.documentElement.dataset.previewMode = 'file';
+      }
+
+      (function () {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) return;
+
+        function updateThemeColor() {
+          var root = document.documentElement;
+          var scheme = root.getAttribute('data-color-scheme') || '';
+          var isDark = scheme === 'dark' || (!scheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var h = root.style.getPropertyValue('--dout--accent-h').trim() || '16';
+          var s = root.style.getPropertyValue('--dout--accent-s').trim() || '95%';
+          var l = isDark ? '22%' : '58%';
+          meta.content = 'hsl(' + h + ', ' + s + ', ' + l + ')';
+        }
+
+        updateThemeColor();
+
+        var observer = new MutationObserver(function () {
+          updateThemeColor();
+        });
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-color-scheme', 'style'],
+        });
+
+        var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mediaQuery.addEventListener) {
+          mediaQuery.addEventListener('change', updateThemeColor);
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --dout--file-preview-border: #d9a441;
+        --dout--file-preview-bg: #fff3cd;
+        --dout--file-preview-text: #5c3b00;
+      }
+
+      [data-file-preview-warning] {
+        display: none;
+        margin: 0;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--dout--file-preview-border);
+        background: var(--dout--file-preview-bg);
+        color: var(--dout--file-preview-text);
+        font:
+          600 0.95rem/1.4 'Avenir Next',
+          'Segoe UI Variable Text',
+          'Helvetica Neue',
+          sans-serif;
+      }
+
+      html[data-preview-mode='file'] [data-file-preview-warning] {
+        display: block;
+      }
+
+      [data-file-preview-warning] code {
+        font:
+          700 0.92em/1.2 'SFMono-Regular',
+          'SF Mono',
+          'Consolas',
+          'Liberation Mono',
+          monospace;
+      }
+    </style>
+
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)"
+    />
+    <meta property="og:description" content="The claim" />
+    <meta property="og:url" content="https://dout.dev/posts/2026-07-23-manual-a11y-audit.html" />
+    <meta property="og:image" content="https://dout.dev/assets/og/posts/2026-07-23-manual-a11y-audit.png" />
+    <meta
+      property="og:image:alt"
+      content="Preview image for Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="article:published_time" content="2026-07-23T00:00:00.000Z" />
+    <meta property="article:modified_time" content="2026-07-23T00:00:00.000Z" />
+    <meta property="article:author" content='Emiliano "pixu1980" Pisu' />
+    <meta
+      name="twitter:title"
+      content="Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)"
+    />
+    <meta name="twitter:description" content="The claim" />
+    <meta name="twitter:image" content="https://dout.dev/assets/og/posts/2026-07-23-manual-a11y-audit.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Preview image for Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)",
+        "description": "The claim",
+        "datePublished": "2026-07-23T00:00:00.000Z",
+        "dateModified": "2026-07-23T00:00:00.000Z",
+        "author": {
+          "@type": "Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://dout.dev/posts/2026-07-23-manual-a11y-audit.html" },
+        "image": ["https://dout.dev/assets/og/posts/2026-07-23-manual-a11y-audit.png"],
+        "keywords": "audit, axe, pass, open, screen, reader, time, focus, keyboard, use, findings, tab"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dout.dev" },
+          { "@type": "ListItem", "position": 2, "name": "Archive", "item": "https://dout.dev/archive.html" },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)",
+            "item": "https://dout.dev/posts/2026-07-23-manual-a11y-audit.html"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="stylesheet" href="/styles/index.css" />
+    <script type="module" src="/scripts/user-preferences-bootstrap.js"></script>
+  </head>
+  <body data-site-shell="">
+    <p data-file-preview-warning="" role="alert">
+      This page was opened from <code>file://</code>. Chromium blocks the local CSS and JS for this site in that mode.
+      Preview it over HTTP with <code>pnpm dev</code> or <code>pnpm preview</code>.
+    </p>
+    <a data-skip-link="" href="#main">Skip to main content</a>
+    <div id="page-announcer" data-visually-hidden="" aria-live="polite" aria-atomic="true"></div>
+    <header role="banner" data-site-header="">
+      <div data-container="" data-header-bar="">
+        <a data-brand="" href="/">
+          <span data-brand-mark="">dout.dev</span>
+          <span data-brand-tag="">Frontend notes, design systems, and the sharp edges of shipping.</span>
+        </a>
+        <nav id="mainmenu" data-main-nav="" aria-label="Main">
+          <ul data-main-links="" role="list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/archive.html">Archive</a></li>
+            <li><a href="/search.html">Search</a></li>
+            <li><a href="/about.html">About</a></li>
+          </ul>
+        </nav>
+        <div data-header-actions="">
+          <color-scheme-switcher></color-scheme-switcher>
+          <display-preferences-popover></display-preferences-popover>
+          <button data-menu-toggle="" aria-controls="mainmenu" aria-expanded="false" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path
+                d="M2.5 5h15M2.5 10h15M2.5 15h15"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main data-site-main="" id="main" tabindex="-1" aria-label="Main content">
+      <article data-post-layout="" itemscope="" itemtype="https://schema.org/BlogPosting">
+        <header data-post-hero="" data-reveal="">
+          <p data-eyebrow="">Article</p>
+          <p data-post-meta="">
+            <time datetime="2026-07-23" itemprop="datePublished"> July 23, 2026 </time>
+            <span data-post-divider="">/</span>
+            <a href="/archive.html">Archive</a>
+
+            <span data-post-divider="">/</span>
+            <span itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+              <a href="https://pixu.dev" itemprop="url" rel="author"
+                ><span itemprop="name">Emiliano "pixu1980" Pisu</span></a
+              >
+            </span>
+          </p>
+          <h1 itemprop="headline" tabindex="0">
+            Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)
+          </h1>
+
+          <p data-post-description="">The claim</p>
+
+          <ul data-tag-list="" aria-label="Tags">
+            <li><a data-tag="" href="/tags/accessibility.html">accessibility</a></li>
+
+            <li><a data-tag="" href="/tags/tooling.html">tooling</a></li>
+          </ul>
+
+          <figure data-post-cover="">
+            <img
+              src="/assets/og/posts/2026-07-23-manual-a11y-audit-card.png"
+              alt="Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)"
+              fetchpriority="high"
+              decoding="async"
+              width="1200"
+              height="900"
+            />
+          </figure>
+        </header>
+
+        <section data-post-shell="" role="region">
+          <h2 data-visually-hidden="">Article content</h2>
+
+          <section data-prose="" itemprop="articleBody">
+            <h2 id="the-claim" tabindex="0" data-toc-anchor="true">The claim</h2>
+            <p>
+              An accessibility audit is not a three-week project. For a static blog of reasonable size, a complete
+              manual audit - automated scan plus keyboard-only pass plus screen reader pass - fits in one afternoon.
+              This post is the protocol I use.
+            </p>
+            <p>Three passes. Each catches a different class of problem. None replaces the others.</p>
+            <h2 id="pass-1-axe-in-the-browser" tabindex="0" data-toc-anchor="true">Pass 1: axe, in the browser</h2>
+            <p>
+              Axe-core is the de facto standard for automated a11y checks. It catches mechanical violations - missing
+              labels, contrast failures, heading order skips, ARIA misuse, missing alt text, keyboard traps in known
+              patterns. What it does not catch is semantic correctness and interaction-level issues.
+            </p>
+            <p>Time budget: 30 minutes for a small site.</p>
+            <p>
+              The easiest way to run axe is the browser extension. Install it, open DevTools, Scan. For deterministic
+              reruns, the axe Chrome extension exports a JSON report; if you want CI integration, use the Playwright or
+              Puppeteer bindings.
+            </p>
+            <pre is="pix-highlighter" data-lang="js"><code>import { test, expect } from '@playwright/test';
+import { injectAxe, checkA11y } from '@axe-core/playwright';
+
+test('home passes axe', async ({ page }) =&gt; {
+  await page.goto('/');
+  await injectAxe(page);
+  const violations = await checkA11y(page, null, {
+    detailedReport: true,
+    axeOptions: { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag22aa'] } },
+  });
+  expect(violations).toBeFalsy();
+});</code></pre>
+            <p>Common findings on a first-time audit:</p>
+            <ul>
+              <li data-reveal="">Color contrast failures on secondary text.</li>
+              <li data-reveal="">
+                Missing alt text on images that are actually decorative (use <code>alt=""</code>, not no alt).
+              </li>
+              <li data-reveal=""><code>aria-label</code> on elements that already have visible accessible text.</li>
+              <li data-reveal="">
+                Nested interactive elements (a <code>&lt;button&gt;</code> inside an <code>&lt;a&gt;</code>).
+              </li>
+              <li data-reveal="">Empty headings.</li>
+            </ul>
+            <p>
+              Fix these first. They are mechanical; they do not need judgment. Axe will flag them again if they come
+              back.
+            </p>
+            <h2 id="pass-2-keyboard-only" tabindex="0" data-toc-anchor="true">Pass 2: keyboard only</h2>
+            <p>Unplug your mouse. Literally, or at least commit to not using it.</p>
+            <p>Time budget: 45 minutes.</p>
+            <p>The protocol:</p>
+            <ol>
+              <li data-reveal="">
+                <strong>Tab through the home page.</strong> Every interactive element should receive a visible focus
+                ring. The ring should never be invisible or cut off.
+              </li>
+              <li data-reveal="">
+                <strong>Activate each interactive element with Enter or Space.</strong> Buttons work with Space; links
+                with Enter; both should do the right thing.
+              </li>
+              <li data-reveal="">
+                <strong>Navigate to a post.</strong> Scroll with arrow keys or Page Down. Tab through the outline. Click
+                an outline link - focus should land inside the section.
+              </li>
+              <li data-reveal="">
+                <strong>Open the theme menu (or any modal).</strong> Tab cycles within it. Escape closes it. Focus
+                returns to the trigger.
+              </li>
+              <li data-reveal="">
+                <strong>Submit the search form.</strong> Results render. Tab moves into the results list.
+              </li>
+            </ol>
+            <p>What to look for:</p>
+            <ul>
+              <li data-reveal=""><strong>Invisible focus.</strong> A focus state that is not visible is a blocker.</li>
+              <li data-reveal="">
+                <strong>Focus order that jumps.</strong> Tab should move through the document in reading order. Jumps
+                are usually a sign of <code>order: -1</code> in Flexbox without a matching <code>tabindex</code>.
+              </li>
+              <li data-reveal="">
+                <strong>Interactive elements that are not focusable.</strong> A <code>&lt;div onclick&gt;</code> is a
+                keyboard dead zone. Fix by replacing with <code>&lt;button&gt;</code>.
+              </li>
+              <li data-reveal="">
+                <strong>Traps without escapes.</strong> Any overlay that does not close with Escape is a bug.
+              </li>
+            </ul>
+            <p>
+              This pass catches almost everything axe missed. The findings are usually not "my code is broken;" they are
+              "my interaction model assumed a mouse."
+            </p>
+            <h2 id="pass-3-screen-reader" tabindex="0" data-toc-anchor="true">Pass 3: screen reader</h2>
+            <p>Time budget: 90 minutes.</p>
+            <p>
+              This is the uncomfortable pass. You have to turn on a screen reader and use the site for real. On macOS,
+              that is VoiceOver. On Windows, NVDA (free) or JAWS (commercial). On iOS, VoiceOver. On Android, TalkBack.
+            </p>
+            <p>
+              I use VoiceOver on macOS because it is built in and most of my readers on Apple devices use it. If the
+              site works in VO, it usually works elsewhere, because the assistive APIs are fairly consistent.
+            </p>
+            <p>Basic VoiceOver commands:</p>
+            <ul>
+              <li data-reveal=""><code>Cmd+F5</code> - toggle VoiceOver.</li>
+              <li data-reveal=""><code>Ctrl+Option+arrow</code> - move through content.</li>
+              <li data-reveal="">
+                <code>Ctrl+Option+U</code> - open the Rotor, which navigates by headings, landmarks, links, etc.
+              </li>
+              <li data-reveal=""><code>Ctrl+Option+Space</code> - activate the current element.</li>
+            </ul>
+            <p>The audit protocol:</p>
+            <ol>
+              <li data-reveal="">
+                <strong>Land on the home page with VO on.</strong> The page title is announced. The main nav is a
+                landmark. The article list is readable.
+              </li>
+              <li data-reveal="">
+                <strong>Open the Rotor with <code>Ctrl+Option+U</code> and navigate by landmarks.</strong> You should
+                hear <code>banner</code>, <code>main</code>, <code>contentinfo</code>. No orphan landmarks. No missing
+                landmarks.
+              </li>
+              <li data-reveal="">
+                <strong>Navigate by headings.</strong> The heading tree should be correct - one <code>h1</code>,
+                descending properly. If you hear a skip ("h2 ... h4"), that is a violation.
+              </li>
+              <li data-reveal="">
+                <strong>Open a post.</strong> The title is read. The date is read (or skipped if decorative). The
+                article content is navigable.
+              </li>
+              <li data-reveal="">
+                <strong>Interact with the outline.</strong> Activating a link moves focus, and VO should announce the
+                heading it landed on.
+              </li>
+              <li data-reveal="">
+                <strong>Open the theme menu.</strong> VO announces "dialog" on open, the first focusable element, and
+                the title.
+              </li>
+            </ol>
+            <p>
+              The findings from this pass are qualitatively different. They are about announcement correctness and
+              context. Things you might catch:
+            </p>
+            <ul>
+              <li data-reveal="">
+                A date announced as a number rather than a date, because no <code>&lt;time&gt;</code> element was used.
+              </li>
+              <li data-reveal="">An icon button with an <code>aria-label</code> that reads awkwardly.</li>
+              <li data-reveal="">A link that says "Read more" without context.</li>
+              <li data-reveal="">A live region that does not announce because it was not <code>aria-live</code>.</li>
+            </ul>
+            <p>
+              These are the findings that automated tools cannot produce. They are also the ones that most improve the
+              experience for actual screen reader users.
+            </p>
+            <h2 id="the-audit-log" tabindex="0" data-toc-anchor="true">The audit log</h2>
+            <p>I keep a simple markdown log per audit. Date, scope, findings, status.</p>
+            <pre is="pix-highlighter" data-lang="markdown"><code># A11y audit - 2026-11-10
+
+## Scope
+
+Home, archive, a random post, search, about.
+
+## Findings
+
+- [x] Home: axe flagged color contrast on `.post-card__date` (3.9:1). Fixed.
+- [x] Post: Tab from outline link did not move focus into the section. Added `tabindex="-1"` on headings. Fixed.
+- [ ] Search: VoiceOver does not announce result count change. `aria-live="polite"` is set but on the wrong element. Open.
+- [x] Archive: focus ring invisible on pagination numbers in dark mode. Bumped outline-offset. Fixed.</code></pre>
+            <p>
+              The log is a working document, not a report. I update it as I fix things. At the end of the audit, the
+              open items are the follow-up tasks.
+            </p>
+            <h2 id="the-rhythm" tabindex="0" data-toc-anchor="true">The rhythm</h2>
+            <p>
+              For dout.dev, this full audit happens every quarter. Short passes (axe only) run on every CI build. The
+              quarterly cadence catches what CI cannot: semantic issues, new content patterns, regressions that axe does
+              not model.
+            </p>
+            <h2 id="what-i-do-not-do" tabindex="0" data-toc-anchor="true">What I do not do</h2>
+            <ul>
+              <li data-reveal="">
+                <strong>Hire a professional audit for a personal blog.</strong> Worth it for a product. Overkill for
+                this.
+              </li>
+              <li data-reveal="">
+                <strong>Run a full WCAG 2.2 AAA pass.</strong> AAA is not a common benchmark and the incremental work is
+                steep. AA is the target.
+              </li>
+              <li data-reveal="">
+                <strong>Cover every browser and screen reader combination.</strong> VO on macOS and NVDA on Windows
+                cover the cases I care about.
+              </li>
+            </ul>
+            <h2 id="the-takeaway" tabindex="0" data-toc-anchor="true">The takeaway</h2>
+            <p>
+              Accessibility auditing on a static blog is bounded work with clear protocols. Axe + keyboard + screen
+              reader, in an afternoon, quarterly. The findings get better over time as the codebase gets better; the
+              first audit is always the longest.
+            </p>
+            <h2 id="references" tabindex="0" data-toc-anchor="true">References</h2>
+            <ul>
+              <li data-reveal="">
+                <a
+                  href="https://github.com/dequelabs/axe-core?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >axe-core</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://webaim.org/projects/screenreadersurvey/?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >WebAIM: Screen reader user survey</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://support.apple.com/guide/voiceover/welcome/mac?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >VoiceOver for macOS - Apple docs</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://www.nvaccess.org/?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >NVDA screen reader</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://www.w3.org/WAI/WCAG22/quickref/?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >WCAG 2.2 Quick Reference</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://www.a11yproject.com/checklist/?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >A11y Project checklist</a
+                >
+              </li>
+            </ul>
+          </section>
+        </section>
+
+        <aside data-post-sidebar="" role="complementary">
+          <nav data-post-toc="">
+            <h2>TOC</h2>
+            <ol data-post-toc-list="">
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-claim">The claim</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#pass-1-axe-in-the-browser"
+                  >Pass 1: axe, in the browser</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#pass-2-keyboard-only">Pass 2: keyboard only</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#pass-3-screen-reader">Pass 3: screen reader</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-audit-log">The audit log</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-rhythm">The rhythm</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#what-i-do-not-do">What I do not do</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-takeaway">The takeaway</a>
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#references">References</a>
+              </li>
+            </ol>
+          </nav>
+        </aside>
+
+        <section data-comments-shell="" data-reveal="">
+          <header data-section-heading="">
+            <p data-eyebrow="">Discussion</p>
+            <h2>Comments live in GitHub Discussions</h2>
+          </header>
+          <p data-comments-note="">Each thread is keyed to the source markdown entry for this post.</p>
+          <script
+            src="https://giscus.app/client.js"
+            data-repo="pixu1980/dout-dev"
+            data-repo-id="MDEwOlJlcG9zaXRvcnkzNDU3NDQ3MDU="
+            data-category="General"
+            data-category-id="DIC_kwDOFJulQc4CjlkE"
+            data-mapping="url"
+            data-term="data/posts/2026-07-23-manual-a11y-audit.md"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="1"
+            data-input-position="top"
+            data-theme="dark"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async=""
+          ></script>
+        </section>
+
+        <nav data-series-navigation="" aria-label="Series navigation">
+          <section data-series-navigation-group="">
+            <p data-eyebrow="" data-muted="">Series</p>
+            <h2>In this series: How I made it</h2>
+            <ol data-series-navigation-links="">
+              <li>
+                <a href="/posts/2026-04-04-how-i-built-dout-dev.html" aria-current="false" data-reveal=""
+                  >How I Built dout.dev (and why I did not use a framework like a normal person)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-07-cms-and-markdown-processing.html" aria-current="false" data-reveal=""
+                  >CMS and Markdown Processing (Or: How I Learned to Stop Worrying and Love the Flat File)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-11-rebuilding-dout-dev-with-ai-copilot.html" aria-current="false" data-reveal=""
+                  >Rebuilding dout.dev With an AI Copilot: Less Boilerplate, Same Amount of Existential Dread</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-14-why-no-astro-eleventy-next.html" aria-current="false" data-reveal=""
+                  >Why I Skipped Astro, Eleventy and Next.js (And Built My Own SSG Like a Goddamn Caveman)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-18-custom-ssg-pipeline.html" aria-current="false" data-reveal=""
+                  >Custom SSG Pipeline: From Markdown to Static HTML (Without Losing Your Mind)</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="/posts/2026-04-21-template-engine-and-template-structure.html"
+                  aria-current="false"
+                  data-reveal=""
+                  >Template Engine and Template Structure (Or: Why I Didn't Use Handlebars Like a Normal Person)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-25-archives-tags-months-series.html" aria-current="false" data-reveal=""
+                  >Archives, Tags, Months, and Series (Or: How I Learned to Stop Worrying and Love Pagination)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-04-28-progressive-enhancement-as-contract.html" aria-current="false" data-reveal=""
+                  >Progressive Enhancement as Contract (Yes, It Works Without JS. No, I'm Not Kidding.)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-02-design-tokens-before-pages.html" aria-current="false" data-reveal=""
+                  >Design Tokens Before Pages (Yes, I Wrote the CSS Before the First Line of HTML)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-05-build-assets-pipeline.html" aria-current="false" data-reveal=""
+                  >Build Assets Pipeline (Or: How I Turned a Simple Blog Into an Image Processing Factory)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-09-feeds-and-sitemaps-at-build-time.html" aria-current="false" data-reveal=""
+                  >Feeds and Sitemaps at Build Time (RSS Is Dead, Long Live RSS. Also JSON Feed.)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-12-og-images-at-build-time.html" aria-current="false" data-reveal=""
+                  >OG Images at Build Time (Or: How I Stopped Worrying and Learned to Love Sharp)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-16-seo-metadata-without-rituals.html" aria-current="false" data-reveal=""
+                  >SEO Metadata Without Rituals (Or: I Read 47 SEO Blog Posts So You Don't Have To)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-19-quality-gate-lint-format-verify.html" aria-current="false" data-reveal=""
+                  >Quality Gate: Linting, Formatting, and Verify (Or: How I Stopped Shipping Broken HTML)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-23-ci-cd-around-github-pages.html" aria-current="false" data-reveal=""
+                  >CI/CD Around GitHub Pages (Or: How I Got Deploy Previews Without Paying Netlify)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-26-vibe-coding-with-rigor.html" aria-current="false" data-reveal=""
+                  >Vibe Coding With Rigor (Or: How to Use AI Without Your Codebase Turning Into a Dumpster Fire)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-05-30-modern-css-is-enough.html" aria-current="false" data-reveal=""
+                  >Modern CSS Is Enough (Container Queries, Nesting, `:has()` - No Framework Required)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-02-wcag-22-aa-without-aria-spam.html" aria-current="false" data-reveal=""
+                  >WCAG 2.2 AA Without ARIA-Spam (Landmarks, Heading Order, Skip-Links - That's 80% of It)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-06-how-pixhighlighter-is-built.html" aria-current="false" data-reveal=""
+                  >How PixHighlighter Is Built (Or: I Wrote a Syntax Highlighter Because Prism Was Too Bloaty)</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="/posts/2026-06-09-why-display-preferences-popover-exists.html"
+                  aria-current="false"
+                  data-reveal=""
+                  >Why DisplayPreferencesPopover Exists (Accessibility Is Not a Checklist, It's User Preferences)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-16-client-side-search-static-dataset.html" aria-current="false" data-reveal=""
+                  >Client-Side Search on a Static Dataset (No Server, No Algolia, No Bullshit)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-23-custom-element-syntax-highlight.html" aria-current="false" data-reveal=""
+                  >A Custom Element for Syntax Highlight: Why I Wrote `pix-highlighter`</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-27-accessible-scrollspy-outline.html" aria-current="false" data-reveal=""
+                  >Accessible Scrollspy and Outline Without contenteditable (Yes, It Can Be Done)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-30-honest-lazy-loading.html" aria-current="false" data-reveal=""
+                  >Honest Lazy Loading: IntersectionObserver vs Native loading=lazy (The Real Difference)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-04-pragmatic-service-worker.html" aria-current="false" data-reveal=""
+                  >A Pragmatic Service Worker: Cache Strategy, Offline, No Abuse (80 Lines, No Drama)</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.html"
+                  aria-current="false"
+                  data-reveal=""
+                  >Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-11-strict-csp-self-hosted-fonts.html" aria-current="false" data-reveal=""
+                  >Strict CSP + Self-Hosted Fonts: unsafe-inline Is a Bad Friend (And I Will Die on This Hill)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-14-honest-focus-traps-escape.html" aria-current="false" data-reveal=""
+                  >Honest Focus Traps and Escape: Keyboard-First Menus (Without Locking Users In)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-18-core-web-vitals-in-production.html" aria-current="false" data-reveal=""
+                  >Core Web Vitals in Production: LCP, CLS, INP on a Static Blog (Real Numbers, No Bullshit)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html" aria-current="false" data-reveal=""
+                  >pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-23-manual-a11y-audit.html" aria-current="page" data-reveal=""
+                  >Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This) (you are
+                  here)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-25-accessibility-by-design.html" aria-current="false" data-reveal=""
+                  >Accessibility by Design (Not by Audit, Not by Checklist, by Design)</a
+                >
+              </li>
+            </ol>
+          </section>
+
+          <section data-series-navigation-group="">
+            <p data-eyebrow="" data-muted="">Series</p>
+            <h2>In this series: Accessibility</h2>
+            <ol data-series-navigation-links="">
+              <li>
+                <a href="/posts/2026-07-23-manual-a11y-audit.html" aria-current="page" data-reveal=""
+                  >Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This) (you are
+                  here)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-25-accessibility-by-design.html" aria-current="false" data-reveal=""
+                  >Accessibility by Design (Not by Audit, Not by Checklist, by Design)</a
+                >
+              </li>
+            </ol>
+          </section>
+        </nav>
+      </article>
+
+      <nav data-post-nav="" aria-label="Post navigation">
+        <a
+          data-post-nav-card=""
+          data-reveal=""
+          rel="prev"
+          href="/posts/2026-07-21-pnpm-workspaces-for-a-single-site.html"
+        >
+          <span data-post-nav-label="">Previous</span>
+          <strong>pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)</strong>
+        </a>
+
+        <a data-post-nav-card="" data-reveal="" rel="next" href="/posts/2026-07-25-accessibility-by-design.html">
+          <span data-post-nav-label="">Next</span>
+          <strong>Accessibility by Design (Not by Audit, Not by Checklist, by Design)</strong>
+        </a>
+      </nav>
+    </main>
+
+    <footer role="contentinfo" data-site-footer="">
+      <div data-container="" data-footer-grid="">
+        <div data-footer-copy="">
+          <p data-footer-brand="">dout.dev</p>
+          <p>Independent writing about interfaces, systems, accessibility, and the texture of the modern web.</p>
+          <p>© 2026 dout.dev</p>
+        </div>
+        <nav data-footer-nav="" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/archive.html">Archive</a>
+          <a href="/search.html">Search</a>
+          <a href="/about.html">About</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/feed.rss">RSS</a>
+          <a href="/feed.json">JSON Feed</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="/scripts/main.js"></script>
+  </body>
+</html>

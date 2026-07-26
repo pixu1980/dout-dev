@@ -6,7 +6,35 @@
     <description>RSS feed for posts tagged with accessibility</description>
     <atom:link href="https://dout.dev/tags/accessibility.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Sat, 27 Jun 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 25 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Accessibility by Design (Not by Audit, Not by Checklist, by Design)</title>
+      <link>https://dout.dev/posts/2026-07-25-accessibility-by-design.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-25-accessibility-by-design.html</guid>
+      <pubDate>Sat, 25 Jul 2026 00:00:00 GMT</pubDate>
+      <description>We live in an era where technology permeates every aspect of our daily lives. However, not everyone can benefit equally from these advancements. This is where Accessibility by Desi</description>
+    </item>
+    <item>
+      <title>Manual A11y Audit: axe, Keyboard, Screen Reader in an Afternoon (You Have Time for This)</title>
+      <link>https://dout.dev/posts/2026-07-23-manual-a11y-audit.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-23-manual-a11y-audit.html</guid>
+      <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The claim</description>
+    </item>
+    <item>
+      <title>Honest Focus Traps and Escape: Keyboard-First Menus (Without Locking Users In)</title>
+      <link>https://dout.dev/posts/2026-07-14-honest-focus-traps-escape.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-14-honest-focus-traps-escape.html</guid>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The misconception</description>
+    </item>
+    <item>
+      <title>Dark Mode, Accent Color, `prefers-color-scheme`: the Theme Switcher From Scratch</title>
+      <link>https://dout.dev/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.html</guid>
+      <pubDate>Tue, 07 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The feature, and the three traps</description>
+    </item>
     <item>
       <title>Accessible Scrollspy and Outline Without contenteditable (Yes, It Can Be Done)</title>
       <link>https://dout.dev/posts/2026-06-27-accessible-scrollspy-outline.html</link>

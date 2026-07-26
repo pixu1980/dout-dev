@@ -1,7 +1,7 @@
 ---
 title: 'pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)'
 date: '2026-07-21'
-published: false
+published: true
 tags: ['tooling', 'architecture']
 series: 'How I made it'
 description: 'Why dout.dev is configured as a pnpm workspace despite being a single site, when that structure pays off, and when it is overhead without benefit.'

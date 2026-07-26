@@ -1,7 +1,7 @@
 ---
 title: 'Honest Focus Traps and Escape: Keyboard-First Menus (Without Locking Users In)'
 date: '2026-07-14'
-published: false
+published: true
 tags: ['accessibility', 'vanilla-js']
 series: 'How I made it'
 description: 'Focus traps done right: what they are for, when they are a bug, and the handful of rules that keep overlays keyboard-first without locking users inside them.'

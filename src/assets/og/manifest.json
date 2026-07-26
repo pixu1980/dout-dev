@@ -323,6 +323,69 @@
       "fallbackPngPath": "/assets/og/posts/2026-07-05-css-properties-hierarchy-card.png",
       "fallbackSvgPath": "/assets/og/posts/2026-07-05-css-properties-hierarchy-card.svg"
     },
+    "post:2026-07-07-dark-mode-accent-prefers-color-scheme": {
+      "kind": "post",
+      "slug": "2026-07-07-dark-mode-accent-prefers-color-scheme",
+      "hash": "f9bb33fd098d0f6c70ba47f62792b88044cdc52f",
+      "pngPath": "/assets/og/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.png",
+      "svgPath": "/assets/og/posts/2026-07-07-dark-mode-accent-prefers-color-scheme.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-07-07-dark-mode-accent-prefers-color-scheme-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-07-07-dark-mode-accent-prefers-color-scheme-card.svg"
+    },
+    "post:2026-07-11-strict-csp-self-hosted-fonts": {
+      "kind": "post",
+      "slug": "2026-07-11-strict-csp-self-hosted-fonts",
+      "hash": "491143a80d44ff8f9414f7a384dcdee9267320d5",
+      "pngPath": "/assets/og/posts/2026-07-11-strict-csp-self-hosted-fonts.png",
+      "svgPath": "/assets/og/posts/2026-07-11-strict-csp-self-hosted-fonts.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-07-11-strict-csp-self-hosted-fonts-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-07-11-strict-csp-self-hosted-fonts-card.svg"
+    },
+    "post:2026-07-14-honest-focus-traps-escape": {
+      "kind": "post",
+      "slug": "2026-07-14-honest-focus-traps-escape",
+      "hash": "ca7d1e51d582f94fcbdbb834c2fdb7e1e309acec",
+      "pngPath": "/assets/og/posts/2026-07-14-honest-focus-traps-escape.png",
+      "svgPath": "/assets/og/posts/2026-07-14-honest-focus-traps-escape.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-07-14-honest-focus-traps-escape-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-07-14-honest-focus-traps-escape-card.svg"
+    },
+    "post:2026-07-18-core-web-vitals-in-production": {
+      "kind": "post",
+      "slug": "2026-07-18-core-web-vitals-in-production",
+      "hash": "c744d2fd6611ae7b59cd1c564fa5d5cc67d2dd5d",
+      "pngPath": "/assets/og/posts/2026-07-18-core-web-vitals-in-production.png",
+      "svgPath": "/assets/og/posts/2026-07-18-core-web-vitals-in-production.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-07-18-core-web-vitals-in-production-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-07-18-core-web-vitals-in-production-card.svg"
+    },
+    "post:2026-07-21-pnpm-workspaces-for-a-single-site": {
+      "kind": "post",
+      "slug": "2026-07-21-pnpm-workspaces-for-a-single-site",
+      "hash": "48fb8f4f9b92c17e13f8856041ac72b3a5b48fb1",
+      "pngPath": "/assets/og/posts/2026-07-21-pnpm-workspaces-for-a-single-site.png",
+      "svgPath": "/assets/og/posts/2026-07-21-pnpm-workspaces-for-a-single-site.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-07-21-pnpm-workspaces-for-a-single-site-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-07-21-pnpm-workspaces-for-a-single-site-card.svg"
+    },
+    "post:2026-07-23-manual-a11y-audit": {
+      "kind": "post",
+      "slug": "2026-07-23-manual-a11y-audit",
+      "hash": "c4640f7f4bdadd9167bb78a81cec74512d1228ce",
+      "pngPath": "/assets/og/posts/2026-07-23-manual-a11y-audit.png",
+      "svgPath": "/assets/og/posts/2026-07-23-manual-a11y-audit.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-07-23-manual-a11y-audit-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-07-23-manual-a11y-audit-card.svg"
+    },
+    "post:2026-07-25-accessibility-by-design": {
+      "kind": "post",
+      "slug": "2026-07-25-accessibility-by-design",
+      "hash": "19ec82a3e1c22bf90c1d99d9716389d81dd11f39",
+      "pngPath": "/assets/og/posts/2026-07-25-accessibility-by-design.png",
+      "svgPath": "/assets/og/posts/2026-07-25-accessibility-by-design.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-07-25-accessibility-by-design-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-07-25-accessibility-by-design-card.svg"
+    },
     "tag:making-of": {
       "kind": "tag",
       "slug": "making-of",
@@ -533,6 +596,13 @@
       "pngPath": "/assets/og/tags/search.png",
       "svgPath": "/assets/og/tags/search.svg"
     },
+    "tag:design": {
+      "kind": "tag",
+      "slug": "design",
+      "hash": "03e59862a6a42065f6f96aa81af9aa7bf58c550f",
+      "pngPath": "/assets/og/tags/design.png",
+      "svgPath": "/assets/og/tags/design.svg"
+    },
     "month:2026-04": {
       "kind": "month",
       "slug": "2026-04",
@@ -588,6 +658,13 @@
       "hash": "fd4861a4f74639b4ceaa173baae7890dbc70832a",
       "pngPath": "/assets/og/series/the-future-of-software.png",
       "svgPath": "/assets/og/series/the-future-of-software.svg"
+    },
+    "series:accessibility": {
+      "kind": "series",
+      "slug": "accessibility",
+      "hash": "b5e55ba7c70211fbd16a33a04e2e123318effcfb",
+      "pngPath": "/assets/og/series/accessibility.png",
+      "svgPath": "/assets/og/series/accessibility.svg"
     }
   }
 }
