@@ -1527,5 +1527,57 @@
     "description": "A series of posts about Accessibility.",
     "url": "./series/accessibility.html",
     "count": 2
+  },
+  {
+    "slug": "the-post-framework-era",
+    "title": "The post-framework era",
+    "posts": [
+      {
+        "name": "2026-07-30-vanilla-js-plus-llm-is-the-only-way",
+        "title": "Vanilla JS + LLM Is the Only Way Forward (The Frameworks Did Their Job — Now Let Them Rest)",
+        "date": "2026-07-30T00:00:00.000Z",
+        "dateString": "Thu Jul 30 2026",
+        "path": "./src/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.html",
+        "url": "/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way/",
+        "excerpt": "The industry ran a forty-four-meter circle and landed in your living room",
+        "coverImage": null,
+        "coverAlt": "Vanilla JS + LLM Is the Only Way Forward (The Frameworks Did Their Job — Now Let Them Rest)",
+        "tags": [
+          {
+            "key": "vanilla-js",
+            "label": "vanilla-js",
+            "url": "./tags/vanilla-js.html"
+          },
+          {
+            "key": "llm",
+            "label": "llm",
+            "url": "./tags/llm.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "description": "A series of posts about The post-framework era.",
+    "url": "./series/the-post-framework-era.html",
+    "count": 1
   }
 ]

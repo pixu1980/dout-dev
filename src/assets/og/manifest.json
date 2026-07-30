@@ -386,6 +386,15 @@
       "fallbackPngPath": "/assets/og/posts/2026-07-25-accessibility-by-design-card.png",
       "fallbackSvgPath": "/assets/og/posts/2026-07-25-accessibility-by-design-card.svg"
     },
+    "post:2026-07-30-vanilla-js-plus-llm-is-the-only-way": {
+      "kind": "post",
+      "slug": "2026-07-30-vanilla-js-plus-llm-is-the-only-way",
+      "hash": "da9e904677e55450349164628c3c82d577abe569",
+      "pngPath": "/assets/og/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.png",
+      "svgPath": "/assets/og/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way-card.svg"
+    },
     "tag:making-of": {
       "kind": "tag",
       "slug": "making-of",
@@ -603,6 +612,20 @@
       "pngPath": "/assets/og/tags/design.png",
       "svgPath": "/assets/og/tags/design.svg"
     },
+    "tag:llm": {
+      "kind": "tag",
+      "slug": "llm",
+      "hash": "f7ed630aec16921b12c2e8dace9e51a0c3851444",
+      "pngPath": "/assets/og/tags/llm.png",
+      "svgPath": "/assets/og/tags/llm.svg"
+    },
+    "tag:web-standards": {
+      "kind": "tag",
+      "slug": "web-standards",
+      "hash": "a95aa83c4d0699a63fd1a6c7d72e1c8bd7baf450",
+      "pngPath": "/assets/og/tags/web-standards.png",
+      "svgPath": "/assets/og/tags/web-standards.svg"
+    },
     "month:2026-04": {
       "kind": "month",
       "slug": "2026-04",
@@ -665,6 +688,13 @@
       "hash": "b5e55ba7c70211fbd16a33a04e2e123318effcfb",
       "pngPath": "/assets/og/series/accessibility.png",
       "svgPath": "/assets/og/series/accessibility.svg"
+    },
+    "series:the-post-framework-era": {
+      "kind": "series",
+      "slug": "the-post-framework-era",
+      "hash": "ee840b10c7d40cac08d5f7b838b7172ee86fd832",
+      "pngPath": "/assets/og/series/the-post-framework-era.png",
+      "svgPath": "/assets/og/series/the-post-framework-era.svg"
     }
   }
 }
