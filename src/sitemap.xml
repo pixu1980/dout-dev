@@ -161,6 +161,10 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://dout.dev/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://dout.dev/tags/making-of.html</loc>
     <changefreq>weekly</changefreq>
   </url>
@@ -285,6 +289,14 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://dout.dev/tags/llm.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://dout.dev/tags/web-standards.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://dout.dev/months/2026-04.html</loc>
     <changefreq>weekly</changefreq>
   </url>
@@ -318,6 +330,10 @@
   </url>
   <url>
     <loc>https://dout.dev/series/accessibility.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://dout.dev/series/the-post-framework-era.html</loc>
     <changefreq>weekly</changefreq>
   </url>
   <url>

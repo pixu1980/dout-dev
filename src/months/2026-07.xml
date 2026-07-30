@@ -6,7 +6,14 @@
     <description>RSS feed for posts from July 2026</description>
     <atom:link href="https://dout.dev/months/2026-07.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Sat, 25 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 30 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Vanilla JS + LLM Is the Only Way Forward (The Frameworks Did Their Job — Now Let Them Rest)</title>
+      <link>https://dout.dev/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.html</guid>
+      <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The industry ran a forty-four-meter circle and landed in your living room</description>
+    </item>
     <item>
       <title>Accessibility by Design (Not by Audit, Not by Checklist, by Design)</title>
       <link>https://dout.dev/posts/2026-07-25-accessibility-by-design.html</link>
