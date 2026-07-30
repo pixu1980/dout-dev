@@ -6,7 +6,7 @@
     "posts": [
       {
         "name": "2026-07-30-vanilla-js-plus-llm-is-the-only-way",
-        "title": "Vanilla JS + LLM Is the Only Way Forward (The Frameworks Did Their Job — Now Let Them Rest)",
+        "title": "Vanilla JS + LLM Is the Only Way Forward (The Frameworks Did Their Job - Now Let Them Rest)",
         "date": "2026-07-30T00:00:00.000Z",
         "dateString": "Thu Jul 30 2026",
         "path": "./src/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.html",
@@ -15,7 +15,7 @@
         "coverImage": "/assets/og/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way-card.png",
         "coverWidth": 1200,
         "coverHeight": 900,
-        "coverAlt": "Vanilla JS + LLM Is the Only Way Forward (The Frameworks Did Their Job — Now Let Them Rest)",
+        "coverAlt": "Vanilla JS + LLM Is the Only Way Forward (The Frameworks Did Their Job - Now Let Them Rest)",
         "tags": [
           {
             "key": "vanilla-js",
