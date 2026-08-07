@@ -229,7 +229,7 @@ All top-level pages MUST start with `<extends src="./layouts/base.html">` and im
 
 ### Acceptance Criteria (Excerpt)
 
-- Lighthouse Accessibility score: 100 (informational but not sole gate).
+- Theighthouse Accessibility score: 100 (informational but not sole gate).
 - No critical HTML validation errors.
 - Automated axe-core scan passes for generated pages in CI.
 - Manual screen reader (VoiceOver + NVDA) smoke flows: Home → Post → Tag → Search.
@@ -274,17 +274,17 @@ All top-level pages MUST start with `<extends src="./layouts/base.html">` and im
 
 - **build.yml**
   - Setup Node (LTS), install dev deps (frozen‑lockfile), `cms:build`, `vite build`.
-  - Esegue audit accessibilità veloce su HTML generati (facoltativo).
-  - Carica artifact `./dist`.
+  - Runs quick accessibility audit on generated HTML (optional).
+  - Uploads artifact `./dist`.
 
-- **deploy-gh-pages.yml** (opzione A)
-  - Deploy su GitHub Pages (branch `gh-pages`).
+- **deploy-gh-pages.yml** (option A)
+  - Deploy to GitHub Pages (branch `gh-pages`).
 
-- **deploy-netlify.yml** (opzione B)
+- **deploy-netlify.yml** (option B)
   - Trigger Netlify build via API.
 
-- **COPILOT_RULES.md** e **copilot-instructions.md**
-  - Regole d’uso (tono, formati commit, convenzioni codice, policy PR, note su a11y e vanilla‑first).
+- **COPILOT_RULES.md** and **copilot-instructions.md**
+  - Usage rules (tone, commit formats, code conventions, PR policy, notes on a11y and vanilla-first).’uso (tono, formati commit, convenzioni codice, policy PR, note su a11y e vanilla‑first).
 
 ---
 
@@ -399,7 +399,7 @@ pnpm run validate:a11y        # Accessibility validation
 
 - Format check for generated HTML
 - Fast test suite execution
-- Link validation for changed files
+- Theink validation for changed files
 
 **CI/CD Pipeline**:
 
@@ -479,24 +479,24 @@ pnpm run validate:a11y        # Accessibility validation
 Last updated: (auto-update expected in future automation) – Manual update for series integration & English translation.
 
 - pix-highlighter theme tokens (naming, light/dark variants) & language coverage.
-- Necessità di feed RSS/Atom.
+- RSS/Atom feed requirement.
 - Politica cache CDN (max‑age, immutable) e gestione 404 su hosting scelto.
-- Eventuale integrazione `about.html` con contenuti dinamici (es. repo stats GitHub) → se sì, solo client‑side.
+- Optional `about.html` integration with dynamic content (e.g. GitHub repo stats) → if so, client‑side only.
 
 ---
 
-## 18) Deliverables
+## 18. Deliverables
 
-- Struttura cartelle iniziale + file stub minimi per CMS e template engine.
-- Template base (`post.html`, `tag.html`, `month.html`) + un `layout.html` e alcuni componenti (`header`, `post-card`).
-- Script NPM + config Vite/PostCSS/Biome.
-- Workflows CI/CD pronti al deploy.
+- Initial folder structure + minimal stub files for CMS and template engine.
+- Base templates (`post.html`, `tag.html`, `month.html`) + a `layout.html` and some components (`header`, `post-card`).
+- NPM scripts + Vite/PostCSS/Biome config.
+- CI/CD workflows ready for deploy.
 
-## 19) Roadmap Plus (estensioni suggerite con impatto/sforzo)
+## 19. Roadmap Plus (suggested extensions with impact/effort)
 
-> Tutte le funzioni sono progettate “vanilla‑first” (0 dipendenze a runtime). Eventuali librerie menzionate rientrano **solo** tra le dev‑dependencies e sono **opzionali**.
+> All features are designed “vanilla‑first” (0 runtime dependencies). Any mentioned libraries fall **only** under dev‑dependencies and are **optional**.
 
-### 19.1 Contenuti & authoring
+### 19.1 Content & Authoring
 
 - **Draft & Scheduled Publishing**
   - Impatto: **Medio** · Sforzo: **Basso** · Dipendenze: nessuna (cron CI)
@@ -508,17 +508,17 @@ Last updated: (auto-update expected in future automation) – Manual update for 
 
 - **Related posts**
   - Impatto: **Medio** · Sforzo: **Medio** · Dipendenze: nessuna
-  - Checklist: matching per tag/mese; fallback su similarità titolo; max 4 elementi con descrizioni concise.
+  - Checklist: matching by tag/month; fallback on title similarity; max 4 items with concise descriptions.
 
-- **Link posts** (segnalazioni)
+- **Link posts** (bookmarks)
   - Impatto: **Medio** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: `link` nel front‑matter; `rel="noopener"`/`nofollow` configurabile; canonical esterno coerente.
 
-- **TOC auto‑generata**
+- **Auto‑generated TOC**
   - Impatto: **Medio** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: `<nav aria-labelledby="on-this-page">`; anchor sicure; skip link alla TOC.
 
-- **Footnotes accessibili**
+- **Accessible footnotes**
   - Impatto: **Medio** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: ancore bidirezionali; `aria-describedby`/`aria-label` adeguati; focus return.
 
@@ -526,21 +526,21 @@ Last updated: (auto-update expected in future automation) – Manual update for 
   - Impatto: **Basso** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: calcolo WPM in build; barra con rispetto `prefers-reduced-motion`.
 
-### 19.2 Accessibilità & UX
+### 19.2 Accessibility & UX
 
-- **Tema High‑Contrast + Dark/Light**
+- **High‑Contrast + Dark/Light theme**
   - Impatto: **Alto** · Sforzo: **Medio** · Dipendenze: nessuna
   - Checklist: supporto `prefers-contrast`/`prefers-color-scheme`; toggle persistito; contrasto AAA.
 
-- **Riduzione animazioni**
+- **Reduced animations**
   - Impatto: **Medio** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: media query `prefers-reduced-motion`; rimozione parallax/transizioni non essenziali.
 
-- **Keyboard shortcuts opzionali**
+- **Optional keyboard shortcuts**
   - Impatto: **Basso** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: `/` → focus search; help scorciatoie; `aria-describedby` e disattivazione via preferenze.
 
-- **Annunci ARIA (live regions)**
+- **ARIA announcements (live regions)**
   - Impatto: **Medio** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: `aria-live="polite"` per risultati ricerca/paginazione; messaggi non intrusivi.
 
@@ -548,21 +548,21 @@ Last updated: (auto-update expected in future automation) – Manual update for 
   - Impatto: **Basso** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: contenuto principale, link espansi tra parentesi, rimozione elementi decorativi.
 
-### 19.3 Performance & immagini
+### 19.3 Performance & images
 
 - **Responsive images (srcset/sizes)**
   - Impatto: **Alto** · Sforzo: **Medio** · Dipendenze: **opz.** `sharp` per generare varianti
   - Checklist: `loading=lazy`, `decoding=async`, `fetchpriority` solo per LCP; audit LCP migliorato.
 
-- **AVIF/WebP con fallback**
+- **AVIF/WebP with fallback**
   - Impatto: **Medio** · Sforzo: **Medio** · Dipendenze: **opz.** `sharp`
   - Checklist: picture‑element; fallback PNG/JPEG; controllo dimensioni.
 
-- **Critical CSS inline + estrazione per pagina**
+- **Critical CSS inline + per‑page extraction**
   - Impatto: **Medio** · Sforzo: **Medio** · Dipendenze: nessuna
   - Checklist: CSS critico sotto 10KB; nessun FOIT/FOUT indesiderato.
 
-- **Preload mirato**
+- **Targeted preload**
   - Impatto: **Basso** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: `<link rel="preload">` per font/CSS critici; evitare over‑preloading.
 
@@ -588,13 +588,13 @@ Last updated: (auto-update expected in future automation) – Manual update for 
   - Impatto: **Medio** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: feed validi; includere titolo, link, date, summary.
 
-### 19.5 Ricerca (client‑side)
+### 19.5 Search (client‑side)
 
-- **Filtri per tag/mese + ordinamento**
+- **Tag/month filters + sorting**
   - Impatto: **Medio** · Sforzo: **Basso** · Dipendenze: nessuna
-  - Checklist: combinazione filtri; stato URL (query string); annunci ARIA dei risultati.
+  - Checklist: filter combination; URL state (query string); ARIA announcements for results.
 
-- **Fuzzy match leggero**
+- **Lightweight fuzzy match**
   - Impatto: **Medio** · Sforzo: **Medio** · Dipendenze: nessuna
   - Checklist: trigrammi o Levenshtein; sinonimi configurabili.
 
@@ -602,33 +602,33 @@ Last updated: (auto-update expected in future automation) – Manual update for 
   - Impatto: **Basso** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: chunk JSON; debounce 150ms; evitare blocchi main‑thread.
 
-### 19.6 PWA (opzionale)
+### 19.6 PWA (optional)
 
-- **Service Worker per cache offline**
+- **Service Worker for offline cache**
   - Impatto: **Medio** · Sforzo: **Medio** · Dipendenze: nessuna (SW vanilla)
   - Checklist: strategie cache‑first per pagine; network‑first per indici; aggiornamento controllato.
 
 - **App Manifest**
   - Impatto: **Basso** · Sforzo: **Basso** · Dipendenze: nessuna
-  - Checklist: icone, tema, display `minimal-ui`; installabilità verificata.
+  - Checklist: icons, theme, display `minimal-ui`; verified installability.
 
 ### 19.7 Analytics & privacy
 
-- **Analytics senza cookie**
+- **Cookie‑less analytics**
   - Impatto: **Medio** · Sforzo: **Basso** · Dipendenze: nessuna (server‑logs o script minimale)
   - Checklist: eventi outbound/copy; rispetto `DNT`.
 
-### 19.8 Sicurezza
+### 19.8 Security
 
-- **CSP strict + SRI**
+- **Strict CSP + SRI**
   - Impatto: **Alto** · Sforzo: **Medio** · Dipendenze: nessuna
   - Checklist: default‑src 'self'; nonce/hash per inline; SRI per asset terzi.
 
-- **Sanitizzazione Markdown (build)**
+- **Markdown sanitization (build)**
   - Impatto: **Alto** · Sforzo: **Basso** · Dipendenze: nessuna (whitelist semplice)
   - Checklist: rimozione tag/script non consentiti; escape sicuro.
 
-### 19.9 CI/CD & qualità
+### 19.9 CI/CD & quality
 
 - **Link checker + spell‑check**
   - Impatto: **Basso** · Sforzo: **Basso** · Dipendenze: nessuna
@@ -652,13 +652,13 @@ Last updated: (auto-update expected in future automation) – Manual update for 
   - Impact: **Medium** · Effort: **Low** · Dependencies: none
   - Checklist: keep UI, metadata, feeds, and editorial copy aligned to one canonical English locale.
 
-### 19.11 Community & interazioni
+### 19.11 Community & interactions
 
 - **Webmentions (ingest in build)**
   - Impatto: **Basso** · Sforzo: **Medio** · Dipendenze: **opz.** endpoint webmention.io
   - Checklist: moderazione via JSON; UI minimale sotto al post.
 
-- **Giscus / commenti su issue**
+- **Giscus / issue comments**
   - Impatto: **Basso** · Sforzo: **Basso** · Dipendenze: nessuna (embedding deferito)
   - Checklist: caricamento on‑interaction; `prefers-reduced-motion` rispettato.
 
@@ -668,91 +668,91 @@ Last updated: (auto-update expected in future automation) – Manual update for 
   - Impatto: **Medio** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: boilerplate front‑matter; cartella immagini; naming corretto `YYYY‑MM‑DD‑slug.md`.
 
-- **Anteprima bozze**
+- **Draft preview**
   - Impatto: **Basso** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: server dev che include draft; watermark “Bozza”.
 
-- **Regole Copilot**
+- **Copilot rules**
   - Impatto: **Basso** · Sforzo: **Basso** · Dipendenze: nessuna
   - Checklist: snippet esempio, checklist a11y, convenzioni commit.
 
-## 20) Delta – Specifiche richieste (paginazione, skip‑link, lazy reveal, cutting‑edge + policy browser)
+## 20. Delta – Required specifications (pagination, skip‑link, lazy reveal, cutting‑edge + browser policy)
 
-Questa sezione integra e dettaglia funzioni già accennate nel canvas, rendendole **vincolanti** con accettazione e implementazione.
+This section integrates and details features already mentioned in the canvas, making them **binding** with acceptance and implementation.
 
-### 20.1 Paginazione universale (liste post)
+### 20.1 Universal pagination (post lists)
 
-**Scope**: pagine _Mese_, _Tag_ (statiche, generate dal CMS) e _Ricerca_ (client‑side).
+**Scope**: _Month_, _Tag_ pages (static, generated by CMS) and _Search_ (client‑side).
 
-**Regole comuni**
+**Common rules**
 
-- **Dimensione pagina**: `PAGE_SIZE = 10` (configurabile in `./scripts/cms/config.mjs`).
-- **Navigazione**: `<nav aria-label="Pagination">` con **first / prev / numeri / next / last**.
-- **Accessibilità**: stato pagina corrente con `aria-current="page"`; ellissi non cliccabili con `aria-hidden="true"` e testo equivalente per SR.
-- **Rel**: link con `rel="prev"` e `rel="next"` dove applicabile.
+- **Page size**: `PAGE_SIZE = 10` (configurable in `./scripts/cms/config.mjs`).
+- **Navigation**: `<nav aria-label="Pagination">` with **first / prev / numbers / next / last**.
+- **Accessibility**: current page state with `aria-current="page"`; non‑clickable ellipses with `aria-hidden="true"` and equivalent text for SR.
+- **Rel**: links with `rel="prev"` and `rel="next"` where applicable.
 
-**URL statici (Tag/Mese)**
+**Static URLs (Tag/Month)**
 
-- **Pagina 1** resta l’URL “piatto” già previsto (es. `./src/tags/a11y.html`, `./src/months/2024-05.html`).
-- **Pagine successive**: struttura a cartelle, es. `./src/tags/a11y/2/index.html`, `./src/tags/a11y/3/index.html` (idem per `months/YYYY-MM/<n>/index.html`).
-- Il CMS genera automaticamente le sottopagine e inserisce i collegamenti nella **pagination component**.
+- **Page 1** keeps the’URL “piatto” already planned (e.g. `./src/tags/a11y.html`, `./src/months/2024-05.html`).
+- **Subsequent pages**: folder structure, e.g. `./src/tags/a11y/2/index.html`, `./src/tags/a11y/3/index.html` (same for `months/YYYY-MM/<n>/index.html`).
+- The CMS automatically generates subpages and inserts links in the **pagination component**.
 
-**Ricerca (client‑side)**
+**Search (client‑side)**
 
 - Paginazione in JS con lo stesso schema di bottoni e **annunci ARIA** (`aria-live="polite"`) che comunicano “Mostrati risultati X–Y di Z”.
-- Stato della pagina serializzato in URL (es. `?q=grid&page=2`) per deep-link.
+- Page state serialized in URL (e.g. `?q=grid&page=2`) for deep‑link.
 
-**Componenti**
+**Components**
 
-- `./src/components/pagination.html` – logica numeri + ellissi inclusa via template engine.
+- `./src/components/pagination.html` – number logic + ellipses included via template engine.
 
-**Criteri di accettazione**
+**Acceptance criteria**
 
-- Tastiera: è possibile raggiungere tutti i controlli e identificare la pagina corrente.
-- SEO: no duplicati-`rel=prev/next`, canonical coerenti (pagina 1 = canonical "flat").
+- Keyboard: all controls reachable and current page identifiable.
+- SEO: no `rel=prev/next` duplicates, consistent canonicals (page 1 = canonical "flat").
 
-### 20.2 Skip to content (rafforzamento)
+### 20.2 Skip to content (reinforcement)
 
 **Component**: `./src/components/skip-link.html` incluso in tutti i layout, posizionato per primo nel `<body>`.
 
 **Target**: l’elemento `<main id="main">` in tutti i layout (uniformato-ref §7).
 
-**Stile**: visibile al focus, contrasto AAA, focus ring evidente; invisibile _off-focus_ ma non con `display:none`.
+**Style**: visible on focus, AAA contrast, clear focus ring; invisible _off‑focus_ but not with `display:none`.
 
-**Criteri di accettazione**
+**Acceptance criteria**
 
 - Con `Tab` al primo colpo compaia il link “Salta al contenuto”.
-- L’attivazione porta il focus al primo heading significativo in `<main>`.
+- The’attivazione porta il focus al primo heading significativo in `<main>`.
 
 ### 20.3 Lazy images “on reveal”
 
-**Approccio**: doppio livello
+**Approach**: dual layer
 
 1. **Native lazy**: `loading="lazy"`, `decoding="async"` di default.
 2. **On‑reveal** via **IntersectionObserver**: immagini inizialmente con `data-src`/`data-srcset`; al reveal impostiamo `src`/`srcset` e applichiamo una classe `is-revealed` per una transizione **soft**.
 
-**Fallback**: se `IntersectionObserver` non è supportato → degrada al solo `loading="lazy"` (puro HTML). Sempre presente `<noscript>` con immagine eager.
+**Fallback**: if `IntersectionObserver` is not supported → degrades to `loading="lazy"` only (pure HTML). Always present `<noscript>` with eager image.
 
-**Accessibilità & motion**: animazioni di reveal disattivate con `@media (prefers-reduced-motion: reduce)`.
+**Accessibility & motion**: reveal animations disabled with `@media (prefers-reduced-motion: reduce)`.
 
-**Criteri di accettazione**
+**Acceptance criteria**
 
-- Nessun layout shift significativo (riservare dimensioni con `width`/`height` o CSS `aspect-ratio`).
-- Immagine _LCP_ può usare `fetchpriority="high"` e non è lazy.
+- No significant layout shift (reserve dimensions with `width`/`height` or CSS `aspect-ratio`).
+- _LCP_ image can use `fetchpriority="high"` and is not lazy.
 
 ### 20.4 Cutting‑edge APIs + Policy browser “last 2 majors”
 
-**Policy di supporto**
+**Support policy**
 
 - Target: **ultime 2 major** stabili di Chrome, Firefox, Safari, Edge.
-- Niente polyfill di compatibilità estesi; **progressive enhancement** obbligatorio.
+- No extended compatibility polyfills; **progressive enhancement** mandatory.
 
-**Impostazioni build**
+**Build settings**
 
 - Vite: `build.target = 'es2022'` (o `esnext` se non rompe) e output ESM.
 - `browserslist` (documentativo, per audit) nel `package.json`:
   - `"last 2 Chrome versions", "last 2 Firefox versions", "last 2 Safari versions", "last 2 Edge versions"`.
-  - (Autoprefixer non è richiesto; resta opzionale e non incluso.)
+  - (Autoprefixer is not required; remains optional and not included.)
 
 **API moderne da utilizzare con PE**
 
@@ -760,9 +760,9 @@ Questa sezione integra e dettaglia funzioni già accennate nel canvas, rendendol
 - **Navigation API** per intercettare navigazioni interne _non-breaking_ dove utile; fallback tradizionale.
 - **IntersectionObserver** per lazy‑reveal di immagini e osservazioni sezioni (TOC attiva).
 - **requestIdleCallback** (con fallback a `setTimeout`) per lavori non critici (indicizzazione ricerca, ecc.).
-- **CSS avanzato** (senza build): `:has()`, **Container Queries** (`@container`), `accent-color`, `color-mix()`, `:focus-visible`, media `prefers-contrast`/`prefers-reduced-motion`.
+- **Advanced CSS** (build‑free): `:has()`, **Container Queries** (`@container`), `accent-color`, `color-mix()`, `:focus-visible`, media `prefers-contrast`/`prefers-reduced-motion`.
 
-**Criteri di accettazione**
+**Acceptance criteria**
 
 - Con feature disattivata/assente, l’esperienza resta funzionale e accessibile (no errori JS).
 - Documentazione in `README` della policy e dei fallback applicati.

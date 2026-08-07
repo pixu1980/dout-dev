@@ -149,7 +149,7 @@ Quando modifichi colori/stili:
 - [ ] Se accent-sensitive, testa con `body[data-accent='violet']` e `body[data-accent='green']`
 - [ ] Test tema switcher [main.js:28-57](../src/scripts/main.js#L28-L57)
 - [ ] Test accent picker [main.js:58-75](../src/scripts/main.js#L58-L75)
-- [ ] Evita hardcoding colori (sono solo 3 eccezioni per code blocks)
+- [ ] Avoid hardcoding colors (only 3 exceptions for code blocks)
 
 ---
 

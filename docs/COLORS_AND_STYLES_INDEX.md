@@ -1,195 +1,195 @@
-# Documentazione Colori e Stili - dout-dev
+# Colors & Styles Documentation - dout-dev
 
-## 📑 Indice della Documentazione
+## 📑 Documentation Index
 
-Questa documentazione fornisce una mappa completa della struttura dei colori, dei gradienti e degli stili del progetto dout.dev.
-
----
-
-## 📚 File di Documentazione
-
-### 1. **[COLOR_STYLES_MAP.md](COLOR_STYLES_MAP.md)** - Mappa Completa e Dettagliata
-
-**Migliore per:** Ricerca approfondita, comprensione completa dell'architettura
-
-**Contenuti:**
-
-- ✅ Tutti i file SCSS/CSS in src/styles/ e scripts/
-- ✅ Identificazione completa di colori, variabili CSS, custom properties
-- ✅ Tutti i gradienti con posizione e codice esatto
-- ✅ Struttura delle componenti con esempi di colori hardcoded e dinamici
-- ✅ Sistema di tema light/dark e accenti (default, violet, green)
-- ✅ Layout dettagliato dell'header con HTML e CSS
-- ✅ 12 sezioni complete + tabelle riassuntive
-
-**Sezioni:**
-
-1. File SCSS/CSS
-2. Variabili CSS in :root
-3. Selettori di tema
-4. Gradienti CSS
-5. Sistemi di tema hardcoded
-6. Componenti e colori
-7. Header layout
-8. Sistema di temi JavaScript
-9. Tabella colori per tema
-10. Guida color mixing
-11. Note per sviluppatori
-12. Appendici
-
-**Link diretto:** [COLOR_STYLES_MAP.md](COLOR_STYLES_MAP.md)
+This documentation provides a complete map of the color structure, gradients, and styles of the dout.dev project.
 
 ---
 
-### 2. **[COLOR_STYLES_QUICK_REFERENCE.md](COLOR_STYLES_QUICK_REFERENCE.md)** - Guida di Riferimento Veloce
+## 📚 Documentation Files
 
-**Migliore per:** Consultazione rapida durante lo sviluppo, link diretti
+### 1. **[COLOR_STYLES_MAP.md](COLOR_STYLES_MAP.md)** - Complete and Detailed Map
 
-**Contenuti:**
+**Best for:** In-depth research, complete architecture understanding
 
-- 📍 Link diretto ai file con numero di righe
-- 🎨 Accessi rapidi ai colori per tema
-- 🌊 Tabella gradienti con ubicazione
-- 🧩 Mappa componenti → colori
-- 🎛️ Sistema di tema JavaScript
-- 🎯 Checklist per modifiche
-- 📊 Tabella veloce variabili
-- 🔗 Link diretti ai componenti colorati
+**Contents:**
 
-**Link diretto:** [COLOR_STYLES_QUICK_REFERENCE.md](COLOR_STYLES_QUICK_REFERENCE.md)
+- ✅ All SCSS/CSS files in src/styles/ and scripts/
+- ✅ Complete identification of colors, CSS variables, custom properties
+- ✅ All gradients with position and exact code
+- ✅ Component structure with hardcoded and dynamic color examples
+- ✅ Light/dark theme system and accents (default, violet, green)
+- ✅ Detailed header layout with HTML and CSS
+- ✅ 12 complete sections + summary tables
+
+**Sections:**
+
+1. SCSS/CSS Files
+2. CSS Variables in :root
+3. Theme Selectors
+4. CSS Gradients
+5. Hardcoded Theme Systems
+6. Components and Colors
+7. Header Layout
+8. JavaScript Theme System
+9. Color Table by Theme
+10. Color Mixing Guide
+11. Developer Notes
+12. Appendices
+
+**Direct link:** [COLOR_STYLES_MAP.md](COLOR_STYLES_MAP.md)
 
 ---
 
-### 3. **[COLOR_PALETTE_VISUAL.html](COLOR_PALETTE_VISUAL.html)** - Visualizzazione Interattiva
+### 2. **[COLOR_STYLES_QUICK_REFERENCE.md](COLOR_STYLES_QUICK_REFERENCE.md)** - Quick Reference Guide
 
-**Migliore per:** Visualizzazione dei colori, preview gradienti, sviluppatori visual
+**Best for:** Quick reference during development, direct links
 
-**Contenuti (in HTML interattivo):**
+**Contents:**
 
-- 🎨 Swatches di tutti i colori principali
-- 🌟 Accenti (orange/violet/green) con hover effects
-- ☀️ Tema light completo
-- 🌙 Tema dark completo
-- 🌊 Anteprima gradienti in tempo reale
-- 🧩 Componenti sample (button, tag, link)
-- 📋 Tabelle di riferimento colori
+- 📍 Direct link to files with line numbers
+- 🎨 Quick color access by theme
+- 🌊 Gradients table with location
+- 🧩 Components → colors map
+- 🎛️ JavaScript theme system
+- 🎯 Modification checklist
+- 📊 Quick variable table
+- 🔗 Direct links to colored components
 
-**Come aprire:**
+**Direct link:** [COLOR_STYLES_QUICK_REFERENCE.md](COLOR_STYLES_QUICK_REFERENCE.md)
+
+---
+
+### 3. **[COLOR_PALETTE_VISUAL.html](COLOR_PALETTE_VISUAL.html)** - Interactive Visualization
+
+**Best for:** Color visualization, gradient preview, visual developers
+
+**Contents (interactive HTML):**
+
+- 🎨 Swatches of all main colors
+- 🌟 Accents (orange/violet/green) with hover effects
+- ☀️ Complete light theme
+- 🌙 Complete dark theme
+- 🌊 Real-time gradient preview
+- 🧩 Sample components (button, tag, link)
+- 📋 Color reference tables
+
+**How to open:**
 
 ```bash
-# Nel progetto, apri nel browser
+# In the project, open in browser
 open docs/COLOR_PALETTE_VISUAL.html
 
-# Oppure utilizza il server VS Code:
-# Tasto destro → "Open with Live Server"
+# Or use VS Code server:
+# Right click → "Open with Live Server"
 ```
 
-**Link diretto:** [COLOR_PALETTE_VISUAL.html](COLOR_PALETTE_VISUAL.html)
+**Direct link:** [COLOR_PALETTE_VISUAL.html](COLOR_PALETTE_VISUAL.html)
 
 ---
 
-## 🚀 Come Usare Questa Documentazione
+## 🚀 How to Use This Documentation
 
-### **Scenario 1: "Devo modificare il colore dei pulsanti"**
+### **Scenario 1: "I need to change button colors"**
 
-→ [COLOR_STYLES_QUICK_REFERENCE.md - Sezione Componenti](COLOR_STYLES_QUICK_REFERENCE.md#-componenti--colori)
+→ [COLOR_STYLES_QUICK_REFERENCE.md - Components Section](COLOR_STYLES_QUICK_REFERENCE.md#-components--colors)
 
-### **Scenario 2: "Dove sono esattamente le variabili CSS di colore?"**
+### **Scenario 2: "Where exactly are the CSS color variables?"**
 
-→ [COLOR_STYLES_MAP.md - Sezione 2 "Variabili CSS Definite in :root"](COLOR_STYLES_MAP.md#2-variabili-css-definite-in-root)
+→ [COLOR_STYLES_MAP.md - Section 2 "CSS Variables Defined in :root"](COLOR_STYLES_MAP.md#2-css-variables-defined-in-root)
 
-### **Scenario 3: "Come funziona il theme switcher?"**
+### **Scenario 3: "How does the theme switcher work?"**
 
-→ [COLOR_STYLES_QUICK_REFERENCE.md - Sezione Sistema di Tema](COLOR_STYLES_QUICK_REFERENCE.md#-sistema-di-tema)
+→ [COLOR_STYLES_QUICK_REFERENCE.md - Theme System Section](COLOR_STYLES_QUICK_REFERENCE.md#-theme-system)
 
-### **Scenario 4: "Voglio visualizzare tutti i colori"**
+### **Scenario 4: "I want to visualize all colors"**
 
-→ [COLOR_PALETTE_VISUAL.html](COLOR_PALETTE_VISUAL.html) ← Apri in browser
+→ [COLOR_PALETTE_VISUAL.html](COLOR_PALETTE_VISUAL.html) ← Open in browser
 
-### **Scenario 5: "Devo aggiungere un nuovo accento colore"**
+### **Scenario 5: "I need to add a new accent color"**
 
-→ [COLOR_STYLES_MAP.md - Sezione 8 "Selettori di Tema"](COLOR_STYLES_MAP.md#3-selettori-di-tema)
+→ [COLOR_STYLES_MAP.md - Section 8 "Theme Selectors"](COLOR_STYLES_MAP.md#3-theme-selectors)
 
 ---
 
-## 🎯 Sommario Veloce dei Colori
+## 🎯 Quick Color Summary
 
-### **Accenti** (3 opzioni)
+### **Accents** (3 options)
 
-| Nome             | HSL          | Uso                |
+| Name             | HSL          | Use                |
 | ---------------- | ------------ | ------------------ |
 | Default (Orange) | 16° 95% 58%  | Primary color      |
-| Violet           | 322° 72% 62% | Accent alternativo |
-| Green            | 145° 64% 48% | Accent alternativo |
+| Violet           | 322° 72% 62% | Alternative accent |
+| Green            | 145° 64% 48% | Alternative accent |
 
-### **Tema Light** (default)
+### **Light Theme** (default)
 
-| Elemento   | Colore                 |
+| Element    | Color                  |
 | ---------- | ---------------------- |
 | Background | #f5efe6 (beige)        |
-| Text       | #131117 (nero scuro)   |
+| Text       | #131117 (dark)         |
 | Surface    | rgba(255,255,255,0.74) |
 
-### **Tema Dark** (@media prefers-color-scheme: dark)
+### **Dark Theme** (@media prefers-color-scheme: dark)
 
-| Elemento   | Colore                  |
-| ---------- | ----------------------- |
-| Background | #0f0e13 (nero profondo) |
-| Text       | #f7f1eb (bianco caldo)  |
-| Surface    | rgba(27,24,33,0.72)     |
-
----
-
-## 🔧 Punti di Ingresso Principali nel Codice
-
-| File                                                        | Scopo                      | Riga                                |
-| ----------------------------------------------------------- | -------------------------- | ----------------------------------- |
-| [src/styles/index.css](../src/styles/index.css)               | Variabili CSS + Componenti | 1-110 (tokens), 189-191 (gradienti) |
-| [src/components/header.html](../src/components/header.html) | Header layout              | 1-40                                |
-| [src/scripts/main.js](../src/scripts/main.js)               | Theme/Accent logic         | 28-75                               |
+| Element    | Color                 |
+| ---------- | --------------------- |
+| Background | #0f0e13 (deep dark)   |
+| Text       | #f7f1eb (warm white)  |
+| Surface    | rgba(27,24,33,0.72)   |
 
 ---
 
-## 📊 Statistiche Progetto
+## 🔧 Main Entry Points in Code
 
-- **CSS Entry Point:** 1 (index.css)
+| File                                                        | Purpose                  | Line                                |
+| ----------------------------------------------------------- | ------------------------ | ----------------------------------- |
+| [src/styles/index.css](../src/styles/index.css)               | CSS Variables + Components | 1-110 (tokens), 189-191 (gradients) |
+| [src/components/header.html](../src/components/header.html) | Header layout            | 1-40                                |
+| [src/scripts/main.js](../src/scripts/main.js)               | Theme/Accent logic       | 28-75                               |
+
+---
+
+## 📊 Project Statistics
+
+- **CSS Entry Points:** 1 (index.css)
 - **CSS Layer Files:** 7
-- **Custom Properties CSS:** 30+
-- **Temi:** 2 (light + dark)
-- **Accenti:** 3 (default, violet, green)
-- **Gradienti:** 2 (body background + feature cards)
-- **Componenti Colorate:** 10+
+- **CSS Custom Properties:** 30+
+- **Themes:** 2 (light + dark)
+- **Accents:** 3 (default, violet, green)
+- **Gradients:** 2 (body background + feature cards)
+- **Colored Components:** 10+
 - **Hardcoded Colors:** 3 (pre code block, button text, copy button)
 
 ---
 
-## ⚡ Azioni Comuni
+## ⚡ Common Actions
 
-### Aggiungere un nuovo accento
+### Add a new accent
 
-1. Modifica [src/styles/index.css](../src/styles/index.css#L101-L110) → aggiungi `body[data-accent='new'] { --accent-h: XXX; }`
-2. Modifica [src/components/header.html](../src/components/header.html#L20-L22) → aggiungi nuovo button `.accent-dot`
-3. Modifica [src/scripts/main.js](../src/scripts/main.js#L58-L75) → aggiungi opzione nel picker
+1. Edit [src/styles/index.css](../src/styles/index.css#L101-L110) → add `body[data-accent='new'] { --accent-h: XXX; }`
+2. Edit [src/components/header.html](../src/components/header.html#L20-L22) → add new `.accent-dot` button
+3. Edit [src/scripts/main.js](../src/scripts/main.js#L58-L75) → add option in the picker
 
-### Modificare colore tema light
+### Change light theme color
 
-1. Apri [src/styles/index.css](../src/styles/index.css#L1-L50)
-2. Modifica il colore desiderato in `:root`
-3. Sincronizza con `@media (prefers-color-scheme: dark)` se necessario
+1. Open [src/styles/index.css](../src/styles/index.css#L1-L50)
+2. Modify the desired color in `:root`
+3. Sync with `@media (prefers-color-scheme: dark)` if needed
 
-### Cambiar gradiente body
+### Change body gradient
 
-1. Vai a [src/styles/index.css](../src/styles/index.css#L189-L191)
-2. Modifica la `background:` nel selettore `body`
+1. Go to [src/styles/index.css](../src/styles/index.css#L189-L191)
+2. Modify `background:` in the `body` selector
 
 ---
 
-## 📝 Note Importanti
+## 📝 Important Notes
 
-✅ **Best Practice:** Usa sempre custom properties `var(--*)` per i colori
-✅ **Supporto Temi:** Definisci colori sia in light che in dark
-✅ **Accenti:** Usa il sistema HSL per facilitare variazioni
-⚠️ **Hardcoding:** Evita colori hardcoded; attualmente solo 3 eccezioni minori
+✅ **Best Practice:** Always use custom properties `var(--*)` for colors
+✅ **Theme Support:** Define colors in both light and dark
+✅ **Accents:** Use the HSL system to facilitate variations
+⚠️ **Hardcoding:** Avoid hardcoded colors; currently only 3 minor exceptions
 
 ---
 
@@ -202,34 +202,34 @@ open docs/COLOR_PALETTE_VISUAL.html
 
 ---
 
-## 📌 Ultimo Aggiornamento
+## 📌 Last Updated
 
-- **Data:** Aprile 2026
-- **Versione Progetto:** dout.dev (ramo principale)
-- **Browser Support:** Tutte le versioni moderne (CSS Grid, CSS Custom Properties, color-mix)
-
----
-
-## ❓ Domande Frequenti
-
-**D: Come cambio tema da light a dark a runtime?**
-A: Il JavaScript in [src/scripts/main.js](../src/scripts/main.js#L28-L57) gestisce questo. Guarda la funzione `initColorSchemeSwitcher()` → imposta `document.documentElement.dataset.colorScheme`.
-
-**D: Come aggiungo un nuovo accento?**
-A: Segui la sezione "Azioni Comuni" → "Aggiungere un nuovo accento" di questo file.
-
-**D: Quali colori sono hardcoded?**
-A: Solo 3:
-
-- `#111014` e `#f5f2ee` nel pre code block
-- `#0f0b0a` nel pulsante primario text
-
-**D: Posso vedere l'anteprima di tutti i colori?**
-A: Sì! Apri [COLOR_PALETTE_VISUAL.html](COLOR_PALETTE_VISUAL.html) nel browser.
-
-**D: Come sincronizzare i commenti Giscus col tema?**
-A: Vedi [src/scripts/main.js](../src/scripts/main.js#L8-L24) → funzione `syncGiscusTheme()`.
+- **Date:** April 2026
+- **Project Version:** dout.dev (main branch)
+- **Browser Support:** All modern versions (CSS Grid, CSS Custom Properties, color-mix)
 
 ---
 
-**Buona documentazione! 🚀**
+## ❓ Frequently Asked Questions
+
+**Q: How do I change theme from light to dark at runtime?**
+A: The JavaScript in [src/scripts/main.js](../src/scripts/main.js#L28-L57) handles this. See the `initColorSchemeSwitcher()` function → sets `document.documentElement.dataset.colorScheme`.
+
+**Q: How do I add a new accent?**
+A: Follow the "Common Actions" → "Add a new accent" section of this file.
+
+**Q: Which colors are hardcoded?**
+A: Only 3:
+
+- `#111014` and `#f5f2ee` in the pre code block
+- `#0f0b0a` in the primary button text
+
+**Q: Can I see a preview of all colors?**
+A: Yes! Open [COLOR_PALETTE_VISUAL.html](COLOR_PALETTE_VISUAL.html) in the browser.
+
+**Q: How do I sync Giscus comments with the theme?**
+A: See [src/scripts/main.js](../src/scripts/main.js#L8-L24) → `syncGiscusTheme()` function.
+
+---
+
+**Happy documenting! 🚀**

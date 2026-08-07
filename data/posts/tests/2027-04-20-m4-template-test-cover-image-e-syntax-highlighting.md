@@ -1,31 +1,31 @@
 ---
-title: 'M4 Template Test - Cover Image e Syntax Highlighting'
+title: 'M4 Template Test - Cover Image and Syntax Highlighting'
 date: '2027-04-20'
 published: false
 tags: ['Test', 'M4', 'syntax-highlight-element', 'Cover Image']
-description: 'Post di test per verificare le funzionalità M4 - cover image, pinned badge e syntax highlighting con syntax-highlight-element'
+description: 'Test post to verify M4 features - cover image, pinned badge and syntax highlighting with syntax-highlight-element'
 cover_image: '../assets/images/alexandr-podvalny-220262-unsplash.jpg'
 canonical_url: false
 ---
 
-Questo è un post di test per verificare tutte le funzionalità implementate nel **M4 - Post Page**.
+This is a test post to verify all features implemented in **M4 - Post Page**.
 
-## Cover Image e Pinned Badge
+## Cover Image and Pinned Badge
 
-Questo post ha:
+This post has:
 
-- ✅ **Cover Image**: Immagine di copertina caricata con `fetchpriority="high"`
-- ✅ **Pinned Badge**: Badge "📌 Post in evidenza" per post in evidenza
-- ✅ **Metadata avanzata**: Schema.org BlogPosting completo
+- ✅ **Cover Image**: Cover image loaded with `fetchpriority="high"`
+- ✅ **Pinned Badge**: "📌 Featured post" badge for featured posts
+- ✅ **Advanced Metadata**: Complete Schema.org BlogPosting
 
-## Syntax Highlighting con syntax-highlight-element
+## Syntax Highlighting with syntax-highlight-element
 
-Testiamo il syntax highlighting per vari linguaggi:
+Let's test syntax highlighting for various languages:
 
 ### JavaScript
 
 ```javascript
-// Esempio JavaScript
+// JavaScript example
 const blogPost = {
   title: 'M4 Template Test',
   author: 'dout.dev',
@@ -46,7 +46,7 @@ addEventListener('DOMContentLoaded', () => {
 ### CSS
 
 ```css
-/* Esempio CSS con design tokens */
+/* CSS example with design tokens */
 .post-cover-image {
   width: 100%;
   height: auto;
@@ -68,10 +68,10 @@ addEventListener('DOMContentLoaded', () => {
 ### HTML
 
 ```html
-<!-- Esempio HTML con Schema.org -->
+<!-- HTML example with Schema.org -->
 <article class="post">
   <header class="post-header">
-    <div class="post-badge post-badge--pinned" data-pinned="true">📌 Post in evidenza</div>
+    <div class="post-badge post-badge--pinned" data-pinned="true">📌 Featured post</div>
     <h1>{{ title }}</h1>
     <div class="post-meta">
       <time datetime="{{ date }}">{{ date | date:'%d %B %Y' }}</time>
@@ -88,7 +88,7 @@ addEventListener('DOMContentLoaded', () => {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "M4 Template Test",
-  "description": "Post di test per M4",
+  "description": "Test post for M4",
   "datePublished": "2024-12-27T10:00:00.000Z",
   "author": {
     "@type": "Person",
@@ -102,7 +102,7 @@ addEventListener('DOMContentLoaded', () => {
 
 ```bash
 #!/bin/bash
-# Script per build e test
+# Build and test script
 echo "Building CMS..."
 npm run cms:build
 
@@ -110,12 +110,12 @@ echo "Starting dev server..."
 npm run dev
 ```
 
-## Funzionalità Testate
+## Tested Features
 
-- [x] **Template post.html aggiornato** con layout hook
-- [x] **Metadata completa**: title, meta description, canonical, JSON-LD BlogPosting
-- [x] **Support coverImage**: immagine di copertina con attributi performance
-- [x] **Support pinned badge**: badge per post in evidenza (mostrato solo in listings)
-- [x] **syntax-highlight-element integrato**: syntax highlighting per tutti i linguaggi specificati
+- [x] **Updated post.html template** with layout hooks
+- [x] **Complete metadata**: title, meta description, canonical, JSON-LD BlogPosting
+- [x] **coverImage support**: cover image with performance attributes
+- [x] **pinned badge support**: badge for featured posts (shown only in listings)
+- [x] **syntax-highlight-element integrated**: syntax highlighting for all specified languages
 
-La checklist M4 dovrebbe essere completamente implementata! 🎉
+The M4 checklist should be fully implemented! 🎉

@@ -272,20 +272,20 @@
 **Implementation Status**:
 
 - ✅ Templates for archives present (`tag.html`, `month.html`, `series.html`)
-- ✅ 19 tag pages e 11 month pages generati
-- ✅ RSS feed generati per ogni tag (`src/tags/<slug>.xml`) e mese (`src/months/<YYYY-MM>.xml`)
-- ✅ Head arricchito con `<link rel="alternate" type="application/rss+xml">` e meta OG/Twitter
-- ⚠️ Pagination rinviata a M6 (config PAGE_SIZE già presente)
+- ✅ 19 tag pages and 11 month pages generated
+- ✅ RSS feeds generated for each tag (`src/tags/<slug>.xml`) and month (`src/months/<YYYY-MM>.xml`)
+- ✅ Head enriched with `<link rel="alternate" type="application/rss+xml">` and OG/Twitter meta
+- ⚠️ Pagination deferred to M6 (PAGE_SIZE config already present)
 
 **Generated Content Verification**:
 
-- 19 file tag HTML + 19 feed XML
-- 11 file month HTML + 11 feed XML
-- Validatori tutti verdi (HTML/Struttura/Link); A11y con soli warning non bloccanti
+- 19 tag HTML files + 19 feed XML files
+- 11 month HTML files + 11 feed XML files
+- All validators green (HTML/Structure/Links); A11y with non-blocking warnings only
 
 **Issues to Address**:
 
-- Rimane la paginazione (M6)
+- Pagination remains (M6)
 - Same HTML validation issues as posts (lang, viewport, etc.)
 
 ---
@@ -313,7 +313,7 @@
 - ✅ Page generation: helper condiviso per liste paginate in `scripts/cms/page-generator.js` (tags, months, series)
 - ✅ URL structure: pagina 1 piatta (`/tags/slug.html`), 2+ in sottocartelle con `index.html` (`/tags/slug/2/`)
 - ✅ UI component: `src/components/pagination.html` incluso in `src/templates/tag.html`, `month.html`, `series.html`
-- ✅ Accessibilità/SEO: `rel="prev"/"next"`, `aria-current="page"`, ellissi non cliccabili
+- ✅ Accessibility/SEO: `rel="prev"/"next"`, `aria-current="page"`, non-clickable ellipses
 - ✅ Test e validatori verdi; build ok
 
 **Follow-ups**:

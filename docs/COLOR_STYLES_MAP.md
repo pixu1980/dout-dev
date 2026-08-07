@@ -1,27 +1,27 @@
-# Mappa Struttura Colori e Stili - dout.dev
+# Color & Style Structure Map - dout.dev
 
-## 1. File SCSS/CSS
+## 1. SCSS/CSS Files
 
 ### In `src/styles/`
 
-- **[index.css](../src/styles/index.css)** - Entry point degli stili
-  - Importa tutti i layer CSS nell'ordine corretto
-  - Costituisce il singolo punto di ingresso per Vite e i template HTML
-- **[layers/](../src/styles/layers/)** - Struttura modulare degli stili
-  - `tokens.css` definisce custom properties, tema, type scale, spacing scale e radii
-  - `reset.css`, `base.css`, `layout.css`, `components.css`, `utilities.css`, `overrides.css` separano i layer visivi
+- **[index.css](../src/styles/index.css)** - Styles entry point
+  - Imports all CSS layers in the correct order
+  - Serves as the single entry point for Vite and HTML templates
+- **[layers/](../src/styles/layers/)** - Modular style structure
+  - `tokens.css` defines custom properties, theme, type scale, spacing scale and radii
+  - `reset.css`, `base.css`, `layout.css`, `components.css`, `utilities.css`, `overrides.css` separate visual layers
 
 ### In `scripts/`
 
-- Nessun file SCSS/CSS nei script
+- No SCSS/CSS files in scripts
 
 ---
 
-## 2. Variabili CSS Definite in `:root`
+## 2. CSS Variables Defined in `:root`
 
 ### **layers/tokens.css - Tokens Layer**
 
-#### **Colori Accent (variabili HSL)**
+#### **Accent Colors (HSL variables)**
 
 ```css
 --dout--accent-h: 16 /* Orange default */ --dout--accent-s: 95% --dout--accent-l: 58%
@@ -30,21 +30,21 @@
   --dout--accent-strong: hsl(var(--dout--accent-h) 96% 48%);
 ```
 
-#### **Tema Light (Default)**
+#### **Light Theme (Default)**
 
 ```css
---bg: #f5efe6 /* Beige chiaro */ --bg-elevated: rgba(255, 250, 244, 0.82) --surface: rgba(255, 255, 255, 0.74)
-  /* Superficie principale */ --surface-strong: rgba(255, 255, 255, 0.92) --surface-muted: rgba(246, 238, 229, 0.82)
-  --text: #131117 /* Nero profondo */ --text-muted: #625c67 /* Grigio */ --border: rgba(26, 17, 23, 0.08)
-  /* Bordi sottili */ --shadow: 0 18px 48px rgba(32, 20, 9, 0.12) --shadow-strong: 0 28px 80px rgba(32, 20, 9, 0.18);
+--bg: #f5efe6 /* Light beige */ --bg-elevated: rgba(255, 250, 244, 0.82) --surface: rgba(255, 255, 255, 0.74)
+  /* Main surface */ --surface-strong: rgba(255, 255, 255, 0.92) --surface-muted: rgba(246, 238, 229, 0.82)
+  --text: #131117 /* Deep dark */ --text-muted: #625c67 /* Gray */ --border: rgba(26, 17, 23, 0.08)
+  /* Subtle borders */ --shadow: 0 18px 48px rgba(32, 20, 9, 0.12) --shadow-strong: 0 28px 80px rgba(32, 20, 9, 0.18);
 ```
 
-#### **Tema Dark** (media query `prefers-color-scheme: dark`)
+#### **Dark Theme** (media query `prefers-color-scheme: dark`)
 
 ```css
---bg: #0f0e13 /* Nero profondo */ --bg-elevated: rgba(19, 17, 24, 0.84) --surface: rgba(27, 24, 33, 0.72)
-  --surface-strong: rgba(29, 25, 36, 0.92) --surface-muted: rgba(21, 19, 26, 0.88) --text: #f7f1eb /* Bianco caldo */
-  --text-muted: #b9aebd /* Grigio chiaro */ --border: rgba(255, 245, 238, 0.08) --shadow: 0 18px 48px
+--bg: #0f0e13 /* Deep dark */ --bg-elevated: rgba(19, 17, 24, 0.84) --surface: rgba(27, 24, 33, 0.72)
+  --surface-strong: rgba(29, 25, 36, 0.92) --surface-muted: rgba(21, 19, 26, 0.88) --text: #f7f1eb /* Warm white */
+  --text-muted: #b9aebd /* Light gray */ --border: rgba(255, 245, 238, 0.08) --shadow: 0 18px 48px
   rgba(0, 0, 0, 0.28) --shadow-strong: 0 28px 80px rgba(0, 0, 0, 0.36) --accent-soft: hsl(var(--accent-h) 80% 18%);
 ```
 
@@ -86,9 +86,9 @@
 
 ---
 
-## 3. Selettori di Tema
+## 3. Theme Selectors
 
-### **Override Tema Light Esplicito**
+### **Explicit Light Theme Override**
 
 ```css
 :root[data-color-scheme='light'] {
@@ -96,7 +96,7 @@
 }
 ```
 
-### **Override Tema Dark Esplicito**
+### **Explicit Dark Theme Override**
 
 ```css
 :root[data-color-scheme='dark'] {
@@ -104,23 +104,23 @@
 }
 ```
 
-### **Accenti Alternativi (su `body`)**
+### **Alternative Accents (on `body`)**
 
 ```css
 body[data-accent='violet'] {
-  --accent-h: 322; /* Tonalità violetto */
+  --accent-h: 322; /* Violet hue */
 }
 
 body[data-accent='green'] {
-  --accent-h: 145; /* Tonalità verde */
+  --accent-h: 145; /* Green hue */
 }
 ```
 
 ---
 
-## 4. Gradienti CSS
+## 4. CSS Gradients
 
-### **Nel `body` - Background principale (righe 189-191)**
+### **In `body` - Main background (lines 189-191)**
 
 ```css
 background:
@@ -129,13 +129,13 @@ background:
   linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 86%, #ffffff 14%) 100%);
 ```
 
-**Composizione:**
+**Composition:**
 
-- Gradiente radiale top-left con accent (24% opacità)
-- Gradiente radiale top-right bianco (luminosità nella parte superiore)
-- Gradiente lineare verticale dal background base a bianco sfumato
+- Radial gradient top-left with accent (24% opacity)
+- Radial gradient top-right white (brightness at the top)
+- Vertical linear gradient from base background to faded white
 
-### **Feature Cards (righe 622-626)**
+### **Feature Cards (lines 622-626)**
 
 ```css
 background: linear-gradient(
@@ -145,55 +145,55 @@ background: linear-gradient(
 );
 ```
 
-**Uso:** `.feature-card` - Componente card con sfondo sfumato 160°
+**Usage:** `.feature-card` - Card component with 160° gradient background
 
 ---
 
-## 5. Sistemi di Tema Hardcoded
+## 5. Hardcoded Theme Systems
 
 ### **Meta Tag Theme Color**
 
-- File: `src/404.html`, `src/archive.html`, etc.
-- Valore: `<meta name="theme-color" content="#ff6b3d">` (Orange default)
+- Files: `src/404.html`, `src/archive.html`, etc.
+- Value: `<meta name="theme-color" content="#ff6b3d">` (Orange default)
 
 ### **Giscus Comments Theme Sync**
 
-- File: [src/scripts/main.js](../src/scripts/main.js) righe 8-24
-- Sincronizza il tema dei commenti con il tema della pagina
+- File: [src/scripts/main.js](../src/scripts/main.js) lines 8-24
+- Syncs comment theme with page theme
 - Mapping: `dark` → Giscus dark theme, `light` → Giscus light theme
 
 ---
 
-## 6. Componenti e Colori Hardcoded
+## 6. Components and Hardcoded Colors
 
-### **Componenti con Colori Dinamici (CSS Custom Properties)**
+### **Components with Dynamic Colors (CSS Custom Properties)**
 
-Tutte le seguenti componenti usano variabili CSS, NON hardcoding:
+All following components use CSS variables, NOT hardcoding:
 
-| Componente         | Selettore                                | Proprietà Colore                                                                    |
-| ------------------ | ---------------------------------------- | ----------------------------------------------------------------------------------- |
-| Pulsanti primari   | `.button--primary`                       | `background: var(--accent)`, `color: #0f0b0a`                                       |
-| Link di testo      | `.text-link`                             | `color: var(--accent-strong)`                                                       |
-| Tags               | `.tag`                                   | `background: color-mix(in srgb, var(--accent-soft) 66%, var(--surface-strong) 34%)` |
-| Eyebrow decorativo | `.eyebrow::before`                       | `background: var(--accent)`, bordo con accent                                       |
-| Cards varie        | `.post-card`, `.feature-card`, `.card`   | `background: var(--surface)`, `border: var(--border)`                               |
-| Links hover        | `a:hover`                                | `color: var(--accent-strong)`                                                       |
-| Blockquote         | `.prose blockquote`                      | `border-left: 3px solid var(--accent)`                                              |
-| Code inline        | `.prose :not(pre) > code`                | `background: color-mix(in srgb, var(--accent-soft) 50%, var(--surface-strong) 50%)` |
-| Pagination attiva  | `.pagination__link[aria-current='page']` | `background: var(--accent)`, `color: #0f0b0a`                                       |
+| Component                | Selector                                | Color Properties                                                                   |
+| ------------------------ | --------------------------------------- | ---------------------------------------------------------------------------------- |
+| Primary buttons          | `.button--primary`                      | `background: var(--accent)`, `color: #0f0b0a`                                      |
+| Text links               | `.text-link`                            | `color: var(--accent-strong)`                                                      |
+| Tags                     | `.tag`                                  | `background: color-mix(in srgb, var(--accent-soft) 66%, var(--surface-strong) 34%)` |
+| Decorative eyebrow       | `.eyebrow::before`                      | `background: var(--accent)`, border with accent                                    |
+| Various cards            | `.post-card`, `.feature-card`, `.card`  | `background: var(--surface)`, `border: var(--border)`                              |
+| Links hover              | `a:hover`                               | `color: var(--accent-strong)`                                                      |
+| Blockquote               | `.prose blockquote`                     | `border-left: 3px solid var(--accent)`                                             |
+| Inline code              | `.prose :not(pre) > code`               | `background: color-mix(in srgb, var(--accent-soft) 50%, var(--surface-strong) 50%)` |
+| Active pagination        | `.pagination__link[aria-current='page']` | `background: var(--accent)`, `color: #0f0b0a`                                      |
 
-### **Colori Hardcoded (Minimal)**
+### **Hardcoded Colors (Minimal)**
 
-- **Skip link focus**: `background: var(--accent)`, `color: #0f0b0a` (sempre scuro)
-- **Pagination page corrente**: `color: #0f0b0a` (sempre scuro)
-- **Pre code block**: `background: #111014`, `color: #f5f2ee` (sempre dark mode)
-- **Copy button**: Border/background con `rgba(255, 255, 255, 0.16|0.08)` (per dark tema pre)
+- **Skip link focus**: `background: var(--accent)`, `color: #0f0b0a` (always dark)
+- **Current pagination page**: `color: #0f0b0a` (always dark)
+- **Pre code block**: `background: #111014`, `color: #f5f2ee` (always dark mode)
+- **Copy button**: Border/background with `rgba(255, 255, 255, 0.16|0.08)` (for dark pre theme)
 
 ---
 
 ## 7. Header Layout
 
-### **Struttura HTML**
+### **HTML Structure**
 
 File: [src/components/header.html](../src/components/header.html)
 
@@ -275,89 +275,89 @@ File: [src/styles/index.css](../src/styles/index.css#L249-L290)
 
 **Features:**
 
-- Sticky positioning con blur backdrop
+- Sticky positioning with blur backdrop
 - Grid layout: brand + toggle (mobile)
-- Flex navigation con links responsive
-- Accent picker a 3 opzioni (default, violet, green)
-- Theme switcher (auto/light/dark ciclo)
-- Responsive: menu nascosto su mobile, toggle visibile
+- Flex navigation with responsive links
+- 3-option accent picker (default, violet, green)
+- Theme switcher (auto/light/dark cycle)
+- Responsive: menu hidden on mobile, toggle visible
 
 ---
 
-## 8. Sistema di Temi - JavaScript
+## 8. Theme System - JavaScript
 
 ### **Theme Switcher**
 
 File: [src/scripts/main.js](../src/scripts/main.js#L28-L57)
 
-**Ciclo:** auto → dark → light → auto
+**Cycle:** auto → dark → light → auto
 
-- **auto:** Segue `prefers-color-scheme` del sistema
-- **dark:** Forza tema scuro
-- **light:** Forza tema chiaro
+- **auto:** Follows system `prefers-color-scheme`
+- **dark:** Forces dark theme
+- **light:** Forces light theme
 
-**Persistenza:** localStorage key = `theme`
+**Persistence:** localStorage key = `theme`
 
 ### **Accent Picker**
 
 File: [src/scripts/main.js](../src/scripts/main.js#L58-L75)
 
-3 opzioni:
+3 options:
 
 - **default:** Orange (HSL 16°, 95%, 58%)
 - **violet:** HSL 322° (magenta)
-- **green:** HSL 145° (verde)
+- **green:** HSL 145° (green)
 
-**Implementazione:**
+**Implementation:**
 
-- Remove attribute: `body.removeAttribute('data-accent')` per default
-- Set attribute: `body.setAttribute('data-accent', accent)` per altri
+- Remove attribute: `body.removeAttribute('data-accent')` for default
+- Set attribute: `body.setAttribute('data-accent', accent)` for others
 - Persist: localStorage key = `accent`
 
 ---
 
-## 9. Riepilogo Struttura File
+## 9. File Structure Summary
 
 ```
 src/
-├── styles/                          ← Stili CSS
-│   ├── index.css                    ← Entry point degli stili
-│   └── layers/                      ← Split per @layer (tokens, reset, base, layout, components, utilities, overrides)
-├── components/                      ← Componenti HTML
-│   ├── header.html                  ← Header con theme/accent picker
+├── styles/                          ← CSS Styles
+│   ├── index.css                    ← Styles entry point
+│   └── layers/                      ← Split by @layer (tokens, reset, base, layout, components, utilities, overrides)
+├── components/                      ← HTML Components
+│   ├── header.html                  ← Header with theme/accent picker
 │   ├── footer.html                  ← Footer
 │   └── pagination.html              ← Pagination
 ├── scripts/                         ← JavaScript
 │   ├── main.js                      ← Theme switcher + accent picker
-│   ├── lazy-images.js               ← Lazy loading immagini
-│   └── search.js                    ← Ricerca
-├── templates/                       ← Template HTML
-│   ├── post.html                    ← Post article (sincronizza tema Giscus)
+│   ├── lazy-images.js               ← Image lazy loading
+│   └── search.js                    ← Search
+├── templates/                       ← HTML Templates
+│   ├── post.html                    ← Post article (syncs Giscus theme)
 │   ├── home.html, archive.html, ...
 └── layouts/
-    └── base.html                    ← Layout principale
+    └── base.html                    ← Main layout
 ```
 
 ---
 
-## 10. Tabella Riassuntiva: Colori per Tema
+## 10. Summary Table: Colors by Theme
 
-| Elemento             | Light                     | Dark                      |
+| Element              | Light                     | Dark                      |
 | -------------------- | ------------------------- | ------------------------- |
-| **Background**       | #f5efe6 (beige)           | #0f0e13 (nero profondo)   |
-| **Text**             | #131117 (nero profondo)   | #f7f1eb (bianco caldo)    |
-| **Text Muted**       | #625c67 (grigio)          | #b9aebd (grigio chiaro)   |
+| **Background**       | #f5efe6 (beige)           | #0f0e13 (deep dark)       |
+| **Text**             | #131117 (deep dark)       | #f7f1eb (warm white)      |
+| **Text Muted**       | #625c67 (gray)            | #b9aebd (light gray)      |
 | **Surface**          | rgba(255,255,255,0.74)    | rgba(27,24,33,0.72)       |
 | **Border**           | rgba(26,17,23,0.08)       | rgba(255,245,238,0.08)    |
-| **Accent (default)** | HSL 16° 95% 58% (arancio) | HSL 16° 95% 58% (arancio) |
+| **Accent (default)** | HSL 16° 95% 58% (orange)  | HSL 16° 95% 58% (orange)  |
 | **Accent Soft**      | HSL 16° 100% 92%          | HSL 16° 80% 18%           |
 | **Shadow**           | rgba(32,20,9,0.12)        | rgba(0,0,0,0.28)          |
 
 ---
 
-## 11. Guida Color Mixing
+## 11. Color Mixing Guide
 
-Il progetto usa `color-mix(in srgb, ...)` per creare varianti di colore:
+The project uses `color-mix(in srgb, ...)` to create color variants:
 
 ```css
 /* Feature card background */
@@ -376,23 +376,23 @@ color-mix(in srgb, var(--accent) 14%, transparent)
 color-mix(in srgb, var(--accent) 36%, var(--border))
 ```
 
-Questo approccio mantiene la coerenza di colore attraverso i calcoli percentuali, non con hardcoding.
+This approach maintains color consistency through percentage calculations, not hardcoding.
 
 ---
 
-## 12. Note per Sviluppatori
+## 12. Developer Notes
 
-✅ **Punti di forza:**
+✅ **Strengths:**
 
-- Centralizzazione completa delle variabili CSS in `:root`
-- Supporto nativo light/dark con `prefers-color-scheme`
-- Sistema accent a 3 colori facilmente estensibile
-- Typography scale fluid con clamp()
-- Layer CSS per organizzazione gerarchica
+- Complete centralization of CSS variables in `:root`
+- Native light/dark support with `prefers-color-scheme`
+- 3-color accent system easily extensible
+- Fluid typography scale with clamp()
+- CSS layers for hierarchical organization
 - Persistence via localStorage
 
-⚠️ **Considerazioni:**
+⚠️ **Considerations:**
 
-- Pre code block ha colori hardcoded (#111014, #f5f2ee) - considerare la variabilizzazione se serve più flessibilità
-- Copy button ha rgba hardcoded - potrebbe beneficiare da custom property
-- Nessun SCSS - il progetto usa CSS puro per mantenere dipendenze minime (vanilla JS/CSS/HTML per il sito)
+- Pre code block has hardcoded colors (#111014, #f5f2ee) - consider variabilizing if more flexibility is needed
+- Copy button has hardcoded rgba - could benefit from custom property
+- No SCSS - the project uses pure CSS to maintain minimal dependencies (vanilla JS/CSS/HTML for the site)
