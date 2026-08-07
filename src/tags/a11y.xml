@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>dout.dev - a11y</title>
+    <link>https://dout.dev/tags/a11y/</link>
+    <description>RSS feed for posts tagged with a11y</description>
+    <atom:link href="https://dout.dev/tags/a11y.xml" rel="self" type="application/rss+xml" />
+    <language>en</language>
+    <lastBuildDate>Sun, 09 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)</title>
+      <link>https://dout.dev/posts/2026-08-09-html-is-automation-disguised-as-markup.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-09-html-is-automation-disguised-as-markup.html</guid>
+      <pubDate>Sun, 09 Aug 2026 00:00:00 GMT</pubDate>
+      <description>The markup you skip is the code you rewrite</description>
+    </item>
+  </channel>
+</rss>

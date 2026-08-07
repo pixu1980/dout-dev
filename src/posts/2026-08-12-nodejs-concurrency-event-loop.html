@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</title>
+    <meta name="theme-color" content="#ff6b3d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="Your server is slow because you are fighting a runtime you never learned">
+    <meta name="author" content="Emiliano &quot;pixu1980&quot; Pisu">
+    <meta name="robots" content="index,follow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; style-src 'self' 'unsafe-inline'; connect-src 'self' https://giscus.app; frame-src https://giscus.app https://codepen.io">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="dout:analytics-endpoint" content="">
+    <meta name="dout:analytics-dashboard" content="/privacy.html">
+    <link rel="canonical" href="https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html">
+    <meta property="og:site_name" content="dout.dev">
+    <meta property="og:locale" content="en-US">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="dout.dev" href="/feed.rss">
+    <link rel="alternate" type="application/feed+json" title="dout.dev JSON Feed" href="/feed.json">
+    <script>
+      document.documentElement.dataset.userPreferences = 'ready';
+      if (location.protocol === 'file:') {
+        document.documentElement.dataset.previewMode = 'file';
+      }
+
+      (function () {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) return;
+
+        function updateThemeColor() {
+          var root = document.documentElement;
+          var scheme = root.getAttribute('data-color-scheme') || '';
+          var isDark = scheme === 'dark' || (!scheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var h = root.style.getPropertyValue('--dout--accent-h').trim() || '16';
+          var s = root.style.getPropertyValue('--dout--accent-s').trim() || '95%';
+          var l = isDark ? '22%' : '58%';
+          meta.content = 'hsl(' + h + ', ' + s + ', ' + l + ')';
+        }
+
+        updateThemeColor();
+
+        var observer = new MutationObserver(function () {
+          updateThemeColor();
+        });
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-color-scheme', 'style'],
+        });
+
+        var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mediaQuery.addEventListener) {
+          mediaQuery.addEventListener('change', updateThemeColor);
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --dout--file-preview-border: #d9a441;
+        --dout--file-preview-bg: #fff3cd;
+        --dout--file-preview-text: #5c3b00;
+      }
+
+      [data-file-preview-warning] {
+        display: none;
+        margin: 0;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--dout--file-preview-border);
+        background: var(--dout--file-preview-bg);
+        color: var(--dout--file-preview-text);
+        font:
+          600 0.95rem/1.4 'Avenir Next',
+          'Segoe UI Variable Text',
+          'Helvetica Neue',
+          sans-serif;
+      }
+
+      html[data-preview-mode='file'] [data-file-preview-warning] {
+        display: block;
+      }
+
+      [data-file-preview-warning] code {
+        font:
+          700 0.92em/1.2 'SFMono-Regular',
+          'SF Mono',
+          'Consolas',
+          'Liberation Mono',
+          monospace;
+      }
+    </style>
+    
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop">
+  <meta property="og:description" content="Your server is slow because you are fighting a runtime you never learned">
+  <meta property="og:url" content="https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html">
+  <meta property="og:image" content="https://dout.dev/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop.png">
+  <meta property="og:image:alt" content="Preview image for Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-08-12T00:00:00.000Z">
+  <meta property="article:modified_time" content="2026-08-12T00:00:00.000Z">
+  <meta property="article:author" content="Emiliano &quot;pixu1980&quot; Pisu">
+  <meta name="twitter:title" content="Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop">
+  <meta name="twitter:description" content="Your server is slow because you are fighting a runtime you never learned">
+  <meta name="twitter:image" content="https://dout.dev/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop.png">
+  <meta name="twitter:image:alt" content="Preview image for Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop">
+  <script type="application/ld+json">
+    {
+        "@context":"https://schema.org",
+        "@type":"BlogPosting",
+        "headline": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
+        "description": "Your server is slow because you are fighting a runtime you never learned",
+        "datePublished": "2026-08-12T00:00:00.000Z",
+        "dateModified": "2026-08-12T00:00:00.000Z",
+        "author": {
+          "@type":"Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url":"https://pixu.dev"
+        },
+        "publisher": {
+          "@type":"Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url":"https://pixu.dev"
+        },
+        "mainEntityOfPage": {"@type":"WebPage","@id":"https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html"},
+        "image": ["https://dout.dev/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop.png"],
+        "keywords": "loop, pool, thread, event, node, worker, cluster, libuv, process, cpu, javascript, runs"
+      }
+  </script>
+  <script type="application/ld+json">
+    {
+        "@context":"https://schema.org",
+        "@type":"BreadcrumbList",
+        "itemListElement":[
+          {"@type":"ListItem","position":1,"name":"Home","item":"https://dout.dev"},
+          {"@type":"ListItem","position":2,"name":"Archive","item":"https://dout.dev/archive.html"},
+          {"@type":"ListItem","position":3,"name": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop","item":"https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html"}
+        ]
+      }
+  </script>
+
+    <link rel="stylesheet" href="/styles/index.css">
+    <script type="module" src="/scripts/user-preferences-bootstrap.js"></script>
+  </head>
+  <body data-site-shell="">
+    <p data-file-preview-warning="" role="alert">
+      This page was opened from <code>file://</code>. Chromium blocks the local CSS and JS for this site in that mode.
+      Preview it over HTTP with <code>pnpm dev</code> or <code>pnpm preview</code>.
+    </p>
+    <a data-skip-link="" href="#main">Skip to main content</a>
+    <div id="page-announcer" data-visually-hidden="" aria-live="polite" aria-atomic="true"></div>
+    <header role="banner" data-site-header="">
+  <div data-container="" data-header-bar="">
+    <a data-brand="" href="/">
+      <span data-brand-mark="">dout.dev</span>
+      <span data-brand-tag="">Frontend notes, design systems, and the sharp edges of shipping.</span>
+    </a>
+    <nav id="mainmenu" data-main-nav="" aria-label="Main">
+      <ul data-main-links="" role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/archive.html">Archive</a></li>
+        <li><a href="/search.html">Search</a></li>
+        <li><a href="/about.html">About</a></li>
+      </ul>
+    </nav>
+    <div data-header-actions="">
+      <color-scheme-switcher></color-scheme-switcher>
+      <display-preferences-popover></display-preferences-popover>
+      <button data-menu-toggle="" aria-controls="mainmenu" aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+          <path d="M2.5 5h15M2.5 10h15M2.5 15h15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+    <main data-site-main="" id="main" tabindex="-1" aria-label="Main content">
+      
+  <article data-post-layout="" itemscope="" itemtype="https://schema.org/BlogPosting">
+    <header data-post-hero="" data-reveal="">
+      <p data-eyebrow="">Article</p>
+      <p data-post-meta="">
+        <time datetime="2026-08-12" itemprop="datePublished">
+          August 12, 2026
+        </time>
+        <span data-post-divider="">/</span>
+        <a href="/archive.html">Archive</a>
+        
+          <span data-post-divider="">/</span>
+          <span itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+            
+              <a href="https://pixu.dev" itemprop="url" rel="author"><span itemprop="name">Emiliano "pixu1980" Pisu</span></a>
+            
+            
+          </span>
+        
+      </p>
+      <h1 itemprop="headline" tabindex="0">Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</h1>
+      
+        <p data-post-description="">Your server is slow because you are fighting a runtime you never learned</p>
+      
+      
+        <ul data-tag-list="" aria-label="Tags">
+          
+            <li><a data-tag="" href="/tags/nodejs.html">nodejs</a></li>
+          
+            <li><a data-tag="" href="/tags/backend.html">backend</a></li>
+          
+            <li><a data-tag="" href="/tags/performance.html">performance</a></li>
+          
+            <li><a data-tag="" href="/tags/architecture.html">architecture</a></li>
+          
+            <li><a data-tag="" href="/tags/javascript.html">javascript</a></li>
+          
+        </ul>
+      
+      
+        <figure data-post-cover="">
+          <img src="/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop-card.png" alt="Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop" fetchpriority="high" decoding="async" width="1200" height="900">
+        </figure>
+      
+    </header>
+
+    <section data-post-shell="" role="region">
+      <h2 data-visually-hidden="">Article content</h2>
+
+      <section data-prose="" itemprop="articleBody"><h2 id="your-server-is-slow-because-you-are-fighting-a-runtime-you-never-learned" tabindex="0" data-toc-anchor="true">Your server is slow because you are fighting a runtime you never learned</h2>
+<p>Every Node.js developer has a story about the endpoint that worked fine in development and collapsed in production. The CPU spiked. The event loop stalled. Health checks started failing. And someone on the team said the words that have launched a thousand misdiagnoses: "Node is single-threaded, we need more servers."</p>
+<p>Node.js is not single-threaded. Your JavaScript runs on one thread. The process uses several. Conflating the two is not a minor technicality - it is the root cause of most Node performance incidents I have seen in fifteen years of reviewing backend code.</p>
+<p>The <a href="https://blog.openreplay.com/the-event-loop-worker-threads-and-concurrency-in-node-js/?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">OpenReplay Team wrote a precise, layered breakdown</a> of how the event loop, libuv thread pool, and worker threads actually work. What follows builds on their technical blueprint and adds what every senior backend engineer should internalize: <strong>the mental model that makes the right concurrency tool obvious before you touch a config file.</strong></p>
+<h2 id="stop-saying-node-is-single-threaded" tabindex="0" data-toc-anchor="true">Stop saying "Node is single-threaded"</h2>
+<p>Here is the sentence you need to memorize: <strong>Node.js executes your JavaScript on one thread. The runtime is not single-threaded. libuv maintains a pool of background threads, and the operating system handles network I/O on Node's behalf.</strong> Treat "single-threaded" as a statement about where your code runs, not about the process as a whole. Get this wrong and you will reach for cluster when you need a worker, or bump <code>UV_THREADPOOL_SIZE</code> when you need to refactor a blocking function.</p>
+<p>The distinction that matters is between concurrency and parallelism:</p>
+<ul>
+<li data-reveal=""><strong>Concurrency</strong>: multiple tasks make progress over the same period by interleaving on a shared resource. A single-core machine running Node is concurrent but not parallel. The event loop rapidly switches between in-flight operations, but only one piece of JavaScript executes at any instant.</li><li data-reveal=""><strong>Parallelism</strong>: multiple tasks execute at the same instant on separate cores. Worker threads and cluster add genuine parallelism.</li></ul>
+<p>The practical consequence: <strong>concurrency solves waiting problems (I/O). Parallelism solves computing problems (CPU).</strong> Reaching for the wrong one is how slow endpoints happen.</p>
+<h2 id="the-event-loop-is-six-phases-not-magic" tabindex="0" data-toc-anchor="true">The event loop is six phases, not "magic"</h2>
+<p>Every Node.js tutorial hand-waves the event loop as "the thing that makes async work." That is like saying "the engine makes the car go." The event loop runs in a fixed cycle of six phases. Each phase has its own queue of callbacks that it drains completely before moving to the next:</p>
+<pre is="pix-highlighter"><code>┌───────────────────────────┐
+│  1. timers                │  setTimeout(), setInterval()
+├───────────────────────────┤
+│  2. pending callbacks     │  Deferred system callbacks
+├───────────────────────────┤
+│  3. idle, prepare         │  Internal libuv bookkeeping
+├───────────────────────────┤
+│  4. poll                  │  New I/O events; blocks here if idle
+├───────────────────────────┤
+│  5. check                 │  setImmediate()
+├───────────────────────────┤
+│  6. close callbacks       │  socket.on('close', ...)
+└───────────────────────────┘</code></pre><p>Phase 3 (idle, prepare) is real. Many explainers omit it because you never schedule into it directly. It exists for libuv's internal housekeeping. I mention it because omitting it is how developers grow up thinking the event loop is five phases and then get confused when something runs between poll and check.</p>
+<h3 id="microtasks-are-not-a-phase-and-the-order-matters" tabindex="0" data-toc-anchor="true">Microtasks are not a phase - and the order matters</h3>
+<p>This is where most interview candidates fail and most production incidents begin. Microtasks are not a phase of the event loop. They drain <em>between</em> phases, and they have a strict internal order:</p>
+<pre is="pix-highlighter"><code>process.nextTick()  →  drains first
+Promise.then()      →  drains second
+macrotasks          →  timers, I/O, setImmediate - only after both microtask queues are empty</code></pre><p><code>process.nextTick</code> outranks <code>Promise.then</code>, which outranks <code>setTimeout</code>. This is not an implementation detail. It is a three-tier priority system baked into the runtime, and if you do not know it, you will write code whose execution order surprises you in production.</p>
+<pre is="pix-highlighter" data-lang="js"><code>// Run on Node.js 24. Prove it to yourself.
+const fs = require('node:fs');
+
+fs.readFile(__filename, () =&gt; {
+  setTimeout(() =&gt; console.log('1: setTimeout(0)'), 0);
+  setImmediate(() =&gt; console.log('2: setImmediate'));
+  Promise.resolve().then(() =&gt; console.log('3: promise'));
+  process.nextTick(() =&gt; console.log('4: nextTick'));
+});
+
+// Prints:
+// 4: nextTick
+// 3: promise
+// 2: setImmediate
+// 1: setTimeout(0)</code></pre><p><code>nextTick</code> drains first. Then the promise microtask queue. Then - because we are inside an I/O callback (poll phase) - the loop hits the check phase next, so <code>setImmediate</code> fires before the loop wraps around to the timers phase. Schedule the same <code>setTimeout(0)</code> and <code>setImmediate()</code> at the top level instead of inside an I/O callback, and the order is <em>non-deterministic</em>. Do not rely on it. This is the kind of thing that works on your machine and fails in CI.</p>
+<p>The rule: <strong><code>process.nextTick</code> → <code>Promise.then</code> → macrotasks. Always. Every time. No exceptions.</strong></p>
+<h2 id="the-libuv-thread-pool-what-actually-uses-it-and-what-doesn-t" tabindex="0" data-toc-anchor="true">The libuv thread pool: what actually uses it (and what doesn't)</h2>
+<p>The libuv thread pool is a fixed set of background threads - <strong>4 by default, expandable to 1024</strong> - that libuv uses to run operations with no non-blocking OS primitive. The pool is shared across all event loops in a process.</p>
+<p>Here is the list of what runs on it, and this list is finite and specific:</p>
+<table>
+<thead>
+<tr>
+<th>Uses the pool</th>
+<th>Does NOT use the pool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fs</code> APIs (async variants)</td>
+<td>Network sockets (epoll/kqueue/IOCP)</td>
+</tr>
+<tr>
+<td><code>dns.lookup()</code> (calls <code>getaddrinfo</code>)</td>
+<td><code>dns.resolve*()</code> (uses c-ares, bypasses pool)</td>
+</tr>
+<tr>
+<td><code>crypto.pbkdf2()</code>, <code>crypto.scrypt()</code></td>
+<td>Regular TCP/HTTP requests</td>
+</tr>
+<tr>
+<td><code>crypto.randomBytes()</code>, <code>crypto.generateKeyPair()</code></td>
+<td><code>dns.resolve()</code> family</td>
+</tr>
+<tr>
+<td><code>zlib</code> compression</td>
+<td>Event loop callbacks</td>
+</tr>
+</tbody></table>
+<p>Network I/O does not touch the thread pool. It goes through the operating system's polling mechanism - epoll on Linux, kqueue on macOS, IOCP on Windows - and surfaces directly in the poll phase. The <code>dns</code> distinction trips people up constantly: <code>dns.lookup()</code> uses the pool, the <code>dns.resolve*()</code> family does not. If your mental model was "DNS uses the pool," it is wrong. Half of DNS does. The other half doesn't.</p>
+<pre is="pix-highlighter" data-lang="bash"><code># Set BEFORE Node starts. The pool preallocates on first use.
+# Mutating process.env.UV_THREADPOOL_SIZE after the pool is touched does nothing.
+UV_THREADPOOL_SIZE=8 node server.js</code></pre><h3 id="the-myth-that-kills-production-servers" tabindex="0" data-toc-anchor="true">The myth that kills production servers</h3>
+<p><strong>"Bump <code>UV_THREADPOOL_SIZE</code> to speed up my API."</strong> No. Raising <code>UV_THREADPOOL_SIZE</code> speeds up concurrent pool-backed I/O - more parallel <code>fs</code> reads, more parallel <code>crypto</code> operations. It will never, ever speed up CPU-bound JavaScript. The pool runs libuv's C-level operations, not your functions. If your endpoint is slow because <code>fib(45)</code> runs on the main thread, <code>UV_THREADPOOL_SIZE=1024</code> does absolutely nothing. You need a worker thread.</p>
+<h2 id="worker-threads-they-are-not-just-os-threads" tabindex="0" data-toc-anchor="true">Worker threads: they are not "just OS threads"</h2>
+<p>A worker thread is not an OS thread with a JavaScript face. It is a <strong>separate V8 isolate with its own event loop and its own libuv loop.</strong> This is why workers cannot share ordinary JavaScript objects. It is not a limitation. It is the architecture. Everything you <code>postMessage</code> is deep-copied via the HTML structured clone algorithm:</p>
+<pre is="pix-highlighter" data-lang="js"><code>// main.js
+const { Worker } = require('node:worker_threads');
+
+const worker = new Worker('./fib-worker.js', { workerData: { n: 42 } });
+worker.on('message', (result) =&gt; console.log('fib(42) =', result));
+worker.on('error', (err) =&gt; console.error(err));
+
+// fib-worker.js
+const { parentPort, workerData } = require('node:worker_threads');
+
+function fib(n) {
+  return n &lt; 2 ? n : fib(n - 1) + fib(n - 2);
+}
+
+parentPort.postMessage(fib(workerData.n));</code></pre><p>Functions, class prototypes, and live references do not survive <code>postMessage</code>. The only escape from copying is <code>SharedArrayBuffer</code> - shared memory with all the synchronization responsibility that implies. This model trades shared-memory-by-default (and the locks, mutexes, and race conditions of C++/Java threading) for isolation-by-default. Safer, with copying as the cost. It is a deliberate design choice, not a missing feature.</p>
+<h3 id="do-not-spawn-a-worker-per-request" tabindex="0" data-toc-anchor="true">Do not spawn a worker per request</h3>
+<p>The Node.js documentation is explicit about this, and everyone ignores it: spawning a Worker for every HTTP request is wasteful. The overhead of creating a V8 isolate, a libuv loop, and an event loop exceeds the benefit for anything but the heaviest computations. Use a pool. The community standard is <a href="https://www.npmjs.com/package/piscina?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener"><code>piscina</code></a>:</p>
+<pre is="pix-highlighter" data-lang="js"><code>const Piscina = require('piscina');
+const pool = new Piscina({ filename: path.resolve(__dirname, 'fib-task.js') });
+
+app.get('/report', async (req, res) =&gt; {
+  const value = await pool.run({ n: 45 }); // Worker handles it; loop stays free
+  res.json({ value });
+});</code></pre><p>One pool, reused across requests. Workers stay alive. Zero startup cost per task.</p>
+<h3 id="the-corollary-don-t-move-already-async-work-into-a-worker" tabindex="0" data-toc-anchor="true">The corollary: don't move already-async work into a worker</h3>
+<p>If you wrap <code>crypto.pbkdf2</code> in a worker thread, you have achieved nothing. That function already runs on the libuv thread pool. You have scheduled a thread (the worker) to schedule another thread (libuv). Congratulations, you added latency and memory for zero benefit. Workers earn their keep only for <strong>synchronous, CPU-bound JavaScript</strong> - heavy computation that would otherwise freeze the main thread.</p>
+<h2 id="the-blocking-route-that-kills-your-health-checks" tabindex="0" data-toc-anchor="true">The blocking route that kills your health checks</h2>
+<p>Here is the failure mode that takes down production:</p>
+<pre is="pix-highlighter" data-lang="js"><code>// server-blocking.js - THE WRONG WAY
+const express = require('express');
+const app = express();
+
+function fib(n) {
+  return n &lt; 2 ? n : fib(n - 1) + fib(n - 2);
+}
+
+app.get('/report', (req, res) =&gt; {
+  res.json({ value: fib(45) }); // Blocks the event loop FOR EVERYONE
+});
+
+app.get('/health', (req, res) =&gt; res.send('ok'));
+
+app.listen(3000);
+// While fib(45) runs, /health returns NOTHING. Every request queues.</code></pre><p>The production signature of a blocked event loop is distinctive: <strong>many concurrent users stall at the same wall-clock instant.</strong> Not one user's bad network. Not a slow database query for one session. Everyone freezes simultaneously because the single JavaScript thread is busy computing. You can confirm it at runtime with <code>monitorEventLoopDelay</code> from <code>node:perf_hooks</code> - a high p99 means the loop is saturated.</p>
+<p>The fix is a worker pool:</p>
+<pre is="pix-highlighter" data-lang="js"><code>// server-pooled.js - THE RIGHT WAY
+const Piscina = require('piscina');
+const pool = new Piscina({ filename: path.resolve(__dirname, 'fib-task.js') });
+
+app.get('/report', async (req, res) =&gt; {
+  const value = await pool.run({ n: 45 }); // Runs on a worker; loop stays free
+  res.json({ value });
+});
+
+app.get('/health', (req, res) =&gt; res.send('ok')); // Always responds immediately</code></pre><h2 id="cluster-scaling-i-o-across-cores-not-the-same-thing-as-workers" tabindex="0" data-toc-anchor="true">Cluster: scaling I/O across cores (not the same thing as workers)</h2>
+<p>Cluster forks multiple <em>processes</em>, each with its own V8 isolate, its own event loop, its own memory, sharing a listening socket. Workers are multiple <em>threads</em> within one process. The distinction is not academic:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Worker Threads</th>
+<th>Cluster</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unit</strong></td>
+<td>Thread within a process</td>
+<td>Separate OS process</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td>Can share via <code>SharedArrayBuffer</code></td>
+<td>Fully isolated, IPC only</td>
+</tr>
+<tr>
+<td><strong>Use case</strong></td>
+<td>CPU-bound JavaScript off the main thread</td>
+<td>Scale I/O-bound throughput across cores</td>
+</tr>
+<tr>
+<td><strong>Overhead</strong></td>
+<td>V8 isolate + structured clone</td>
+<td>Full process + IPC serialization</td>
+</tr>
+</tbody></table>
+<p>In practice, a high-throughput service often uses both: cluster (or container replicas) to span cores, and a worker pool inside each process to absorb occasional CPU spikes. The mental model is not "cluster OR workers." It is "cluster for I/O scaling, workers for CPU offloading, and yes you probably want both."</p>
+<h2 id="the-decision-guide-that-replaces-stack-overflow" tabindex="0" data-toc-anchor="true">The decision guide that replaces Stack Overflow</h2>
+<p>Stop searching "Node.js concurrency best practice." The answer depends on your bottleneck, and there are exactly four tools:</p>
+<pre is="pix-highlighter"><code>WHAT IS YOUR BOTTLENECK?
+─────────────────────────────────────────────────────────
+Is it I/O-bound (network, DB, files)?
+  └── async/await. The event loop already handles this.
+      Do not add workers. Do not add cluster.
+      The platform solved this. Use it.
+
+Is it CPU-bound JavaScript (computation, parsing, crypto)?
+  └── Worker threads, behind a pool.
+      Do not bump UV_THREADPOOL_SIZE. It won't help.
+
+Is one core saturated under concurrent I/O traffic?
+  └── Cluster across cores (or run multiple container replicas).
+      This is about throughput, not computation.
+
+Are you spawning a worker per request?
+  └── Stop. Use piscina. You are paying startup cost for nothing.
+─────────────────────────────────────────────────────────</code></pre><p>Four tools. Four bottlenecks. Four answers. Everything else is premature optimization or cargo-cult config tweaking.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Runs JS in parallel?</th>
+<th>Best for</th>
+<th>Main cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>async/await</code> + event loop</td>
+<td>No</td>
+<td>I/O-bound work</td>
+<td>Blocks if you do CPU work on main thread</td>
+</tr>
+<tr>
+<td>libuv thread pool</td>
+<td>No (runs C, not your JS)</td>
+<td><code>fs</code>, <code>dns.lookup</code>, <code>crypto</code>, <code>zlib</code></td>
+<td>Fixed size; never accelerates your JS</td>
+</tr>
+<tr>
+<td>Worker threads + pool</td>
+<td>Yes</td>
+<td>CPU-bound JavaScript</td>
+<td>Startup + structured-clone copying</td>
+</tr>
+<tr>
+<td>Cluster / replica processes</td>
+<td>Yes</td>
+<td>Scaling I/O load across cores</td>
+<td>Process overhead; no shared state</td>
+</tr>
+</tbody></table>
+<h2 id="profile-before-you-parallelize" tabindex="0" data-toc-anchor="true">Profile before you parallelize</h2>
+<p>The most expensive mistake in Node.js performance tuning is optimizing the wrong bottleneck. You think your endpoint is slow because of I/O, so you add cluster. It was actually a synchronous <code>JSON.parse</code> on a 5 MB payload blocking the event loop. Cluster added four more processes all blocking on the same <code>JSON.parse</code>. You made it worse.</p>
+<p>Before you touch <code>UV_THREADPOOL_SIZE</code>, before you add cluster, before you reach for workers, run <code>monitorEventLoopDelay</code>. If the p99 is high, the event loop is saturated. Then ask: is it saturated because of I/O (add cluster/replicas) or because of CPU (add workers)? The answer is in the data. The data is in <code>node:perf_hooks</code>. Use it.</p>
+<pre is="pix-highlighter" data-lang="js"><code>const { monitorEventLoopDelay } = require('node:perf_hooks');
+const histogram = monitorEventLoopDelay({ resolution: 20 });
+histogram.enable();
+
+// Let it collect for a while under load, then:
+setTimeout(() =&gt; {
+  histogram.disable();
+  console.log('Event loop delay (ms):');
+  console.log('  min:', histogram.min / 1e6);
+  console.log('  p50:', histogram.mean / 1e6);
+  console.log('  p99:', histogram.percentile(99) / 1e6);
+  console.log('  max:', histogram.max / 1e6);
+}, 30000);</code></pre><p>If p99 is above 10ms, your users feel it. Above 50ms, your health checks are at risk. Above 100ms, you are one traffic spike away from an incident. The numbers do not lie. Your intuition about where the bottleneck is probably does.</p>
+<h2 id="the-runtime-is-not-magic-learn-it" tabindex="0" data-toc-anchor="true">The runtime is not magic. Learn it.</h2>
+<p>The OpenReplay Team's article ends with a mental model worth tattooing on your debugging workflow: <strong>stop asking "is Node single-threaded?" and start asking "what is my bottleneck?"</strong> Waiting is the event loop's job. Computing in parallel is the worker pool's. Spreading load across cores is cluster's.</p>
+<p>Profile the slow endpoint. Identify whether it is stuck waiting or stuck computing. The right tool follows directly. Everything else is guessing, and guessing in production is how 3 AM incidents happen.</p>
+<p>Node.js gives you four concurrency primitives. They are well-documented, well-tested, and stable. The reason your server is slow is not that Node is inadequate. It is that you never sat down and learned what your runtime actually does.</p>
+<p>Now you know. Go fix that endpoint.</p>
+<h2 id="references" tabindex="0" data-toc-anchor="true">References</h2>
+<ul>
+<li data-reveal=""><a href="https://blog.openreplay.com/the-event-loop-worker-threads-and-concurrency-in-node-js/?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">OpenReplay Team, "The Event Loop, Worker Threads, and Concurrency in Node.js"</a></li><li data-reveal=""><a href="https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">Node.js Event Loop Guide (official)</a></li><li data-reveal=""><a href="https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">Node.js: Don't Block the Event Loop (official)</a></li><li data-reveal=""><a href="https://nodejs.org/api/worker_threads.html?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">Node.js Worker Threads documentation</a></li><li data-reveal=""><a href="http://docs.libuv.org/en/v1.x/threadpool.html?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">libuv thread pool documentation</a></li><li data-reveal=""><a href="https://www.npmjs.com/package/piscina?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">Piscina - worker thread pool</a></li><li data-reveal=""><a href="https://github.com/nodejs/release?from=dout.dev#release-schedule" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">Node.js release schedule</a></li></ul>
+<hr>
+<p>This article was written with AI support and reviewed by the author.</p>
+</section>
+    </section>
+
+    
+      <aside data-post-sidebar="" role="complementary">
+        <nav data-post-toc="">
+          <h2>TOC</h2>
+          <ol data-post-toc-list="">
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#your-server-is-slow-because-you-are-fighting-a-runtime-you-never-learned">Your server is slow because you are fighting a runtime you never learned</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#stop-saying-node-is-single-threaded">Stop saying "Node is single-threaded"</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-event-loop-is-six-phases-not-magic">The event loop is six phases, not "magic"</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#microtasks-are-not-a-phase-and-the-order-matters">Microtasks are not a phase - and the order matters</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-libuv-thread-pool-what-actually-uses-it-and-what-doesn-t">The libuv thread pool: what actually uses it (and what doesn't)</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#the-myth-that-kills-production-servers">The myth that kills production servers</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#worker-threads-they-are-not-just-os-threads">Worker threads: they are not "just OS threads"</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#do-not-spawn-a-worker-per-request">Do not spawn a worker per request</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#the-corollary-don-t-move-already-async-work-into-a-worker">The corollary: don't move already-async work into a worker</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-blocking-route-that-kills-your-health-checks">The blocking route that kills your health checks</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#cluster-scaling-i-o-across-cores-not-the-same-thing-as-workers">Cluster: scaling I/O across cores (not the same thing as workers)</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-decision-guide-that-replaces-stack-overflow">The decision guide that replaces Stack Overflow</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#profile-before-you-parallelize">Profile before you parallelize</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-runtime-is-not-magic-learn-it">The runtime is not magic. Learn it.</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#references">References</a>
+              </li>
+            
+          </ol>
+        </nav>
+      </aside>
+    
+
+    
+      <section data-comments-shell="" data-reveal="">
+        <header data-section-heading="">
+          <p data-eyebrow="">Discussion</p>
+          <h2>Comments live in GitHub Discussions</h2>
+        </header>
+        <p data-comments-note="">Each thread is keyed to the source markdown entry for this post.</p>
+        <script src="https://giscus.app/client.js" data-repo="pixu1980/dout-dev" data-repo-id="MDEwOlJlcG9zaXRvcnkzNDU3NDQ3MDU=" data-category="General" data-category-id="DIC_kwDOFJulQc4CjlkE" data-mapping="url" data-term="data/posts/2026-08-12-nodejs-concurrency-event-loop.md" data-strict="0" data-reactions-enabled="1" data-emit-metadata="1" data-input-position="top" data-theme="dark" data-lang="en" data-loading="lazy" crossorigin="anonymous" async=""></script>
+      </section>
+    
+
+    
+      <nav data-series-navigation="" aria-label="Series navigation">
+        
+          <section data-series-navigation-group="">
+            <p data-eyebrow="" data-muted="">Series</p>
+            <h2>In this series: Bold Opinions</h2>
+            <ol data-series-navigation-links="">
+              
+                <li>
+                  <a href="/posts/2026-05-26-vibe-coding-with-rigor.html" aria-current="false" data-reveal="">Vibe Coding With Rigor (Or: How to Use AI Without Your Codebase Turning Into a Dumpster Fire)</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-06-13-the-end-of-borrowed-abstractions.html" aria-current="false" data-reveal="">The End of Borrowed Abstractions</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-06-20-pi-dev-deepseek-v4-flash-daily-loop.html" aria-current="false" data-reveal="">Pi and DeepSeek V4 Flash: The Daily Coding Loop That Costs Almost Nothing</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-07-05-css-properties-hierarchy.html" aria-current="false" data-reveal="">CSS Properties Hierarchy (Or: How I Learned Custom Properties Can Replace Preprocessors)</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-08-06-css-grid-vs-flexbox-2026.html" aria-current="false" data-reveal="">CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-08-12-nodejs-concurrency-event-loop.html" aria-current="page" data-reveal="">Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop (you are here)</a>
+                </li>
+              
+            </ol>
+          </section>
+        
+      </nav>
+    
+  </article>
+
+  <nav data-post-nav="" aria-label="Post navigation">
+    
+      <a data-post-nav-card="" data-reveal="" rel="prev" href="/posts/2026-08-09-html-is-automation-disguised-as-markup.html">
+        <span data-post-nav-label="">Previous</span>
+        <strong>HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)</strong>
+      </a>
+    
+    
+  </nav>
+
+    </main>
+
+    <footer role="contentinfo" data-site-footer="">
+  <div data-container="" data-footer-grid="">
+    <div data-footer-copy="">
+      <p data-footer-brand="">dout.dev</p>
+      <p>Independent writing about interfaces, systems, accessibility, and the texture of the modern web.</p>
+      <p>© 2026 dout.dev</p>
+    </div>
+    <nav data-footer-nav="" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/search.html">Search</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/feed.rss">RSS</a>
+      <a href="/feed.json">JSON Feed</a>
+    </nav>
+  </div>
+</footer>
+
+    <script type="module" src="/scripts/main.js"></script>
+  
+
+</body></html>

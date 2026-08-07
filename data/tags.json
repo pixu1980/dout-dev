@@ -1059,12 +1059,98 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-08-03-bury-utility-css-frameworks",
+        "title": "It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)",
+        "date": "2026-08-03T00:00:00.000Z",
+        "dateString": "Mon Aug 03 2026",
+        "path": "./src/posts/2026-08-03-bury-utility-css-frameworks.html",
+        "url": "/posts/2026-08-03-bury-utility-css-frameworks/",
+        "excerpt": "The platform moved. Tailwind didn't get the memo.",
+        "coverImage": null,
+        "coverAlt": "It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "tailwind",
+            "label": "tailwind",
+            "url": "./tags/tailwind.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-08-12-nodejs-concurrency-event-loop",
+        "title": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
+        "date": "2026-08-12T00:00:00.000Z",
+        "dateString": "Wed Aug 12 2026",
+        "path": "./src/posts/2026-08-12-nodejs-concurrency-event-loop.html",
+        "url": "/posts/2026-08-12-nodejs-concurrency-event-loop/",
+        "excerpt": "Your server is slow because you are fighting a runtime you never learned",
+        "coverImage": null,
+        "coverAlt": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
+        "tags": [
+          {
+            "key": "nodejs",
+            "label": "nodejs",
+            "url": "./tags/nodejs.html"
+          },
+          {
+            "key": "backend",
+            "label": "backend",
+            "url": "./tags/backend.html"
+          },
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          },
+          {
+            "key": "javascript",
+            "label": "javascript",
+            "url": "./tags/javascript.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "architecture",
     "slug": "architecture",
     "url": "./tags/architecture.html",
-    "count": 12
+    "count": 14
   },
   {
     "key": "static-site",
@@ -1925,12 +2011,55 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-08-09-html-is-automation-disguised-as-markup",
+        "title": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)",
+        "date": "2026-08-09T00:00:00.000Z",
+        "dateString": "Sun Aug 09 2026",
+        "path": "./src/posts/2026-08-09-html-is-automation-disguised-as-markup.html",
+        "url": "/posts/2026-08-09-html-is-automation-disguised-as-markup/",
+        "excerpt": "The markup you skip is the code you rewrite",
+        "coverImage": null,
+        "coverAlt": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)",
+        "tags": [
+          {
+            "key": "html",
+            "label": "html",
+            "url": "./tags/html.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "a11y",
+            "label": "a11y",
+            "url": "./tags/a11y.html"
+          },
+          {
+            "key": "vanilla-js",
+            "label": "vanilla-js",
+            "url": "./tags/vanilla-js.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "html",
     "slug": "html",
     "url": "./tags/html.html",
-    "count": 4
+    "count": 5
   },
   {
     "key": "archives",
@@ -2954,12 +3083,55 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-08-09-html-is-automation-disguised-as-markup",
+        "title": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)",
+        "date": "2026-08-09T00:00:00.000Z",
+        "dateString": "Sun Aug 09 2026",
+        "path": "./src/posts/2026-08-09-html-is-automation-disguised-as-markup.html",
+        "url": "/posts/2026-08-09-html-is-automation-disguised-as-markup/",
+        "excerpt": "The markup you skip is the code you rewrite",
+        "coverImage": null,
+        "coverAlt": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)",
+        "tags": [
+          {
+            "key": "html",
+            "label": "html",
+            "url": "./tags/html.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "a11y",
+            "label": "a11y",
+            "url": "./tags/a11y.html"
+          },
+          {
+            "key": "vanilla-js",
+            "label": "vanilla-js",
+            "url": "./tags/vanilla-js.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "vanilla-js",
     "slug": "vanilla-js",
     "url": "./tags/vanilla-js.html",
-    "count": 12
+    "count": 13
   },
   {
     "key": "design-systems",
@@ -3167,12 +3339,98 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-08-03-bury-utility-css-frameworks",
+        "title": "It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)",
+        "date": "2026-08-03T00:00:00.000Z",
+        "dateString": "Mon Aug 03 2026",
+        "path": "./src/posts/2026-08-03-bury-utility-css-frameworks.html",
+        "url": "/posts/2026-08-03-bury-utility-css-frameworks/",
+        "excerpt": "The platform moved. Tailwind didn't get the memo.",
+        "coverImage": null,
+        "coverAlt": "It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "tailwind",
+            "label": "tailwind",
+            "url": "./tags/tailwind.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-08-06-css-grid-vs-flexbox-2026",
+        "title": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing",
+        "date": "2026-08-06T00:00:00.000Z",
+        "dateString": "Thu Aug 06 2026",
+        "path": "./src/posts/2026-08-06-css-grid-vs-flexbox-2026.html",
+        "url": "/posts/2026-08-06-css-grid-vs-flexbox-2026/",
+        "excerpt": "The war that never should have happened",
+        "coverImage": null,
+        "coverAlt": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "layout",
+            "label": "layout",
+            "url": "./tags/layout.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "css",
     "slug": "css",
     "url": "./tags/css.html",
-    "count": 4
+    "count": 6
   },
   {
     "key": "build-assets",
@@ -3395,12 +3653,98 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-08-06-css-grid-vs-flexbox-2026",
+        "title": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing",
+        "date": "2026-08-06T00:00:00.000Z",
+        "dateString": "Thu Aug 06 2026",
+        "path": "./src/posts/2026-08-06-css-grid-vs-flexbox-2026.html",
+        "url": "/posts/2026-08-06-css-grid-vs-flexbox-2026/",
+        "excerpt": "The war that never should have happened",
+        "coverImage": null,
+        "coverAlt": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "layout",
+            "label": "layout",
+            "url": "./tags/layout.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-08-12-nodejs-concurrency-event-loop",
+        "title": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
+        "date": "2026-08-12T00:00:00.000Z",
+        "dateString": "Wed Aug 12 2026",
+        "path": "./src/posts/2026-08-12-nodejs-concurrency-event-loop.html",
+        "url": "/posts/2026-08-12-nodejs-concurrency-event-loop/",
+        "excerpt": "Your server is slow because you are fighting a runtime you never learned",
+        "coverImage": null,
+        "coverAlt": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
+        "tags": [
+          {
+            "key": "nodejs",
+            "label": "nodejs",
+            "url": "./tags/nodejs.html"
+          },
+          {
+            "key": "backend",
+            "label": "backend",
+            "url": "./tags/backend.html"
+          },
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          },
+          {
+            "key": "javascript",
+            "label": "javascript",
+            "url": "./tags/javascript.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "performance",
     "slug": "performance",
     "url": "./tags/performance.html",
-    "count": 5
+    "count": 7
   },
   {
     "key": "images",
@@ -4276,12 +4620,141 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-08-03-bury-utility-css-frameworks",
+        "title": "It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)",
+        "date": "2026-08-03T00:00:00.000Z",
+        "dateString": "Mon Aug 03 2026",
+        "path": "./src/posts/2026-08-03-bury-utility-css-frameworks.html",
+        "url": "/posts/2026-08-03-bury-utility-css-frameworks/",
+        "excerpt": "The platform moved. Tailwind didn't get the memo.",
+        "coverImage": null,
+        "coverAlt": "It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "tailwind",
+            "label": "tailwind",
+            "url": "./tags/tailwind.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-08-06-css-grid-vs-flexbox-2026",
+        "title": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing",
+        "date": "2026-08-06T00:00:00.000Z",
+        "dateString": "Thu Aug 06 2026",
+        "path": "./src/posts/2026-08-06-css-grid-vs-flexbox-2026.html",
+        "url": "/posts/2026-08-06-css-grid-vs-flexbox-2026/",
+        "excerpt": "The war that never should have happened",
+        "coverImage": null,
+        "coverAlt": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "layout",
+            "label": "layout",
+            "url": "./tags/layout.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-08-09-html-is-automation-disguised-as-markup",
+        "title": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)",
+        "date": "2026-08-09T00:00:00.000Z",
+        "dateString": "Sun Aug 09 2026",
+        "path": "./src/posts/2026-08-09-html-is-automation-disguised-as-markup.html",
+        "url": "/posts/2026-08-09-html-is-automation-disguised-as-markup/",
+        "excerpt": "The markup you skip is the code you rewrite",
+        "coverImage": null,
+        "coverAlt": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)",
+        "tags": [
+          {
+            "key": "html",
+            "label": "html",
+            "url": "./tags/html.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "a11y",
+            "label": "a11y",
+            "url": "./tags/a11y.html"
+          },
+          {
+            "key": "vanilla-js",
+            "label": "vanilla-js",
+            "url": "./tags/vanilla-js.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "frontend",
     "slug": "frontend",
     "url": "./tags/frontend.html",
-    "count": 9
+    "count": 12
   },
   {
     "key": "responsive-design",
@@ -4635,11 +5108,458 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-08-03-bury-utility-css-frameworks",
+        "title": "It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)",
+        "date": "2026-08-03T00:00:00.000Z",
+        "dateString": "Mon Aug 03 2026",
+        "path": "./src/posts/2026-08-03-bury-utility-css-frameworks.html",
+        "url": "/posts/2026-08-03-bury-utility-css-frameworks/",
+        "excerpt": "The platform moved. Tailwind didn't get the memo.",
+        "coverImage": null,
+        "coverAlt": "It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "tailwind",
+            "label": "tailwind",
+            "url": "./tags/tailwind.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-08-06-css-grid-vs-flexbox-2026",
+        "title": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing",
+        "date": "2026-08-06T00:00:00.000Z",
+        "dateString": "Thu Aug 06 2026",
+        "path": "./src/posts/2026-08-06-css-grid-vs-flexbox-2026.html",
+        "url": "/posts/2026-08-06-css-grid-vs-flexbox-2026/",
+        "excerpt": "The war that never should have happened",
+        "coverImage": null,
+        "coverAlt": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "layout",
+            "label": "layout",
+            "url": "./tags/layout.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-08-09-html-is-automation-disguised-as-markup",
+        "title": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)",
+        "date": "2026-08-09T00:00:00.000Z",
+        "dateString": "Sun Aug 09 2026",
+        "path": "./src/posts/2026-08-09-html-is-automation-disguised-as-markup.html",
+        "url": "/posts/2026-08-09-html-is-automation-disguised-as-markup/",
+        "excerpt": "The markup you skip is the code you rewrite",
+        "coverImage": null,
+        "coverAlt": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)",
+        "tags": [
+          {
+            "key": "html",
+            "label": "html",
+            "url": "./tags/html.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "a11y",
+            "label": "a11y",
+            "url": "./tags/a11y.html"
+          },
+          {
+            "key": "vanilla-js",
+            "label": "vanilla-js",
+            "url": "./tags/vanilla-js.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "web-standards",
     "slug": "web-standards",
     "url": "./tags/web-standards.html",
+    "count": 4
+  },
+  {
+    "key": "tailwind",
+    "label": "tailwind",
+    "posts": [
+      {
+        "name": "2026-08-03-bury-utility-css-frameworks",
+        "title": "It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)",
+        "date": "2026-08-03T00:00:00.000Z",
+        "dateString": "Mon Aug 03 2026",
+        "path": "./src/posts/2026-08-03-bury-utility-css-frameworks.html",
+        "url": "/posts/2026-08-03-bury-utility-css-frameworks/",
+        "excerpt": "The platform moved. Tailwind didn't get the memo.",
+        "coverImage": null,
+        "coverAlt": "It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "tailwind",
+            "label": "tailwind",
+            "url": "./tags/tailwind.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "tailwind",
+    "slug": "tailwind",
+    "url": "./tags/tailwind.html",
+    "count": 1
+  },
+  {
+    "key": "layout",
+    "label": "layout",
+    "posts": [
+      {
+        "name": "2026-08-06-css-grid-vs-flexbox-2026",
+        "title": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing",
+        "date": "2026-08-06T00:00:00.000Z",
+        "dateString": "Thu Aug 06 2026",
+        "path": "./src/posts/2026-08-06-css-grid-vs-flexbox-2026.html",
+        "url": "/posts/2026-08-06-css-grid-vs-flexbox-2026/",
+        "excerpt": "The war that never should have happened",
+        "coverImage": null,
+        "coverAlt": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "layout",
+            "label": "layout",
+            "url": "./tags/layout.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "layout",
+    "slug": "layout",
+    "url": "./tags/layout.html",
+    "count": 1
+  },
+  {
+    "key": "a11y",
+    "label": "a11y",
+    "posts": [
+      {
+        "name": "2026-08-09-html-is-automation-disguised-as-markup",
+        "title": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)",
+        "date": "2026-08-09T00:00:00.000Z",
+        "dateString": "Sun Aug 09 2026",
+        "path": "./src/posts/2026-08-09-html-is-automation-disguised-as-markup.html",
+        "url": "/posts/2026-08-09-html-is-automation-disguised-as-markup/",
+        "excerpt": "The markup you skip is the code you rewrite",
+        "coverImage": null,
+        "coverAlt": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)",
+        "tags": [
+          {
+            "key": "html",
+            "label": "html",
+            "url": "./tags/html.html"
+          },
+          {
+            "key": "frontend",
+            "label": "frontend",
+            "url": "./tags/frontend.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "a11y",
+            "label": "a11y",
+            "url": "./tags/a11y.html"
+          },
+          {
+            "key": "vanilla-js",
+            "label": "vanilla-js",
+            "url": "./tags/vanilla-js.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "a11y",
+    "slug": "a11y",
+    "url": "./tags/a11y.html",
+    "count": 1
+  },
+  {
+    "key": "nodejs",
+    "label": "nodejs",
+    "posts": [
+      {
+        "name": "2026-08-12-nodejs-concurrency-event-loop",
+        "title": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
+        "date": "2026-08-12T00:00:00.000Z",
+        "dateString": "Wed Aug 12 2026",
+        "path": "./src/posts/2026-08-12-nodejs-concurrency-event-loop.html",
+        "url": "/posts/2026-08-12-nodejs-concurrency-event-loop/",
+        "excerpt": "Your server is slow because you are fighting a runtime you never learned",
+        "coverImage": null,
+        "coverAlt": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
+        "tags": [
+          {
+            "key": "nodejs",
+            "label": "nodejs",
+            "url": "./tags/nodejs.html"
+          },
+          {
+            "key": "backend",
+            "label": "backend",
+            "url": "./tags/backend.html"
+          },
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          },
+          {
+            "key": "javascript",
+            "label": "javascript",
+            "url": "./tags/javascript.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "nodejs",
+    "slug": "nodejs",
+    "url": "./tags/nodejs.html",
+    "count": 1
+  },
+  {
+    "key": "backend",
+    "label": "backend",
+    "posts": [
+      {
+        "name": "2026-08-12-nodejs-concurrency-event-loop",
+        "title": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
+        "date": "2026-08-12T00:00:00.000Z",
+        "dateString": "Wed Aug 12 2026",
+        "path": "./src/posts/2026-08-12-nodejs-concurrency-event-loop.html",
+        "url": "/posts/2026-08-12-nodejs-concurrency-event-loop/",
+        "excerpt": "Your server is slow because you are fighting a runtime you never learned",
+        "coverImage": null,
+        "coverAlt": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
+        "tags": [
+          {
+            "key": "nodejs",
+            "label": "nodejs",
+            "url": "./tags/nodejs.html"
+          },
+          {
+            "key": "backend",
+            "label": "backend",
+            "url": "./tags/backend.html"
+          },
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          },
+          {
+            "key": "javascript",
+            "label": "javascript",
+            "url": "./tags/javascript.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "backend",
+    "slug": "backend",
+    "url": "./tags/backend.html",
+    "count": 1
+  },
+  {
+    "key": "javascript",
+    "label": "javascript",
+    "posts": [
+      {
+        "name": "2026-08-12-nodejs-concurrency-event-loop",
+        "title": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
+        "date": "2026-08-12T00:00:00.000Z",
+        "dateString": "Wed Aug 12 2026",
+        "path": "./src/posts/2026-08-12-nodejs-concurrency-event-loop.html",
+        "url": "/posts/2026-08-12-nodejs-concurrency-event-loop/",
+        "excerpt": "Your server is slow because you are fighting a runtime you never learned",
+        "coverImage": null,
+        "coverAlt": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
+        "tags": [
+          {
+            "key": "nodejs",
+            "label": "nodejs",
+            "url": "./tags/nodejs.html"
+          },
+          {
+            "key": "backend",
+            "label": "backend",
+            "url": "./tags/backend.html"
+          },
+          {
+            "key": "performance",
+            "label": "performance",
+            "url": "./tags/performance.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          },
+          {
+            "key": "javascript",
+            "label": "javascript",
+            "url": "./tags/javascript.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "javascript",
+    "slug": "javascript",
+    "url": "./tags/javascript.html",
     "count": 1
   }
 ]

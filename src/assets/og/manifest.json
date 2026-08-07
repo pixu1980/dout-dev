@@ -395,6 +395,42 @@
       "fallbackPngPath": "/assets/og/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way-card.png",
       "fallbackSvgPath": "/assets/og/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way-card.svg"
     },
+    "post:2026-08-03-bury-utility-css-frameworks": {
+      "kind": "post",
+      "slug": "2026-08-03-bury-utility-css-frameworks",
+      "hash": "6be69958317e559a2e7e510930d0b13243213447",
+      "pngPath": "/assets/og/posts/2026-08-03-bury-utility-css-frameworks.png",
+      "svgPath": "/assets/og/posts/2026-08-03-bury-utility-css-frameworks.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-08-03-bury-utility-css-frameworks-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-08-03-bury-utility-css-frameworks-card.svg"
+    },
+    "post:2026-08-06-css-grid-vs-flexbox-2026": {
+      "kind": "post",
+      "slug": "2026-08-06-css-grid-vs-flexbox-2026",
+      "hash": "00f3c8cfcd289f31c9eb7a635e0a8aa143913eb8",
+      "pngPath": "/assets/og/posts/2026-08-06-css-grid-vs-flexbox-2026.png",
+      "svgPath": "/assets/og/posts/2026-08-06-css-grid-vs-flexbox-2026.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-08-06-css-grid-vs-flexbox-2026-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-08-06-css-grid-vs-flexbox-2026-card.svg"
+    },
+    "post:2026-08-09-html-is-automation-disguised-as-markup": {
+      "kind": "post",
+      "slug": "2026-08-09-html-is-automation-disguised-as-markup",
+      "hash": "892592f56763a7853f9607c81425a970ea7ced62",
+      "pngPath": "/assets/og/posts/2026-08-09-html-is-automation-disguised-as-markup.png",
+      "svgPath": "/assets/og/posts/2026-08-09-html-is-automation-disguised-as-markup.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-08-09-html-is-automation-disguised-as-markup-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-08-09-html-is-automation-disguised-as-markup-card.svg"
+    },
+    "post:2026-08-12-nodejs-concurrency-event-loop": {
+      "kind": "post",
+      "slug": "2026-08-12-nodejs-concurrency-event-loop",
+      "hash": "b9440a1dea16f52972015e326599cc00ddf9d811",
+      "pngPath": "/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop.png",
+      "svgPath": "/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop-card.svg"
+    },
     "tag:making-of": {
       "kind": "tag",
       "slug": "making-of",
@@ -626,6 +662,48 @@
       "pngPath": "/assets/og/tags/web-standards.png",
       "svgPath": "/assets/og/tags/web-standards.svg"
     },
+    "tag:tailwind": {
+      "kind": "tag",
+      "slug": "tailwind",
+      "hash": "b1f020e4d45569dc53d4ce19cce533d303e364a4",
+      "pngPath": "/assets/og/tags/tailwind.png",
+      "svgPath": "/assets/og/tags/tailwind.svg"
+    },
+    "tag:layout": {
+      "kind": "tag",
+      "slug": "layout",
+      "hash": "edac00b99d7c7d987c744144523d5816bdc815cb",
+      "pngPath": "/assets/og/tags/layout.png",
+      "svgPath": "/assets/og/tags/layout.svg"
+    },
+    "tag:a11y": {
+      "kind": "tag",
+      "slug": "a11y",
+      "hash": "49aee8c1c8e9038a1587f139a6a9e5777260a123",
+      "pngPath": "/assets/og/tags/a11y.png",
+      "svgPath": "/assets/og/tags/a11y.svg"
+    },
+    "tag:nodejs": {
+      "kind": "tag",
+      "slug": "nodejs",
+      "hash": "5e2e9836f76374a9cbc4d352bf02f7c50e866b1c",
+      "pngPath": "/assets/og/tags/nodejs.png",
+      "svgPath": "/assets/og/tags/nodejs.svg"
+    },
+    "tag:backend": {
+      "kind": "tag",
+      "slug": "backend",
+      "hash": "0490a8c50a0b84efaf9d9adb109608c92196c649",
+      "pngPath": "/assets/og/tags/backend.png",
+      "svgPath": "/assets/og/tags/backend.svg"
+    },
+    "tag:javascript": {
+      "kind": "tag",
+      "slug": "javascript",
+      "hash": "be8be6c679049d5ac30cf21aff2b48d1f092e0cf",
+      "pngPath": "/assets/og/tags/javascript.png",
+      "svgPath": "/assets/og/tags/javascript.svg"
+    },
     "month:2026-04": {
       "kind": "month",
       "slug": "2026-04",
@@ -653,6 +731,13 @@
       "hash": "13b3abbbcc7de5ec3c112470dcfdcd2702eb423c",
       "pngPath": "/assets/og/months/2026-07.png",
       "svgPath": "/assets/og/months/2026-07.svg"
+    },
+    "month:2026-08": {
+      "kind": "month",
+      "slug": "2026-08",
+      "hash": "2317ff7d193e81e2584f67bec55c3ca20df3661d",
+      "pngPath": "/assets/og/months/2026-08.png",
+      "svgPath": "/assets/og/months/2026-08.svg"
     },
     "series:how-i-made-it": {
       "kind": "series",

@@ -1,0 +1,633 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)</title>
+    <meta name="theme-color" content="#ff6b3d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="The markup you skip is the code you rewrite">
+    <meta name="author" content="Emiliano &quot;pixu1980&quot; Pisu">
+    <meta name="robots" content="index,follow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; style-src 'self' 'unsafe-inline'; connect-src 'self' https://giscus.app; frame-src https://giscus.app https://codepen.io">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="dout:analytics-endpoint" content="">
+    <meta name="dout:analytics-dashboard" content="/privacy.html">
+    <link rel="canonical" href="https://dout.dev/posts/2026-08-09-html-is-automation-disguised-as-markup.html">
+    <meta property="og:site_name" content="dout.dev">
+    <meta property="og:locale" content="en-US">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="dout.dev" href="/feed.rss">
+    <link rel="alternate" type="application/feed+json" title="dout.dev JSON Feed" href="/feed.json">
+    <script>
+      document.documentElement.dataset.userPreferences = 'ready';
+      if (location.protocol === 'file:') {
+        document.documentElement.dataset.previewMode = 'file';
+      }
+
+      (function () {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) return;
+
+        function updateThemeColor() {
+          var root = document.documentElement;
+          var scheme = root.getAttribute('data-color-scheme') || '';
+          var isDark = scheme === 'dark' || (!scheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var h = root.style.getPropertyValue('--dout--accent-h').trim() || '16';
+          var s = root.style.getPropertyValue('--dout--accent-s').trim() || '95%';
+          var l = isDark ? '22%' : '58%';
+          meta.content = 'hsl(' + h + ', ' + s + ', ' + l + ')';
+        }
+
+        updateThemeColor();
+
+        var observer = new MutationObserver(function () {
+          updateThemeColor();
+        });
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-color-scheme', 'style'],
+        });
+
+        var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mediaQuery.addEventListener) {
+          mediaQuery.addEventListener('change', updateThemeColor);
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --dout--file-preview-border: #d9a441;
+        --dout--file-preview-bg: #fff3cd;
+        --dout--file-preview-text: #5c3b00;
+      }
+
+      [data-file-preview-warning] {
+        display: none;
+        margin: 0;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--dout--file-preview-border);
+        background: var(--dout--file-preview-bg);
+        color: var(--dout--file-preview-text);
+        font:
+          600 0.95rem/1.4 'Avenir Next',
+          'Segoe UI Variable Text',
+          'Helvetica Neue',
+          sans-serif;
+      }
+
+      html[data-preview-mode='file'] [data-file-preview-warning] {
+        display: block;
+      }
+
+      [data-file-preview-warning] code {
+        font:
+          700 0.92em/1.2 'SFMono-Regular',
+          'SF Mono',
+          'Consolas',
+          'Liberation Mono',
+          monospace;
+      }
+    </style>
+    
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)">
+  <meta property="og:description" content="The markup you skip is the code you rewrite">
+  <meta property="og:url" content="https://dout.dev/posts/2026-08-09-html-is-automation-disguised-as-markup.html">
+  <meta property="og:image" content="https://dout.dev/assets/og/posts/2026-08-09-html-is-automation-disguised-as-markup.png">
+  <meta property="og:image:alt" content="Preview image for HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-08-09T00:00:00.000Z">
+  <meta property="article:modified_time" content="2026-08-09T00:00:00.000Z">
+  <meta property="article:author" content="Emiliano &quot;pixu1980&quot; Pisu">
+  <meta name="twitter:title" content="HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)">
+  <meta name="twitter:description" content="The markup you skip is the code you rewrite">
+  <meta name="twitter:image" content="https://dout.dev/assets/og/posts/2026-08-09-html-is-automation-disguised-as-markup.png">
+  <meta name="twitter:image:alt" content="Preview image for HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)">
+  <script type="application/ld+json">
+    {
+        "@context":"https://schema.org",
+        "@type":"BlogPosting",
+        "headline": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)",
+        "description": "The markup you skip is the code you rewrite",
+        "datePublished": "2026-08-09T00:00:00.000Z",
+        "dateModified": "2026-08-09T00:00:00.000Z",
+        "author": {
+          "@type":"Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url":"https://pixu.dev"
+        },
+        "publisher": {
+          "@type":"Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url":"https://pixu.dev"
+        },
+        "mainEntityOfPage": {"@type":"WebPage","@id":"https://dout.dev/posts/2026-08-09-html-is-automation-disguised-as-markup.html"},
+        "image": ["https://dout.dev/assets/og/posts/2026-08-09-html-is-automation-disguised-as-markup.png"],
+        "keywords": "javascript, every, html, browser, one, attribute, validation, platform, native, element, form, type"
+      }
+  </script>
+  <script type="application/ld+json">
+    {
+        "@context":"https://schema.org",
+        "@type":"BreadcrumbList",
+        "itemListElement":[
+          {"@type":"ListItem","position":1,"name":"Home","item":"https://dout.dev"},
+          {"@type":"ListItem","position":2,"name":"Archive","item":"https://dout.dev/archive.html"},
+          {"@type":"ListItem","position":3,"name": "HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)","item":"https://dout.dev/posts/2026-08-09-html-is-automation-disguised-as-markup.html"}
+        ]
+      }
+  </script>
+
+    <link rel="stylesheet" href="/styles/index.css">
+    <script type="module" src="/scripts/user-preferences-bootstrap.js"></script>
+  </head>
+  <body data-site-shell="">
+    <p data-file-preview-warning="" role="alert">
+      This page was opened from <code>file://</code>. Chromium blocks the local CSS and JS for this site in that mode.
+      Preview it over HTTP with <code>pnpm dev</code> or <code>pnpm preview</code>.
+    </p>
+    <a data-skip-link="" href="#main">Skip to main content</a>
+    <div id="page-announcer" data-visually-hidden="" aria-live="polite" aria-atomic="true"></div>
+    <header role="banner" data-site-header="">
+  <div data-container="" data-header-bar="">
+    <a data-brand="" href="/">
+      <span data-brand-mark="">dout.dev</span>
+      <span data-brand-tag="">Frontend notes, design systems, and the sharp edges of shipping.</span>
+    </a>
+    <nav id="mainmenu" data-main-nav="" aria-label="Main">
+      <ul data-main-links="" role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/archive.html">Archive</a></li>
+        <li><a href="/search.html">Search</a></li>
+        <li><a href="/about.html">About</a></li>
+      </ul>
+    </nav>
+    <div data-header-actions="">
+      <color-scheme-switcher></color-scheme-switcher>
+      <display-preferences-popover></display-preferences-popover>
+      <button data-menu-toggle="" aria-controls="mainmenu" aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+          <path d="M2.5 5h15M2.5 10h15M2.5 15h15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+    <main data-site-main="" id="main" tabindex="-1" aria-label="Main content">
+      
+  <article data-post-layout="" itemscope="" itemtype="https://schema.org/BlogPosting">
+    <header data-post-hero="" data-reveal="">
+      <p data-eyebrow="">Article</p>
+      <p data-post-meta="">
+        <time datetime="2026-08-09" itemprop="datePublished">
+          August 9, 2026
+        </time>
+        <span data-post-divider="">/</span>
+        <a href="/archive.html">Archive</a>
+        
+          <span data-post-divider="">/</span>
+          <span itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+            
+              <a href="https://pixu.dev" itemprop="url" rel="author"><span itemprop="name">Emiliano "pixu1980" Pisu</span></a>
+            
+            
+          </span>
+        
+      </p>
+      <h1 itemprop="headline" tabindex="0">HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)</h1>
+      
+        <p data-post-description="">The markup you skip is the code you rewrite</p>
+      
+      
+        <ul data-tag-list="" aria-label="Tags">
+          
+            <li><a data-tag="" href="/tags/html.html">html</a></li>
+          
+            <li><a data-tag="" href="/tags/frontend.html">frontend</a></li>
+          
+            <li><a data-tag="" href="/tags/web-standards.html">web-standards</a></li>
+          
+            <li><a data-tag="" href="/tags/a11y.html">a11y</a></li>
+          
+            <li><a data-tag="" href="/tags/vanilla-js.html">vanilla-js</a></li>
+          
+        </ul>
+      
+      
+        <figure data-post-cover="">
+          <img src="/assets/og/posts/2026-08-09-html-is-automation-disguised-as-markup-card.png" alt="HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)" fetchpriority="high" decoding="async" width="1200" height="900">
+        </figure>
+      
+    </header>
+
+    <section data-post-shell="" role="region">
+      <h2 data-visually-hidden="">Article content</h2>
+
+      <section data-prose="" itemprop="articleBody"><h2 id="the-markup-you-skip-is-the-code-you-rewrite" tabindex="0" data-toc-anchor="true">The markup you skip is the code you rewrite</h2>
+<p><a href="https://medium.com/@sandhya-mehtele/i-ignored-html5-for-years-until-these-11-features-saved-me-weeks-of-development-time-2a7e7c0c1b4e?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">Sandhya Mehtele wrote a piece</a> that should resonate with every frontend developer who has ever treated HTML as the boring part of the job. Her thesis is simple: she ignored HTML for years, reached for JavaScript and libraries to solve every problem, then discovered that the platform had already solved most of them in markup.</p>
+<p>I am going further. HTML is not just "useful." <strong>HTML is a runtime.</strong> Every native element, every semantic tag, every built-in attribute is code the browser executes on your behalf - tested across billions of devices, maintained by browser vendors, and immune to framework churn. When you replace a native HTML feature with JavaScript, you are not adding functionality. You are paying to rewrite something the platform already shipped.</p>
+<p>Here are the 11 features that prove it, with the architectural reasoning Sandhya's article implies but doesn't spell out.</p>
+<h2 id="1-semantic-html-the-structure-is-the-documentation" tabindex="0" data-toc-anchor="true">1. Semantic HTML: the structure is the documentation</h2>
+<p>The difference between a <code>&lt;div&gt;</code> and a <code>&lt;nav&gt;</code> is not cosmetic. A <code>&lt;div&gt;</code> is a rectangle. A <code>&lt;nav&gt;</code> is a <em>contract</em>: it tells the browser, the screen reader, the search engine, and the next developer that this region contains navigation.</p>
+<pre is="pix-highlighter" data-lang="html"><code>&lt;!-- Div soup: the browser knows nothing, the screen reader knows nothing --&gt;
+&lt;div class="header"&gt;
+  &lt;div class="logo"&gt;...&lt;&#x2F;div&gt;
+  &lt;div class="nav"&gt;
+    &lt;div class="nav-item" onclick="navigate('/home')"&gt;Home&lt;&#x2F;div&gt;
+  &lt;&#x2F;div&gt;
+&lt;&#x2F;div&gt;
+&lt;div class="main-content"&gt;...&lt;&#x2F;div&gt;
+&lt;div class="footer"&gt;...&lt;&#x2F;div&gt;
+
+&lt;!-- Semantic HTML: the structure is the documentation --&gt;
+&lt;header&gt;
+  &lt;a href="/" aria-label="Homepage"&gt;&lt;img src="logo.svg" alt="Acme"&gt;&lt;&#x2F;a&gt;
+  &lt;nav aria-label="Primary"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/home"&gt;Home&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
+    &lt;&#x2F;ul&gt;
+  &lt;&#x2F;nav&gt;
+&lt;&#x2F;header&gt;
+&lt;main&gt;...&lt;&#x2F;main&gt;
+&lt;footer&gt;...&lt;&#x2F;footer&gt;</code></pre><p>Semantic HTML eliminates the need for:</p>
+<ul>
+<li data-reveal=""><code>role="navigation"</code> on your nav - <code>&lt;nav&gt;</code> implies it</li><li data-reveal=""><code>role="main"</code> on your content wrapper - <code>&lt;main&gt;</code> implies it</li><li data-reveal=""><code>role="banner"</code> on your header - <code>&lt;header&gt;</code> implies it (when not nested in <code>&lt;article&gt;</code> or <code>&lt;section&gt;</code>)</li><li data-reveal=""><code>role="contentinfo"</code> on your footer - <code>&lt;footer&gt;</code> implies it</li><li data-reveal="">JavaScript <code>onclick</code> handlers for links - <code>&lt;a href&gt;</code> handles navigation, focus, keyboard, and context menus natively</li></ul>
+<p>Every ARIA role you add to a <code>&lt;div&gt;</code> is an admission that you used the wrong element. The browser already shipped <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;time&gt;</code>, <code>&lt;address&gt;</code>, and more. Each one carries implicit ARIA semantics. Each one is understood by every screen reader released in the last decade. Each one costs zero JavaScript.</p>
+<p>The rule: <strong>if your UI only works because of CSS hacks and ARIA duct tape, your HTML structure is broken.</strong> Fix the structure first. The styles will follow.</p>
+<h2 id="2-native-form-validation-kill-200-lines-of-javascript" tabindex="0" data-toc-anchor="true">2. Native form validation: kill 200 lines of JavaScript</h2>
+<p>Every frontend developer has written some version of this:</p>
+<pre is="pix-highlighter" data-lang="js"><code>// The JavaScript you no longer need
+function validateEmail(email) {
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return re.test(email);
+}
+
+function validateForm() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const errors = [];
+
+  if (!email) errors.push('Email is required');
+  else if (!validateEmail(email)) errors.push('Invalid email');
+
+  if (!password) errors.push('Password is required');
+  else if (password.length &lt; 8) errors.push('Password must be at least 8 characters');
+
+  if (errors.length) {
+    errors.forEach(e =&gt; showError(e));
+    return false;
+  }
+  return true;
+}</code></pre><p>Here is the HTML that replaces all of it:</p>
+<pre is="pix-highlighter" data-lang="html"><code>&lt;form&gt;
+  &lt;label for="email"&gt;Email&lt;&#x2F;label&gt;
+  &lt;input
+    type="email"
+    id="email"
+    name="email"
+    required
+    autocomplete="email"
+  &gt;
+
+  &lt;label for="password"&gt;Password&lt;&#x2F;label&gt;
+  &lt;input
+    type="password"
+    id="password"
+    name="password"
+    required
+    minlength="8"
+    autocomplete="current-password"
+  &gt;
+
+  &lt;button type="submit"&gt;Sign in&lt;&#x2F;button&gt;
+&lt;&#x2F;form&gt;</code></pre><p>What the browser gives you for free:</p>
+<ul>
+<li data-reveal=""><strong><code>type="email"</code></strong>: validates email format, triggers the <code>@</code> key on mobile keyboards</li><li data-reveal=""><strong><code>required</code></strong>: blocks submission, shows a localized error message</li><li data-reveal=""><strong><code>minlength="8"</code></strong>: blocks submission if the password is too short</li><li data-reveal=""><strong><code>autocomplete</code></strong>: lets the browser prefill saved credentials, no JavaScript</li><li data-reveal=""><strong><code>:invalid</code> and <code>:valid</code> pseudo-classes</strong>: style validation states with zero JavaScript</li></ul>
+<pre is="pix-highlighter" data-lang="css"><code>input:invalid {
+  border-color: var(--color-error);
+}
+
+input:valid {
+  border-color: var(--color-success);
+}</code></pre><p>This is not "nice to have." This is <strong>200 lines of JavaScript deleted and replaced by four HTML attributes.</strong> The validation is more robust than your hand-rolled regex (the browser's email validator handles internationalized domain names, quoted local parts, and edge cases you forgot). It works offline. It is accessible by default. It ships in every browser.</p>
+<p>The only legitimate reason to write custom form validation in 2026 is when the constraint is genuinely custom - two fields must match, or a value depends on an API response. Even then, use <code>setCustomValidity()</code> on the native constraint validation API instead of building your own error system. Work with the platform. Don't pave over it.</p>
+<h2 id="3-the-pattern-attribute-regex-validation-without-javascript" tabindex="0" data-toc-anchor="true">3. The <code>pattern</code> attribute: regex validation without JavaScript</h2>
+<pre is="pix-highlighter" data-lang="html"><code>&lt;!-- Username: 3-20 alphanumeric characters, must start with a letter --&gt;
+&lt;input
+  type="text"
+  pattern="[A-Za-z][A-Za-z0-9]{2,19}"
+  title="Username must be 3-20 characters, starting with a letter"
+  required
+&gt;
+
+&lt;!-- Italian VAT number: 11 digits --&gt;
+&lt;input
+  type="text"
+  pattern="[0-9]{11}"
+  title="Enter an 11-digit VAT number"
+  inputmode="numeric"
+&gt;
+
+&lt;!-- Hex color --&gt;
+&lt;input
+  type="text"
+  pattern="#[0-9A-Fa-f]{6}"
+  title="Enter a hex color like #FF6600"
+&gt;</code></pre><p>The <code>pattern</code> attribute runs a regex against the input value on form submission. If it fails, the form does not submit and the <code>title</code> text appears as the error message. No JavaScript. No library. No custom validation function. Just a regex and a human-readable description.</p>
+<p>This also reduces bad data at the backend. If the pattern blocks <code>"not-a-color"</code> before it reaches your server, you have fewer validation edge cases to handle, fewer error responses to render, and a smaller attack surface. The frontend validation is not a replacement for backend validation - it is a free pre-filter that catches honest mistakes before they cost a round-trip.</p>
+<h2 id="4-the-download-attribute-file-downloads-without-a-backend" tabindex="0" data-toc-anchor="true">4. The <code>download</code> attribute: file downloads without a backend</h2>
+<pre is="pix-highlighter" data-lang="html"><code>&lt;!-- A PDF that downloads instead of opening in the browser --&gt;
+&lt;a href="/reports/q4-2026.pdf" download&gt;
+  Download Q4 Report (PDF)
+&lt;&#x2F;a&gt;
+
+&lt;!-- Download with a custom filename --&gt;
+&lt;a href="/generated/invoice-83721.pdf" download="Acme-Invoice-83721.pdf"&gt;
+  Download Invoice
+&lt;&#x2F;a&gt;
+
+&lt;!-- A CSV export generated client-side from a blob --&gt;
+&lt;a id="export-link" download="data.csv"&gt;Export Data&lt;&#x2F;a&gt;
+&lt;script&gt;
+  const csv = 'Name,Email\nAlice,alice@example.com\n';
+  const blob = new Blob([csv], { type: 'text/csv' });
+  document.getElementById('export-link').href = URL.createObjectURL(blob);
+&lt;&#x2F;script&gt;</code></pre><p>Before the <code>download</code> attribute, triggering a file download required a <code>Content-Disposition</code> header on the server, or a server-side proxy, or a form POST with the right encoding. Now a single attribute on an <code>&lt;a&gt;</code> tag solves it. Combine it with <code>URL.createObjectURL()</code> for client-side generated files, and you have a fully client-side export system with zero backend involvement.</p>
+<h2 id="5-contenteditable-rich-text-editing-without-a-library" tabindex="0" data-toc-anchor="true">5. <code>contenteditable</code>: rich text editing without a library</h2>
+<pre is="pix-highlighter" data-lang="html"><code>&lt;div contenteditable="true" role="textbox" aria-multiline="true"&gt;
+  Start typing here. &lt;strong&gt;Bold&lt;&#x2F;strong&gt;, &lt;em&gt;italic&lt;&#x2F;em&gt;, whatever you want.
+&lt;&#x2F;div&gt;</code></pre><p>For internal tools - admin panels, CMS backends, dashboards - <code>contenteditable</code> replaces entire rich text libraries. The browser handles cursor position, text selection, undo/redo, spell check, and keyboard navigation. You get <code>document.execCommand()</code> for bold, italic, lists, links. Or better, use the modern <code>Input Events</code> API for structured editing.</p>
+<pre is="pix-highlighter" data-lang="js"><code>// Listen for changes without polling
+const editor = document.querySelector('[contenteditable]');
+editor.addEventListener('input', (e) =&gt; {
+  console.log('Content changed:', e.target.innerHTML);
+});</code></pre><p>Is this a replacement for a full collaborative editor like ProseMirror or Slate? No. Those libraries exist for a reason - real-time collaboration, structured document models, version history. But for an admin panel where someone needs to edit a product description, <code>contenteditable</code> with ten lines of JavaScript handles the entire use case. No 200 KB editor bundle. No dependency tree. No framework-specific wrapper.</p>
+<h2 id="6-autofocus-one-attribute-one-click-deleted" tabindex="0" data-toc-anchor="true">6. <code>autofocus</code>: one attribute, one click deleted</h2>
+<pre is="pix-highlighter" data-lang="html"><code>&lt;!-- The search field is ready before the user's finger touches the keyboard --&gt;
+&lt;input type="search" name="q" autofocus placeholder="Search articles..."&gt;
+
+&lt;!-- Login form: focus on the email field --&gt;
+&lt;input type="email" name="email" autofocus autocomplete="email"&gt;</code></pre><p>Every login page, every search bar, every form where the first action is obvious - the user should not have to click the first field. <code>autofocus</code> places the cursor automatically. One attribute. Zero JavaScript. No <code>document.getElementById('email').focus()</code>. No <code>useEffect(() =&gt; ref.current?.focus(), [])</code>. No timing bugs where the focus fires before the DOM is ready.</p>
+<p>The browser handles edge cases: <code>autofocus</code> respects <code>prefers-reduced-motion</code>, it does not steal focus from a different tab, and it only fires once per page load. Your JavaScript implementation probably missed at least one of these.</p>
+<h2 id="7-the-hidden-attribute-state-management-without-css" tabindex="0" data-toc-anchor="true">7. The <code>hidden</code> attribute: state management without CSS</h2>
+<pre is="pix-highlighter" data-lang="html"><code>&lt;!-- Hidden until JavaScript toggles it --&gt;
+&lt;div id="error-message" hidden&gt;
+  Something went wrong. Please try again.
+&lt;&#x2F;div&gt;
+
+&lt;script&gt;
+  // Show the error
+  document.getElementById('error-message').hidden = false;
+
+  // Hide it again
+  document.getElementById('error-message').hidden = true;
+&lt;&#x2F;script&gt;</code></pre><p>Before <code>hidden</code>, toggling visibility required:</p>
+<ul>
+<li data-reveal=""><code>element.style.display = 'none'</code> - overwrites any existing display value, breaks flex/grid items when restored</li><li data-reveal=""><code>element.classList.toggle('hidden')</code> - requires a CSS rule <code>.hidden { display: none !important }</code>, adds a specificity landmine</li><li data-reveal="">A framework-specific conditional render - <code>{error &amp;&amp; &lt;ErrorMessage /&gt;}</code>, which unmounts the element entirely and resets its state</li></ul>
+<p>The <code>hidden</code> attribute is none of these. It is a native HTML boolean attribute with a single, predictable behavior: the element is removed from the accessibility tree and hidden from view. You toggle <code>element.hidden = true/false</code>. No CSS conflict. No specificity war. No lost state. The platform does exactly what you mean.</p>
+<pre is="pix-highlighter" data-lang="css"><code>/* Style hidden elements differently when they become visible */
+#error-message:not([hidden]) {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--color-error-bg);
+  border-radius: var(--radius-md);
+}</code></pre><h2 id="8-native-progress-bars-visual-feedback-without-a-library" tabindex="0" data-toc-anchor="true">8. Native progress bars: visual feedback without a library</h2>
+<pre is="pix-highlighter" data-lang="html"><code>&lt;!-- Determinate: value is known --&gt;
+&lt;label for="upload-progress"&gt;Uploading files...&lt;&#x2F;label&gt;
+&lt;progress id="upload-progress" value="65" max="100"&gt;65%&lt;&#x2F;progress&gt;
+
+&lt;!-- Indeterminate: value is unknown, bar animates automatically --&gt;
+&lt;progress id="loading"&gt;Loading...&lt;&#x2F;progress&gt;
+
+&lt;script&gt;
+  const bar = document.getElementById('upload-progress');
+  let percent = 0;
+  const interval = setInterval(() =&gt; {
+    percent += 5;
+    bar.value = percent;
+    if (percent &gt;= 100) clearInterval(interval);
+  }, 200);
+&lt;&#x2F;script&gt;</code></pre><p>The <code>&lt;progress&gt;</code> element renders a native progress bar. Determinate mode (<code>value</code> + <code>max</code>) shows a filled bar. Indeterminate mode (no <code>value</code>) shows an animated striped bar - the browser handles the animation, no CSS <code>@keyframes</code> required.</p>
+<p>Use cases: file uploads, background job status, multi-step form progress, data sync indicators. Every one of these was previously implemented with a <code>&lt;div&gt;</code> and a width percentage in JavaScript, or worse, an entire progress bar library. The platform ships one. Use it.</p>
+<h2 id="9-meter-visual-indicators-that-feel-professional" tabindex="0" data-toc-anchor="true">9. <code>&lt;meter&gt;</code>: visual indicators that feel professional</h2>
+<pre is="pix-highlighter" data-lang="html"><code>&lt;!-- Disk usage: 68% --&gt;
+&lt;label for="disk-usage"&gt;Disk Usage&lt;&#x2F;label&gt;
+&lt;meter id="disk-usage" value="0.68" min="0" max="1"&gt;68%&lt;&#x2F;meter&gt;
+
+&lt;!-- Risk score with thresholds --&gt;
+&lt;meter value="75" min="0" max="100" low="33" high="66" optimum="0"&gt;
+  Risk: 75/100
+&lt;&#x2F;meter&gt;
+
+&lt;!-- CPU usage: gauge-style --&gt;
+&lt;label for="cpu"&gt;CPU&lt;&#x2F;label&gt;
+&lt;meter id="cpu" value="0.42" min="0" max="1" low="0.5" high="0.8" optimum="0.2"&gt;42%&lt;&#x2F;meter&gt;</code></pre><p><code>&lt;meter&gt;</code> is the semantic sibling of <code>&lt;progress&gt;</code>, designed for scalar measurements within a known range - disk usage, risk scores, quotas, ratings. It has built-in threshold styling: values below <code>low</code> get one color, between <code>low</code> and <code>high</code> another, above <code>high</code> a third. The browser handles the color transitions. You get a professional-grade gauge with one HTML element.</p>
+<p>This is the kind of element developers rebuild in JavaScript because they do not know it exists. Stop rebuilding platform features. Learn them instead.</p>
+<h2 id="10-email-and-url-inputs-stop-writing-sanitizers" tabindex="0" data-toc-anchor="true">10. Email and URL inputs: stop writing sanitizers</h2>
+<pre is="pix-highlighter" data-lang="html"><code>&lt;!-- Email: validates format, triggers email keyboard on mobile --&gt;
+&lt;input type="email" name="email" autocomplete="email" required&gt;
+
+&lt;!-- URL: validates protocol, triggers URL keyboard on mobile --&gt;
+&lt;input type="url" name="website" autocomplete="url" placeholder="https://example.com"&gt;
+
+&lt;!-- Tel: triggers phone keypad, no format validation --&gt;
+&lt;input type="tel" name="phone" autocomplete="tel" inputmode="tel"&gt;
+
+&lt;!-- Number: numeric keyboard, built-in min/max/step --&gt;
+&lt;input type="number" name="quantity" min="1" max="99" step="1" value="1"&gt;
+
+&lt;!-- Date: native date picker, localized format --&gt;
+&lt;input type="date" name="birthday" min="1920-01-01" max="2026-12-31"&gt;
+
+&lt;!-- Search: clear button, search keyboard on mobile --&gt;
+&lt;input type="search" name="q" autocomplete="search" aria-label="Search articles"&gt;</code></pre><p>Every one of these input types:</p>
+<ul>
+<li data-reveal=""><strong>Validates input</strong> before the form submits (<code>type="email"</code> rejects <code>"not-an-email"</code>)</li><li data-reveal=""><strong>Shows the correct mobile keyboard</strong> (<code>type="number"</code> shows numeric keypad, <code>type="tel"</code> shows phone keypad)</li><li data-reveal=""><strong>Provides a native UI</strong> (<code>type="date"</code> shows a date picker, <code>type="search"</code> shows a clear button)</li><li data-reveal=""><strong>Works offline</strong> (validation runs in the browser, no round-trip)</li><li data-reveal=""><strong>Is accessible by default</strong> (screen readers announce the input type)</li></ul>
+<p>If you are using <code>&lt;input type="text"&gt;</code> with a custom JavaScript validator for email, URL, number, date, or search, you are rewriting platform code. Stop it. The browser already ships the validator, the keyboard, the picker, and the accessibility tree. Your job is to use them, not to replace them.</p>
+<h2 id="11-mark-and-time-semantic-power-moves" tabindex="0" data-toc-anchor="true">11. <code>&lt;mark&gt;</code> and <code>&lt;time&gt;</code>: semantic power moves</h2>
+<pre is="pix-highlighter" data-lang="html"><code>&lt;!-- Highlight search matches --&gt;
+&lt;p&gt;
+  Results for "&lt;mark&gt;CSS Grid&lt;&#x2F;mark&gt;": found in 3 articles.
+  The &lt;mark&gt;CSS Grid&lt;&#x2F;mark&gt; specification defines a two-dimensional layout system...
+&lt;&#x2F;p&gt;
+
+&lt;!-- Machine-readable time with human-readable display --&gt;
+&lt;p&gt;
+  Published on
+  &lt;time datetime="2026-08-09T10:00:00+02:00"&gt;August 9, 2026&lt;&#x2F;time&gt;
+&lt;&#x2F;p&gt;
+
+&lt;!-- Duration --&gt;
+&lt;p&gt;
+  Estimated reading time:
+  &lt;time datetime="PT7M"&gt;7 minutes&lt;&#x2F;time&gt;
+&lt;&#x2F;p&gt;</code></pre><p><code>&lt;mark&gt;</code> semantically indicates highlighted text - typically for search results or passages of interest. Screen readers may announce it differently. Search engines can extract it as relevant context. It communicates <em>intent</em> in a way <code>&lt;span class="highlight"&gt;</code> does not.</p>
+<p><code>&lt;time&gt;</code> makes dates and durations machine-readable via the <code>datetime</code> attribute while displaying human-friendly text. Browsers can offer "Add to Calendar" for events. Search engines extract structured data without JSON-LD. Assistive technology can convert relative times ("3 days ago") to absolute dates.</p>
+<p>These are not flashy features. They are quiet, structural improvements that compound across a project: better SEO, better accessibility, better interoperability. The kind of thing JavaScript cannot fix retroactively because by the time the script runs, the parser has already decided what the document means.</p>
+<h2 id="the-meta-lesson-the-platform-is-the-framework" tabindex="0" data-toc-anchor="true">The meta-lesson: the platform is the framework</h2>
+<p>Sandhya closes with a line worth engraving: <strong>"HTML5 is automation disguised as markup."</strong> She is right, and the implication is bigger than she states.</p>
+<p>Every native HTML feature you use is code you do not write, test, debug, bundle, update, document, or maintain. The browser vendor does all of that for you, for free, across every device their engine runs on. When you replace a native feature with a JavaScript implementation, you are not adding capability. You are moving code from the platform (where it is free, fast, and maintained by someone else) to your bundle (where it costs you everything).</p>
+<p>The 11 features above are the tip of the iceberg. There are more: <code>&lt;datalist&gt;</code> for autocomplete, <code>&lt;details&gt;/&lt;summary&gt;</code> for collapsible sections, <code>&lt;dialog&gt;</code> for modals, <code>&lt;output&gt;</code> for calculation results, <code>&lt;template&gt;</code> for reusable fragments, <code>&lt;slot&gt;</code> for content projection, <code>&lt;picture&gt;</code> for responsive images, <code>&lt;map&gt;</code> for image maps, <code>&lt;abbr&gt;</code> for abbreviations, <code>&lt;dfn&gt;</code> for definitions, <code>&lt;kbd&gt;</code> for keyboard input, <code>&lt;samp&gt;</code> for sample output, <code>&lt;del&gt;</code> and <code>&lt;ins&gt;</code> for document changes.</p>
+<p>Every one replaces JavaScript you were about to write.</p>
+<p>The developers who ship fastest are not the ones who know the most frameworks. They are the ones who know what the platform already does, and only write code for what it does not.</p>
+<p>Stop treating HTML as a wrapper. It is a runtime. Learn it like one.</p>
+<h2 id="references" tabindex="0" data-toc-anchor="true">References</h2>
+<ul>
+<li data-reveal=""><a href="https://medium.com/@sandhya-mehtele/i-ignored-html5-for-years-until-these-11-features-saved-me-weeks-of-development-time-2a7e7c0c1b4e?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">Sandhya Mehtele, "I Ignored HTML5 for Years, Until These 11 Features Saved Me Weeks of Development Time"</a></li><li data-reveal=""><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">MDN: HTML elements reference</a></li><li data-reveal=""><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">MDN: Client-side form validation</a></li><li data-reveal=""><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Constraint_validation?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">MDN: Constraint validation API</a></li><li data-reveal=""><a href="https://html.spec.whatwg.org/multipage/?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">HTML Living Standard</a></li><li data-reveal=""><a href="https://www.w3.org/TR/html-aria/?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">ARIA in HTML (which elements have implicit roles)</a></li></ul>
+<hr>
+<p>This article was written with AI support and reviewed by the author.</p>
+</section>
+    </section>
+
+    
+      <aside data-post-sidebar="" role="complementary">
+        <nav data-post-toc="">
+          <h2>TOC</h2>
+          <ol data-post-toc-list="">
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-markup-you-skip-is-the-code-you-rewrite">The markup you skip is the code you rewrite</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#1-semantic-html-the-structure-is-the-documentation">1. Semantic HTML: the structure is the documentation</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#2-native-form-validation-kill-200-lines-of-javascript">2. Native form validation: kill 200 lines of JavaScript</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#3-the-pattern-attribute-regex-validation-without-javascript">3. The pattern attribute: regex validation without JavaScript</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#4-the-download-attribute-file-downloads-without-a-backend">4. The download attribute: file downloads without a backend</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#5-contenteditable-rich-text-editing-without-a-library">5. contenteditable: rich text editing without a library</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#6-autofocus-one-attribute-one-click-deleted">6. autofocus: one attribute, one click deleted</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#7-the-hidden-attribute-state-management-without-css">7. The hidden attribute: state management without CSS</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#8-native-progress-bars-visual-feedback-without-a-library">8. Native progress bars: visual feedback without a library</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#9-meter-visual-indicators-that-feel-professional">9. &lt;meter&gt;: visual indicators that feel professional</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#10-email-and-url-inputs-stop-writing-sanitizers">10. Email and URL inputs: stop writing sanitizers</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#11-mark-and-time-semantic-power-moves">11. &lt;mark&gt; and &lt;time&gt;: semantic power moves</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-meta-lesson-the-platform-is-the-framework">The meta-lesson: the platform is the framework</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#references">References</a>
+              </li>
+            
+          </ol>
+        </nav>
+      </aside>
+    
+
+    
+      <section data-comments-shell="" data-reveal="">
+        <header data-section-heading="">
+          <p data-eyebrow="">Discussion</p>
+          <h2>Comments live in GitHub Discussions</h2>
+        </header>
+        <p data-comments-note="">Each thread is keyed to the source markdown entry for this post.</p>
+        <script src="https://giscus.app/client.js" data-repo="pixu1980/dout-dev" data-repo-id="MDEwOlJlcG9zaXRvcnkzNDU3NDQ3MDU=" data-category="General" data-category-id="DIC_kwDOFJulQc4CjlkE" data-mapping="url" data-term="data/posts/2026-08-09-html-is-automation-disguised-as-markup.md" data-strict="0" data-reactions-enabled="1" data-emit-metadata="1" data-input-position="top" data-theme="dark" data-lang="en" data-loading="lazy" crossorigin="anonymous" async=""></script>
+      </section>
+    
+
+    
+      <nav data-series-navigation="" aria-label="Series navigation">
+        
+          <section data-series-navigation-group="">
+            <p data-eyebrow="" data-muted="">Series</p>
+            <h2>In this series: The post-framework era</h2>
+            <ol data-series-navigation-links="">
+              
+                <li>
+                  <a href="/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.html" aria-current="false" data-reveal="">Vanilla JS + LLM Is the Only Way Forward (The Frameworks Did Their Job - Now Let Them Rest)</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-08-03-bury-utility-css-frameworks.html" aria-current="false" data-reveal="">It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-08-09-html-is-automation-disguised-as-markup.html" aria-current="page" data-reveal="">HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript) (you are here)</a>
+                </li>
+              
+            </ol>
+          </section>
+        
+      </nav>
+    
+  </article>
+
+  <nav data-post-nav="" aria-label="Post navigation">
+    
+      <a data-post-nav-card="" data-reveal="" rel="prev" href="/posts/2026-08-06-css-grid-vs-flexbox-2026.html">
+        <span data-post-nav-label="">Previous</span>
+        <strong>CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing</strong>
+      </a>
+    
+    
+      <a data-post-nav-card="" data-reveal="" rel="next" href="/posts/2026-08-12-nodejs-concurrency-event-loop.html">
+        <span data-post-nav-label="">Next</span>
+        <strong>Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</strong>
+      </a>
+    
+  </nav>
+
+    </main>
+
+    <footer role="contentinfo" data-site-footer="">
+  <div data-container="" data-footer-grid="">
+    <div data-footer-copy="">
+      <p data-footer-brand="">dout.dev</p>
+      <p>Independent writing about interfaces, systems, accessibility, and the texture of the modern web.</p>
+      <p>© 2026 dout.dev</p>
+    </div>
+    <nav data-footer-nav="" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/search.html">Search</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/feed.rss">RSS</a>
+      <a href="/feed.json">JSON Feed</a>
+    </nav>
+  </div>
+</footer>
+
+    <script type="module" src="/scripts/main.js"></script>
+  
+
+</body></html>

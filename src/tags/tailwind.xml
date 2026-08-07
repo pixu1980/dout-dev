@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>dout.dev - tailwind</title>
+    <link>https://dout.dev/tags/tailwind/</link>
+    <description>RSS feed for posts tagged with tailwind</description>
+    <atom:link href="https://dout.dev/tags/tailwind.xml" rel="self" type="application/rss+xml" />
+    <language>en</language>
+    <lastBuildDate>Mon, 03 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)</title>
+      <link>https://dout.dev/posts/2026-08-03-bury-utility-css-frameworks.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-03-bury-utility-css-frameworks.html</guid>
+      <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+      <description>The platform moved. Tailwind didn&apos;t get the memo.</description>
+    </item>
+  </channel>
+</rss>

@@ -6,7 +6,21 @@
     <description>RSS feed for posts tagged with performance</description>
     <atom:link href="https://dout.dev/tags/performance.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Sat, 18 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 12 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</title>
+      <link>https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html</guid>
+      <pubDate>Wed, 12 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Your server is slow because you are fighting a runtime you never learned</description>
+    </item>
+    <item>
+      <title>CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing</title>
+      <link>https://dout.dev/posts/2026-08-06-css-grid-vs-flexbox-2026.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-06-css-grid-vs-flexbox-2026.html</guid>
+      <pubDate>Thu, 06 Aug 2026 00:00:00 GMT</pubDate>
+      <description>The war that never should have happened</description>
+    </item>
     <item>
       <title>Core Web Vitals in Production: LCP, CLS, INP on a Static Blog (Real Numbers, No Bullshit)</title>
       <link>https://dout.dev/posts/2026-07-18-core-web-vitals-in-production.html</link>

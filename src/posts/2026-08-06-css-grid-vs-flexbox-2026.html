@@ -1,0 +1,681 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing</title>
+    <meta name="theme-color" content="#ff6b3d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="The war that never should have happened">
+    <meta name="author" content="Emiliano &quot;pixu1980&quot; Pisu">
+    <meta name="robots" content="index,follow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; style-src 'self' 'unsafe-inline'; connect-src 'self' https://giscus.app; frame-src https://giscus.app https://codepen.io">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="dout:analytics-endpoint" content="">
+    <meta name="dout:analytics-dashboard" content="/privacy.html">
+    <link rel="canonical" href="https://dout.dev/posts/2026-08-06-css-grid-vs-flexbox-2026.html">
+    <meta property="og:site_name" content="dout.dev">
+    <meta property="og:locale" content="en-US">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="dout.dev" href="/feed.rss">
+    <link rel="alternate" type="application/feed+json" title="dout.dev JSON Feed" href="/feed.json">
+    <script>
+      document.documentElement.dataset.userPreferences = 'ready';
+      if (location.protocol === 'file:') {
+        document.documentElement.dataset.previewMode = 'file';
+      }
+
+      (function () {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) return;
+
+        function updateThemeColor() {
+          var root = document.documentElement;
+          var scheme = root.getAttribute('data-color-scheme') || '';
+          var isDark = scheme === 'dark' || (!scheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var h = root.style.getPropertyValue('--dout--accent-h').trim() || '16';
+          var s = root.style.getPropertyValue('--dout--accent-s').trim() || '95%';
+          var l = isDark ? '22%' : '58%';
+          meta.content = 'hsl(' + h + ', ' + s + ', ' + l + ')';
+        }
+
+        updateThemeColor();
+
+        var observer = new MutationObserver(function () {
+          updateThemeColor();
+        });
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-color-scheme', 'style'],
+        });
+
+        var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mediaQuery.addEventListener) {
+          mediaQuery.addEventListener('change', updateThemeColor);
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --dout--file-preview-border: #d9a441;
+        --dout--file-preview-bg: #fff3cd;
+        --dout--file-preview-text: #5c3b00;
+      }
+
+      [data-file-preview-warning] {
+        display: none;
+        margin: 0;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--dout--file-preview-border);
+        background: var(--dout--file-preview-bg);
+        color: var(--dout--file-preview-text);
+        font:
+          600 0.95rem/1.4 'Avenir Next',
+          'Segoe UI Variable Text',
+          'Helvetica Neue',
+          sans-serif;
+      }
+
+      html[data-preview-mode='file'] [data-file-preview-warning] {
+        display: block;
+      }
+
+      [data-file-preview-warning] code {
+        font:
+          700 0.92em/1.2 'SFMono-Regular',
+          'SF Mono',
+          'Consolas',
+          'Liberation Mono',
+          monospace;
+      }
+    </style>
+    
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing">
+  <meta property="og:description" content="The war that never should have happened">
+  <meta property="og:url" content="https://dout.dev/posts/2026-08-06-css-grid-vs-flexbox-2026.html">
+  <meta property="og:image" content="https://dout.dev/assets/og/posts/2026-08-06-css-grid-vs-flexbox-2026.png">
+  <meta property="og:image:alt" content="Preview image for CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-08-06T00:00:00.000Z">
+  <meta property="article:modified_time" content="2026-08-06T00:00:00.000Z">
+  <meta property="article:author" content="Emiliano &quot;pixu1980&quot; Pisu">
+  <meta name="twitter:title" content="CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing">
+  <meta name="twitter:description" content="The war that never should have happened">
+  <meta name="twitter:image" content="https://dout.dev/assets/og/posts/2026-08-06-css-grid-vs-flexbox-2026.png">
+  <meta name="twitter:image:alt" content="Preview image for CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing">
+  <script type="application/ld+json">
+    {
+        "@context":"https://schema.org",
+        "@type":"BlogPosting",
+        "headline": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing",
+        "description": "The war that never should have happened",
+        "datePublished": "2026-08-06T00:00:00.000Z",
+        "dateModified": "2026-08-06T00:00:00.000Z",
+        "author": {
+          "@type":"Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url":"https://pixu.dev"
+        },
+        "publisher": {
+          "@type":"Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url":"https://pixu.dev"
+        },
+        "mainEntityOfPage": {"@type":"WebPage","@id":"https://dout.dev/posts/2026-08-06-css-grid-vs-flexbox-2026.html"},
+        "image": ["https://dout.dev/assets/og/posts/2026-08-06-css-grid-vs-flexbox-2026.png"],
+        "keywords": "grid, flexbox, layout, flex, auto, css, container, single, items, need, content, row"
+      }
+  </script>
+  <script type="application/ld+json">
+    {
+        "@context":"https://schema.org",
+        "@type":"BreadcrumbList",
+        "itemListElement":[
+          {"@type":"ListItem","position":1,"name":"Home","item":"https://dout.dev"},
+          {"@type":"ListItem","position":2,"name":"Archive","item":"https://dout.dev/archive.html"},
+          {"@type":"ListItem","position":3,"name": "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing","item":"https://dout.dev/posts/2026-08-06-css-grid-vs-flexbox-2026.html"}
+        ]
+      }
+  </script>
+
+    <link rel="stylesheet" href="/styles/index.css">
+    <script type="module" src="/scripts/user-preferences-bootstrap.js"></script>
+  </head>
+  <body data-site-shell="">
+    <p data-file-preview-warning="" role="alert">
+      This page was opened from <code>file://</code>. Chromium blocks the local CSS and JS for this site in that mode.
+      Preview it over HTTP with <code>pnpm dev</code> or <code>pnpm preview</code>.
+    </p>
+    <a data-skip-link="" href="#main">Skip to main content</a>
+    <div id="page-announcer" data-visually-hidden="" aria-live="polite" aria-atomic="true"></div>
+    <header role="banner" data-site-header="">
+  <div data-container="" data-header-bar="">
+    <a data-brand="" href="/">
+      <span data-brand-mark="">dout.dev</span>
+      <span data-brand-tag="">Frontend notes, design systems, and the sharp edges of shipping.</span>
+    </a>
+    <nav id="mainmenu" data-main-nav="" aria-label="Main">
+      <ul data-main-links="" role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/archive.html">Archive</a></li>
+        <li><a href="/search.html">Search</a></li>
+        <li><a href="/about.html">About</a></li>
+      </ul>
+    </nav>
+    <div data-header-actions="">
+      <color-scheme-switcher></color-scheme-switcher>
+      <display-preferences-popover></display-preferences-popover>
+      <button data-menu-toggle="" aria-controls="mainmenu" aria-expanded="false" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+          <path d="M2.5 5h15M2.5 10h15M2.5 15h15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+    <main data-site-main="" id="main" tabindex="-1" aria-label="Main content">
+      
+  <article data-post-layout="" itemscope="" itemtype="https://schema.org/BlogPosting">
+    <header data-post-hero="" data-reveal="">
+      <p data-eyebrow="">Article</p>
+      <p data-post-meta="">
+        <time datetime="2026-08-06" itemprop="datePublished">
+          August 6, 2026
+        </time>
+        <span data-post-divider="">/</span>
+        <a href="/archive.html">Archive</a>
+        
+          <span data-post-divider="">/</span>
+          <span itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+            
+              <a href="https://pixu.dev" itemprop="url" rel="author"><span itemprop="name">Emiliano "pixu1980" Pisu</span></a>
+            
+            
+          </span>
+        
+      </p>
+      <h1 itemprop="headline" tabindex="0">CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing</h1>
+      
+        <p data-post-description="">The war that never should have happened</p>
+      
+      
+        <ul data-tag-list="" aria-label="Tags">
+          
+            <li><a data-tag="" href="/tags/css.html">css</a></li>
+          
+            <li><a data-tag="" href="/tags/frontend.html">frontend</a></li>
+          
+            <li><a data-tag="" href="/tags/layout.html">layout</a></li>
+          
+            <li><a data-tag="" href="/tags/web-standards.html">web-standards</a></li>
+          
+            <li><a data-tag="" href="/tags/performance.html">performance</a></li>
+          
+        </ul>
+      
+      
+        <figure data-post-cover="">
+          <img src="/assets/og/posts/2026-08-06-css-grid-vs-flexbox-2026-card.png" alt="CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing" fetchpriority="high" decoding="async" width="1200" height="900">
+        </figure>
+      
+    </header>
+
+    <section data-post-shell="" role="region">
+      <h2 data-visually-hidden="">Article content</h2>
+
+      <section data-prose="" itemprop="articleBody"><h2 id="the-war-that-never-should-have-happened" tabindex="0" data-toc-anchor="true">The war that never should have happened</h2>
+<p>For nearly a decade, frontend engineers have treated CSS Grid and Flexbox as opposing factions. "Should I build this layout with Grid <em>or</em> Flexbox?" The question itself is broken. It is like asking whether you should build a house with a hammer <em>or</em> a saw. You need both. The difference between a senior and a junior CSS architect is knowing which tool activates before typing a single property.</p>
+<p><a href="https://medium.com/@rahulkaklotar/css-grid-vs-flexbox-in-2026-stop-guessing-start-knowing-38ca7f0f9dad?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">Rahul Kaklotar wrote the definitive technical breakdown</a> of how these two engines work under the hood and when to reach for each. What follows builds on his blueprint and adds the layer most tutorials skip: <strong>the architectural reasoning that makes the choice obvious before you write any code.</strong></p>
+<h2 id="the-mental-model-that-changes-everything" tabindex="0" data-toc-anchor="true">The mental model that changes everything</h2>
+<p>CSS layout engines are not competing. They solve fundamentally different spatial problems.</p>
+<pre is="pix-highlighter"><code>┌────────────────────────────────────────────────────────┐
+│                Modern Layout Engine                    │
+└──────────────────────────┬─────────────────────────────┘
+                           │
+      ┌────────────────────┴────────────────────┐
+      ▼                                         ▼
+┌─────────────────────────┐       ┌─────────────────────────┐
+│     Flexbox (1D)        │       │     CSS Grid (2D)       │
+├─────────────────────────┤       ├─────────────────────────┤
+│ • Content-driven        │       │ • Structure-driven      │
+│ • Single-axis flow      │       │ • Dual-axis alignment   │
+│ • Dynamic space sharing │       │ • Rigorous track grid   │
+│ • "Content decides"     │       │ • "Container decides"   │
+└─────────────────────────┘       └─────────────────────────┘</code></pre><p><strong>Flexbox is content-first.</strong> You put items in a row. The items tell the container how much space they need. The container distributes the remainder. When it wraps, each row is an independent universe - items in row 2 have zero awareness of column edges in row 1.</p>
+<p><strong>CSS Grid is structure-first.</strong> You define the tracks. The tracks exist <em>before</em> the content arrives. Children are placed into coordinate intersections. An item in Row 2, Column 3 is bound to the exact track boundaries as the item in Row 1, Column 3. The grid enforces alignment. You cannot opt out.</p>
+<p>This is not a philosophical difference. It is a mechanical one. And it has concrete consequences for every layout decision you make.</p>
+<h2 id="flexbox-the-sizing-algorithm-you-need-to-understand" tabindex="0" data-toc-anchor="true">Flexbox: the sizing algorithm you need to understand</h2>
+<p>The number one Flexbox mistake is treating it as "a row of things" without understanding how the browser calculates widths. Here is the formula Rahul surfaced:</p>
+<pre is="pix-highlighter"><code>FLEX ITEM SIZING FORMULA
+────────────────────────────────────────────
+Available Free Space = Container Width − SUM(flex-basis)
+
+If Free Space &gt; 0:
+  Final Width = flex-basis + (flex-grow / SUM(flex-grow)) × Free Space
+
+If Free Space &lt; 0:
+  Final Width = flex-basis − (flex-shrink-scaled / SUM(flex-shrink-scaled)) × |Free Space|
+────────────────────────────────────────────</code></pre><p>When you write <code>flex: 1 1 200px</code>, you are configuring three engine parameters: how much the item <em>wants</em> (<code>flex-basis</code>), how much it <em>takes</em> from leftover space (<code>flex-grow</code>), and how much it <em>gives up</em> under pressure (<code>flex-shrink</code>).</p>
+<h3 id="the-flex-basis-0-vs-flex-basis-auto-distinction-everyone-gets-wrong" tabindex="0" data-toc-anchor="true">The <code>flex-basis: 0</code> vs <code>flex-basis: auto</code> distinction everyone gets wrong</h3>
+<p>This is the single most misunderstood mechanic in Flexbox:</p>
+<pre is="pix-highlighter" data-lang="css"><code>/* Equal widths regardless of content length */
+.equal-columns {
+  flex: 1 1 0%;
+  /* Basis is zero. ALL container width is free space.
+     Every item gets exactly one share. Content doesn't matter. */
+}
+
+/* Proportional sizing based on content + remaining space */
+.natural-columns {
+  flex: 1 1 auto;
+  /* Basis is the item's intrinsic content width.
+     Only leftover space is distributed by flex-grow.
+     A longer word gets more base width. */
+}</code></pre><p>Use <code>flex-basis: 0</code> when you want <em>enforced visual equality</em>. Use <code>flex-basis: auto</code> when you want <em>natural reading flow that expands proportionally</em>. Confuse the two and you will spend an hour wondering why your equal-width columns are not equal.</p>
+<h3 id="the-single-line-align-content-upgrade" tabindex="0" data-toc-anchor="true">The single-line <code>align-content</code> upgrade</h3>
+<p>Modern browser engines now support <code>align-content</code> on single-line flex containers - a feature that historically required <code>align-items</code> hacks or <code>margin: auto</code> tricks:</p>
+<pre is="pix-highlighter" data-lang="css"><code>.card-actions {
+  display: flex;
+  flex-direction: row;
+  align-content: center; /* Works on single-line containers in 2026 */
+  gap: 0.75rem;
+}</code></pre><p>This closes one of the last ergonomic gaps between Flexbox and Grid for vertical centering.</p>
+<h3 id="production-blueprint-the-universal-navigation-header" tabindex="0" data-toc-anchor="true">Production blueprint: the universal navigation header</h3>
+<pre is="pix-highlighter" data-lang="css"><code>.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+}
+
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Push user profile to the far right without wrapper divs */
+.user-profile {
+  margin-inline-start: auto;
+}</code></pre><p>This is Flexbox at its best: a single-axis flow where one item (<code>margin-inline-start: auto</code>) consumes all remaining space and pushes itself to the edge. No grid declaration. No column math. The browser calculates the space distribution in O(N) time.</p>
+<h2 id="css-grid-when-the-container-must-define-the-structure" tabindex="0" data-toc-anchor="true">CSS Grid: when the container must define the structure</h2>
+<p>Grid activates when the layout is a <em>system</em>, not a <em>list</em>. The key engineering difference is that Grid solves a constraint problem across two axes simultaneously.</p>
+<h3 id="tracks-fractional-units-and-sizing-functions" tabindex="0" data-toc-anchor="true">Tracks, fractional units, and sizing functions</h3>
+<pre is="pix-highlighter" data-lang="css"><code>.grid-container {
+  display: grid;
+  grid-template-columns: 250px 1fr 2fr;
+  gap: 1.5rem;
+}</code></pre><p>After the fixed 250px track is allocated, the remaining space is split into 3 fractions. Track 2 gets 1. Track 3 gets 2. The container defines the structure. The content adapts.</p>
+<p>The sizing primitives give you surgical control:</p>
+<pre is="pix-highlighter" data-lang="css"><code>.grid-advanced {
+  grid-template-columns:
+    minmax(200px, 400px)  /* Clamped: never smaller than 200, never larger than 400 */
+    fit-content(500px)    /* Intrinsic size, capped at 500px */
+    max-content           /* Expand to fit the longest unbroken string */
+    min-content;          /* Contract to the widest single word */
+}</code></pre><h3 id="auto-fill-vs-auto-fit-the-responsive-grid-you-don-t-need-media-queries-for" tabindex="0" data-toc-anchor="true"><code>auto-fill</code> vs <code>auto-fit</code>: the responsive grid you don't need media queries for</h3>
+<pre is="pix-highlighter" data-lang="css"><code>/* AUTO-FILL: Creates empty tracks if space permits */
+.grid-auto-fill {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+/* AUTO-FIT: Collapses empty tracks, items stretch to fill */
+.grid-auto-fit {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}</code></pre><p>At 1000px container width with 280px minimum items:</p>
+<pre is="pix-highlighter"><code>AUTO-FILL (2 items present):
+┌──────────┬──────────┬────────────┐
+│  Item 1  │  Item 2  │ (empty)    │  ← Track created, stays empty
+└──────────┴──────────┴────────────┘
+
+AUTO-FIT (2 items present):
+┌────────────────────┬────────────────────┐
+│  Item 1 (stretched)│  Item 2 (stretched)│  ← Empty track collapsed
+└────────────────────┴────────────────────┘</code></pre><p><strong>Use <code>auto-fill</code> when you want a fixed grid that leaves gaps for potential future items.</strong> Use <code>auto-fit</code> when you want the existing items to expand and fill the container. Choose wrong and you have either awkward empty columns or unexpectedly wide cards. Know the difference and your responsive grids become deterministic.</p>
+<h3 id="grid-template-areas-the-visual-layout-map" tabindex="0" data-toc-anchor="true"><code>grid-template-areas</code>: the visual layout map</h3>
+<p>This is the feature that makes Grid a genuine engineering tool:</p>
+<pre is="pix-highlighter" data-lang="css"><code>.app-shell {
+  display: grid;
+  grid-template-areas:
+    "header  header"
+    "sidebar main"
+    "footer  footer";
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+.header  { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main; }
+.footer  { grid-area: footer; }</code></pre><p>The CSS <em>is</em> the wireframe. A new team member reads the <code>grid-template-areas</code> block and understands the entire page structure in five seconds. No framework, no component tree traversal, no layout documentation that has drifted from the code. The layout is the documentation.</p>
+<h3 id="subgrid-the-feature-that-kills-nested-grid-hacks" tabindex="0" data-toc-anchor="true">Subgrid: the feature that kills nested grid hacks</h3>
+<p>Subgrid lets nested elements inherit and lock onto the parent's track lines:</p>
+<pre is="pix-highlighter" data-lang="css"><code>.parent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Spans all 3 parent columns, but subgrid aligns internal content */
+.card-composite {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid; /* Inherits parent tracks */
+}
+
+.card-composite .header { grid-column: 1 / 3; }
+.card-composite .aside  { grid-column: 3 / 4; }</code></pre><p>Before subgrid, aligning nested card headers across different cards required JavaScript to measure heights and set <code>min-height</code> values. Now the browser does it natively. This is the kind of platform absorption that makes utility libraries obsolete - a problem that used to require a framework or a script is now a one-line CSS declaration.</p>
+<h2 id="container-queries-the-missing-piece-of-the-layout-puzzle" tabindex="0" data-toc-anchor="true">Container queries: the missing piece of the layout puzzle</h2>
+<p>Grid and Flexbox decide <em>how</em> things flow. Container queries decide <em>when</em> the flow changes. Together they make responsive design component-driven instead of viewport-driven:</p>
+<pre is="pix-highlighter" data-lang="css"><code>.card-wrapper {
+  container-type: inline-size;
+  container-name: card;
+}
+
+/* Default: stack vertically (Flexbox) */
+.card-component {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Wider container: switch to 2D layout (Grid) */
+@container card (min-width: 550px) {
+  .card-component {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .card-media {
+    grid-row: 1 / -1;
+  }
+}</code></pre><p>The component queries its <em>own parent</em>, not the viewport. Place it in a narrow sidebar - it stacks. Place it in a full-width article - it goes side-by-side. Same component, same code, zero media queries. This is the correct abstraction for reusable UI: the component adapts to the space it is given, not the space of the entire browser window.</p>
+<h2 id="the-performance-reality-check" tabindex="0" data-toc-anchor="true">The performance reality check</h2>
+<p>Rahul's analysis of layout pass complexity is worth internalizing:</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Complexity</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Flexbox</strong></td>
+<td>O(N)</td>
+<td>Linear pass along one axis. Fast. Fixed <code>flex-basis: 0</code> makes child calculations O(1).</td>
+</tr>
+<tr>
+<td><strong>Grid</strong></td>
+<td>O(N log N)</td>
+<td>Constraint solver across two axes. Explicit templates (<code>grid-template-areas</code>) bypass auto-placement and reduce cost.</td>
+</tr>
+</tbody></table>
+<p>This is not an argument against Grid. It is an argument against <em>using Grid for single-axis layouts</em>. When you write <code>display: grid; grid-template-columns: repeat(4, auto)</code> for a button row, you are paying O(N log N) for a problem Flexbox solves in O(N). The performance difference is invisible for a single component, but it compounds across a page with hundreds of layout containers.</p>
+<p>The rule: <strong>Flexbox for lists. Grid for systems. Container queries for behavior.</strong></p>
+<h2 id="the-anti-patterns-that-betray-inexperience" tabindex="0" data-toc-anchor="true">The anti-patterns that betray inexperience</h2>
+<h3 id="anti-pattern-1-forcing-flexbox-to-simulate-grid" tabindex="0" data-toc-anchor="true">Anti-pattern 1: Forcing Flexbox to simulate Grid</h3>
+<pre is="pix-highlighter" data-lang="css"><code>/* WRONG: calc() hacks to fake 2D alignment */
+.bad-fake-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -10px;
+}
+.bad-fake-grid &gt; * {
+  width: calc(33.333% - 20px);
+  margin: 10px;
+}
+
+/* CORRECT: the browser already has this engine */
+.good-real-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}</code></pre><p>If you are doing math in <code>calc()</code> to make flex items align in columns, you are using the wrong tool. CSS Grid was literally built for this.</p>
+<h3 id="anti-pattern-2-grid-for-simple-button-rows" tabindex="0" data-toc-anchor="true">Anti-pattern 2: Grid for simple button rows</h3>
+<pre is="pix-highlighter" data-lang="css"><code>/* WRONG: a 2D constraint solver for a 1D problem */
+.bad-button-group {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 1rem;
+}
+
+/* CORRECT: the 1D engine for a 1D problem */
+.good-button-group {
+  display: flex;
+  gap: 1rem;
+}</code></pre><p>Every unnecessary Grid declaration is O(N log N) work the browser does not need to do.</p>
+<h3 id="anti-pattern-3-ignoring-min-width-0-in-flex-containers" tabindex="0" data-toc-anchor="true">Anti-pattern 3: Ignoring <code>min-width: 0</code> in flex containers</h3>
+<p>Flex items default to <code>min-width: auto</code>, which means they refuse to shrink below their intrinsic content size:</p>
+<pre is="pix-highlighter" data-lang="css"><code>/* Without this, long URLs or unbroken strings overflow the container */
+.flex-item-with-truncation {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}</code></pre><p>This is the single most common Flexbox bug in production and the one that wastes the most debugging time because the visual result (overflow) looks like a Grid problem when it is actually a Flexbox default.</p>
+<h2 id="the-decision-flowchart-that-replaces-trial-and-error" tabindex="0" data-toc-anchor="true">The decision flowchart that replaces trial-and-error</h2>
+<pre is="pix-highlighter"><code>LAYOUT SELECTION - ASK IN ORDER
+─────────────────────────────────────────────
+Q1: Do you need strict 2D column/row alignment?
+    ├── YES → CSS GRID. Stop asking.
+    └── NO  → Proceed to Q2.
+
+Q2: Is the layout driven by content length or dynamic wrapping?
+    ├── YES → FLEXBOX. Stop asking.
+    └── NO  → Proceed to Q3.
+
+Q3: Are you positioning major page-level structural zones?
+    ├── YES → CSS GRID (grid-template-areas).
+    └── NO  → FLEXBOX. It's a list. Treat it like one.
+─────────────────────────────────────────────</code></pre><p>Three questions. No guesswork. No "I'll try Grid and see if it works." The choice falls out of the problem description.</p>
+<h2 id="the-pre-pr-checklist-for-layout-code" tabindex="0" data-toc-anchor="true">The pre-PR checklist for layout code</h2>
+<p>Before you open a pull request, run through these five checks:</p>
+<ol>
+<li data-reveal=""><strong>Axis check:</strong> Are you controlling 1 dimension (Flexbox) or 2 (Grid)? If the answer does not match the engine, fix it.</li><li data-reveal=""><strong>Gap, not margin:</strong> All item spacing should be <code>gap</code>, not <code>margin</code>. Gap is the layout engine's responsibility. Margin is the element's.</li><li data-reveal=""><strong>Intrinsic flexibility:</strong> Card grids should use <code>minmax()</code> with <code>auto-fill</code>/<code>auto-fit</code>, not brittle media query breakpoints.</li><li data-reveal=""><strong>Subgrid alignment:</strong> Are internal sub-elements (headings, footers) aligned across adjacent cards? If yes, <code>grid-template-rows: subgrid</code> is the one-line answer.</li><li data-reveal=""><strong>Overflow guard:</strong> Every flex item with text truncation or fluid media must have <code>min-width: 0</code>.</li></ol>
+<h2 id="the-platform-is-the-framework" tabindex="0" data-toc-anchor="true">The platform is the framework</h2>
+<p>Here is the thing Rahul's article implies but does not say outright: <strong>the CSS layout engine is now complete.</strong> Between Flexbox, Grid, container queries, subgrid, native masonry (<code>grid-template-rows: masonry</code>), and the <code>align-content</code> single-line upgrade, there is no layout problem that requires a third-party abstraction layer.</p>
+<p>You do not need a layout framework. You do not need a grid system library. You do not need Bootstrap's grid, Tailwind's grid utilities, or any <code>col-md-6</code>-style abstraction. The browser ships two layout engines that together cover the entire problem space. Learn them. Use them directly. Delete the middleman.</p>
+<p>The difference between "CSS is hard" and "CSS is deterministic" is not talent. It is understanding the mechanical difference between a 1D content-first distribution engine and a 2D structure-first constraint solver. Once you internalize that distinction, every layout decision becomes obvious.</p>
+<p>The war is over. Grid and Flexbox won. Now go build.</p>
+<h2 id="references" tabindex="0" data-toc-anchor="true">References</h2>
+<ul>
+<li data-reveal=""><a href="https://medium.com/@rahulkaklotar/css-grid-vs-flexbox-in-2026-stop-guessing-start-knowing-38ca7f0f9dad?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">Rahul Kaklotar, "CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing"</a></li><li data-reveal=""><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">MDN: CSS Flexible Box Layout</a></li><li data-reveal=""><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">MDN: CSS Grid Layout</a></li><li data-reveal=""><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_container_queries?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">MDN: CSS Container Queries</a></li><li data-reveal=""><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Subgrid?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">MDN: Subgrid</a></li><li data-reveal=""><a href="https://www.w3.org/TR/css-grid-3/?from=dout.dev" target="_blank" referrerpolicy="strict-origin-when-cross-origin" rel="noopener">CSS Grid Layout Module Level 3 (Masonry)</a></li></ul>
+<hr>
+<p>This article was written with AI support and reviewed by the author.</p>
+</section>
+    </section>
+
+    
+      <aside data-post-sidebar="" role="complementary">
+        <nav data-post-toc="">
+          <h2>TOC</h2>
+          <ol data-post-toc-list="">
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-war-that-never-should-have-happened">The war that never should have happened</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-mental-model-that-changes-everything">The mental model that changes everything</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#flexbox-the-sizing-algorithm-you-need-to-understand">Flexbox: the sizing algorithm you need to understand</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#the-flex-basis-0-vs-flex-basis-auto-distinction-everyone-gets-wrong">The flex-basis: 0 vs flex-basis: auto distinction everyone gets wrong</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#the-single-line-align-content-upgrade">The single-line align-content upgrade</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#production-blueprint-the-universal-navigation-header">Production blueprint: the universal navigation header</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#css-grid-when-the-container-must-define-the-structure">CSS Grid: when the container must define the structure</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#tracks-fractional-units-and-sizing-functions">Tracks, fractional units, and sizing functions</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#auto-fill-vs-auto-fit-the-responsive-grid-you-don-t-need-media-queries-for">auto-fill vs auto-fit: the responsive grid you don't need media queries for</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#grid-template-areas-the-visual-layout-map">grid-template-areas: the visual layout map</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#subgrid-the-feature-that-kills-nested-grid-hacks">Subgrid: the feature that kills nested grid hacks</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#container-queries-the-missing-piece-of-the-layout-puzzle">Container queries: the missing piece of the layout puzzle</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-performance-reality-check">The performance reality check</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-anti-patterns-that-betray-inexperience">The anti-patterns that betray inexperience</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#anti-pattern-1-forcing-flexbox-to-simulate-grid">Anti-pattern 1: Forcing Flexbox to simulate Grid</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#anti-pattern-2-grid-for-simple-button-rows">Anti-pattern 2: Grid for simple button rows</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="3" href="#anti-pattern-3-ignoring-min-width-0-in-flex-containers">Anti-pattern 3: Ignoring min-width: 0 in flex containers</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-decision-flowchart-that-replaces-trial-and-error">The decision flowchart that replaces trial-and-error</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-pre-pr-checklist-for-layout-code">The pre-PR checklist for layout code</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-platform-is-the-framework">The platform is the framework</a>
+              </li>
+            
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#references">References</a>
+              </li>
+            
+          </ol>
+        </nav>
+      </aside>
+    
+
+    
+      <section data-comments-shell="" data-reveal="">
+        <header data-section-heading="">
+          <p data-eyebrow="">Discussion</p>
+          <h2>Comments live in GitHub Discussions</h2>
+        </header>
+        <p data-comments-note="">Each thread is keyed to the source markdown entry for this post.</p>
+        <script src="https://giscus.app/client.js" data-repo="pixu1980/dout-dev" data-repo-id="MDEwOlJlcG9zaXRvcnkzNDU3NDQ3MDU=" data-category="General" data-category-id="DIC_kwDOFJulQc4CjlkE" data-mapping="url" data-term="data/posts/2026-08-06-css-grid-vs-flexbox-2026.md" data-strict="0" data-reactions-enabled="1" data-emit-metadata="1" data-input-position="top" data-theme="dark" data-lang="en" data-loading="lazy" crossorigin="anonymous" async=""></script>
+      </section>
+    
+
+    
+      <nav data-series-navigation="" aria-label="Series navigation">
+        
+          <section data-series-navigation-group="">
+            <p data-eyebrow="" data-muted="">Series</p>
+            <h2>In this series: Bold Opinions</h2>
+            <ol data-series-navigation-links="">
+              
+                <li>
+                  <a href="/posts/2026-05-26-vibe-coding-with-rigor.html" aria-current="false" data-reveal="">Vibe Coding With Rigor (Or: How to Use AI Without Your Codebase Turning Into a Dumpster Fire)</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-06-13-the-end-of-borrowed-abstractions.html" aria-current="false" data-reveal="">The End of Borrowed Abstractions</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-06-20-pi-dev-deepseek-v4-flash-daily-loop.html" aria-current="false" data-reveal="">Pi and DeepSeek V4 Flash: The Daily Coding Loop That Costs Almost Nothing</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-07-05-css-properties-hierarchy.html" aria-current="false" data-reveal="">CSS Properties Hierarchy (Or: How I Learned Custom Properties Can Replace Preprocessors)</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-08-06-css-grid-vs-flexbox-2026.html" aria-current="page" data-reveal="">CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing (you are here)</a>
+                </li>
+              
+                <li>
+                  <a href="/posts/2026-08-12-nodejs-concurrency-event-loop.html" aria-current="false" data-reveal="">Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</a>
+                </li>
+              
+            </ol>
+          </section>
+        
+      </nav>
+    
+  </article>
+
+  <nav data-post-nav="" aria-label="Post navigation">
+    
+      <a data-post-nav-card="" data-reveal="" rel="prev" href="/posts/2026-08-03-bury-utility-css-frameworks.html">
+        <span data-post-nav-label="">Previous</span>
+        <strong>It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)</strong>
+      </a>
+    
+    
+      <a data-post-nav-card="" data-reveal="" rel="next" href="/posts/2026-08-09-html-is-automation-disguised-as-markup.html">
+        <span data-post-nav-label="">Next</span>
+        <strong>HTML Is Automation Disguised as Markup (11 Features That Deleted My JavaScript)</strong>
+      </a>
+    
+  </nav>
+
+    </main>
+
+    <footer role="contentinfo" data-site-footer="">
+  <div data-container="" data-footer-grid="">
+    <div data-footer-copy="">
+      <p data-footer-brand="">dout.dev</p>
+      <p>Independent writing about interfaces, systems, accessibility, and the texture of the modern web.</p>
+      <p>© 2026 dout.dev</p>
+    </div>
+    <nav data-footer-nav="" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/search.html">Search</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/feed.rss">RSS</a>
+      <a href="/feed.json">JSON Feed</a>
+    </nav>
+  </div>
+</footer>
+
+    <script type="module" src="/scripts/main.js"></script>
+  
+
+</body></html>

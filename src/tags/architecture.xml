@@ -6,7 +6,21 @@
     <description>RSS feed for posts tagged with architecture</description>
     <atom:link href="https://dout.dev/tags/architecture.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Thu, 30 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 12 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</title>
+      <link>https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html</guid>
+      <pubDate>Wed, 12 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Your server is slow because you are fighting a runtime you never learned</description>
+    </item>
+    <item>
+      <title>It Is Time to Bury Utility CSS Frameworks (Yes, Even Tailwind)</title>
+      <link>https://dout.dev/posts/2026-08-03-bury-utility-css-frameworks.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-03-bury-utility-css-frameworks.html</guid>
+      <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+      <description>The platform moved. Tailwind didn&apos;t get the memo.</description>
+    </item>
     <item>
       <title>Vanilla JS + LLM Is the Only Way Forward (The Frameworks Did Their Job - Now Let Them Rest)</title>
       <link>https://dout.dev/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.html</link>
