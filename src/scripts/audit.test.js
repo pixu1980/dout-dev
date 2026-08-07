@@ -9,7 +9,7 @@ function readCSS(filePath) {
   return readFileSync(join(ROOT, filePath), 'utf8');
 }
 
-// ── P0 — Critical ──
+// ── P0 - Critical ──
 
 test('P0.1: code blocks have mobile font-size reduction', () => {
   const css = readCSS('src/styles/layers/components.css');
@@ -44,7 +44,7 @@ test('P0.4: iframe embed uses dvh instead of vh', () => {
   assert.ok(hasOnlyDvh, 'P0.4: Iframe embed should use dvh, not plain vh');
 });
 
-// ── P1 — Significant ──
+// ── P1 - Significant ──
 
 test('P1.5: analytics table has horizontal scroll wrapper', () => {
   const css = readCSS('src/styles/layers/components.css');
@@ -73,7 +73,7 @@ test('P1.10: search has inputmode and autocomplete attrs', () => {
   assert.ok(hasAutocomplete, 'P1.10: Search input must have autocomplete="off"');
 });
 
-// ── P2 — Polish ──
+// ── P2 - Polish ──
 
 test('P2.13: post meta handles wrapping on small screens', () => {
   const css = readCSS('src/styles/layers/components.css');
