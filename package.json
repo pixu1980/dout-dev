@@ -71,7 +71,7 @@
     "jsdom": "29.1.1",
     "marked": "18.0.5",
     "pnpm": "11.6.0",
-    "postcss": "8.5.15",
+    "postcss": "8.5.26",
     "postcss-combine-media-query": "2.1.0",
     "prettier": "3.8.4",
     "sharp": "0.34.5",
