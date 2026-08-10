@@ -36,8 +36,8 @@ importers:
         specifier: 18.0.5
         version: 18.0.5
       pnpm:
-        specifier: 11.6.0
-        version: 11.6.0
+        specifier: 11.20.0
+        version: 11.20.0
       postcss:
         specifier: 8.5.15
         version: 8.5.15
@@ -1225,8 +1225,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  pnpm@11.6.0:
-    resolution: {integrity: sha512-mjZRgiQIDG/lFlr9z+eb+hGMKb5wPz9GKx4y7+HpjkfodQsUjggoYlCq1BE8x5k8pBPE4s1Ed1JwjC7ldRvJXw==}
+  pnpm@11.20.0:
+    resolution: {integrity: sha512-mm8zCpW2ZEbqCI+vFSFAWooB8H/ecSTMmVjf7VLUu0NnN+ZbCPhfN7Rvy6N1CSVYrFEmK4FoRLIvY0Bu0Wa/7g==}
     engines: {node: '>=22.13'}
     hasBin: true
 
@@ -2539,7 +2539,7 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.2
 
-  pnpm@11.6.0: {}
+  pnpm@11.20.0: {}
 
   postcss-combine-media-query@2.1.0(postcss@8.5.15):
     dependencies:
