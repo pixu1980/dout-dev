@@ -1,5 +1,7 @@
 allowBuilds:
   sharp: true
+minimumReleaseAgeExclude:
+  - '@axe-core/playwright@4.13.0'
 onlyBuiltDependencies:
   - '@biomejs/biome'
   - '@parcel/watcher'
