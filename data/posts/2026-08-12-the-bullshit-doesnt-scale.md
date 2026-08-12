@@ -1,12 +1,12 @@
 ---
-title: "The Bullshits Doesn't Scale"
+title: "The Bullshit Doesn't Scale"
 date: '2026-08-12'
 author: 'Emiliano "pixu1980" Pisu'
 author_link: "https://pixu.dev"
 published: true
 tags: ['culture', 'opinion', 'leadership', 'engineering']
 series: 'Bold Opinions'
-description: 'Incompetence into confidence, bullshits into strategy, bluffing into a career - it works, until the results arrive. A bug report about a professional category that eventually runs into consequences.'
+description: 'Incompetence into confidence, bullshit into strategy, bluffing into a career - it works, until the results arrive. A bug report about a professional category that eventually runs into consequences.'
 canonical_url: false
 ---
 
