@@ -1,7 +1,7 @@
 ---
 title: 'How to Write Agent Skills That Actually Trigger (The Art of Not Being Ignored)'
 date: '2026-07-28'
-published: false
+published: true
 tags: ['ai', 'architecture']
 series: ['How I made it', 'AI']
 description: 'Anthropic guide to Claude skills is more useful than it first appears: the real lessons are about routing, narrow workflows, progressive disclosure, and deterministic checks.'
