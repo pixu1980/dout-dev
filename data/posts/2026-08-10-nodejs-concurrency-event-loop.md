@@ -1,6 +1,6 @@
 ---
 title: 'Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop'
-date: '2026-08-12'
+date: '2026-08-10'
 author: 'Emiliano "pixu1980" Pisu'
 author_link: "https://pixu.dev"
 published: true

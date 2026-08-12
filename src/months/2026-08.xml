@@ -8,10 +8,17 @@
     <language>en</language>
     <lastBuildDate>Wed, 12 Aug 2026 00:00:00 GMT</lastBuildDate>
     <item>
-      <title>Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</title>
-      <link>https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html</link>
-      <guid isPermaLink="true">https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html</guid>
+      <title>The Bullshits Doesn&apos;t Scale</title>
+      <link>https://dout.dev/posts/2026-08-12-the-bullshit-doesnt-scale.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-12-the-bullshit-doesnt-scale.html</guid>
       <pubDate>Wed, 12 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Before anyone gets creative with their parsing: the subject of this analysis and the author are two entirely separate entities.</description>
+    </item>
+    <item>
+      <title>Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</title>
+      <link>https://dout.dev/posts/2026-08-10-nodejs-concurrency-event-loop.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-10-nodejs-concurrency-event-loop.html</guid>
+      <pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate>
       <description>Your server is slow because you are fighting a runtime you never learned</description>
     </item>
     <item>

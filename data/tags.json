@@ -1018,6 +1018,34 @@
         }
       },
       {
+        "name": "2026-07-28-how-to-write-agent-skills-that-actually-trigger",
+        "title": "How to Write Agent Skills That Actually Trigger (The Art of Not Being Ignored)",
+        "date": "2026-07-28T00:00:00.000Z",
+        "dateString": "Tue Jul 28 2026",
+        "path": "./src/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger.html",
+        "url": "/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger/",
+        "excerpt": "The mistake most people make",
+        "coverImage": null,
+        "coverAlt": "How to Write Agent Skills That Actually Trigger (The Art of Not Being Ignored)",
+        "tags": [
+          {
+            "key": "ai",
+            "label": "ai",
+            "url": "./tags/ai.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
         "name": "2026-07-30-vanilla-js-plus-llm-is-the-only-way",
         "title": "Vanilla JS + LLM Is the Only Way Forward (The Frameworks Did Their Job - Now Let Them Rest)",
         "date": "2026-07-30T00:00:00.000Z",
@@ -1104,12 +1132,12 @@
         }
       },
       {
-        "name": "2026-08-12-nodejs-concurrency-event-loop",
+        "name": "2026-08-10-nodejs-concurrency-event-loop",
         "title": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
-        "date": "2026-08-12T00:00:00.000Z",
-        "dateString": "Wed Aug 12 2026",
-        "path": "./src/posts/2026-08-12-nodejs-concurrency-event-loop.html",
-        "url": "/posts/2026-08-12-nodejs-concurrency-event-loop/",
+        "date": "2026-08-10T00:00:00.000Z",
+        "dateString": "Mon Aug 10 2026",
+        "path": "./src/posts/2026-08-10-nodejs-concurrency-event-loop.html",
+        "url": "/posts/2026-08-10-nodejs-concurrency-event-loop/",
         "excerpt": "Your server is slow because you are fighting a runtime you never learned",
         "coverImage": null,
         "coverAlt": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
@@ -1150,7 +1178,7 @@
     "name": "architecture",
     "slug": "architecture",
     "url": "./tags/architecture.html",
-    "count": 14
+    "count": 15
   },
   {
     "key": "static-site",
@@ -1702,12 +1730,40 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-07-28-how-to-write-agent-skills-that-actually-trigger",
+        "title": "How to Write Agent Skills That Actually Trigger (The Art of Not Being Ignored)",
+        "date": "2026-07-28T00:00:00.000Z",
+        "dateString": "Tue Jul 28 2026",
+        "path": "./src/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger.html",
+        "url": "/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger/",
+        "excerpt": "The mistake most people make",
+        "coverImage": null,
+        "coverAlt": "How to Write Agent Skills That Actually Trigger (The Art of Not Being Ignored)",
+        "tags": [
+          {
+            "key": "ai",
+            "label": "ai",
+            "url": "./tags/ai.html"
+          },
+          {
+            "key": "architecture",
+            "label": "architecture",
+            "url": "./tags/architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "ai",
     "slug": "ai",
     "url": "./tags/ai.html",
-    "count": 4
+    "count": 5
   },
   {
     "key": "workflow",
@@ -3698,12 +3754,12 @@
         }
       },
       {
-        "name": "2026-08-12-nodejs-concurrency-event-loop",
+        "name": "2026-08-10-nodejs-concurrency-event-loop",
         "title": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
-        "date": "2026-08-12T00:00:00.000Z",
-        "dateString": "Wed Aug 12 2026",
-        "path": "./src/posts/2026-08-12-nodejs-concurrency-event-loop.html",
-        "url": "/posts/2026-08-12-nodejs-concurrency-event-loop/",
+        "date": "2026-08-10T00:00:00.000Z",
+        "dateString": "Mon Aug 10 2026",
+        "path": "./src/posts/2026-08-10-nodejs-concurrency-event-loop.html",
+        "url": "/posts/2026-08-10-nodejs-concurrency-event-loop/",
         "excerpt": "Your server is slow because you are fighting a runtime you never learned",
         "coverImage": null,
         "coverAlt": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
@@ -5408,12 +5464,12 @@
     "label": "nodejs",
     "posts": [
       {
-        "name": "2026-08-12-nodejs-concurrency-event-loop",
+        "name": "2026-08-10-nodejs-concurrency-event-loop",
         "title": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
-        "date": "2026-08-12T00:00:00.000Z",
-        "dateString": "Wed Aug 12 2026",
-        "path": "./src/posts/2026-08-12-nodejs-concurrency-event-loop.html",
-        "url": "/posts/2026-08-12-nodejs-concurrency-event-loop/",
+        "date": "2026-08-10T00:00:00.000Z",
+        "dateString": "Mon Aug 10 2026",
+        "path": "./src/posts/2026-08-10-nodejs-concurrency-event-loop.html",
+        "url": "/posts/2026-08-10-nodejs-concurrency-event-loop/",
         "excerpt": "Your server is slow because you are fighting a runtime you never learned",
         "coverImage": null,
         "coverAlt": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
@@ -5461,12 +5517,12 @@
     "label": "backend",
     "posts": [
       {
-        "name": "2026-08-12-nodejs-concurrency-event-loop",
+        "name": "2026-08-10-nodejs-concurrency-event-loop",
         "title": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
-        "date": "2026-08-12T00:00:00.000Z",
-        "dateString": "Wed Aug 12 2026",
-        "path": "./src/posts/2026-08-12-nodejs-concurrency-event-loop.html",
-        "url": "/posts/2026-08-12-nodejs-concurrency-event-loop/",
+        "date": "2026-08-10T00:00:00.000Z",
+        "dateString": "Mon Aug 10 2026",
+        "path": "./src/posts/2026-08-10-nodejs-concurrency-event-loop.html",
+        "url": "/posts/2026-08-10-nodejs-concurrency-event-loop/",
         "excerpt": "Your server is slow because you are fighting a runtime you never learned",
         "coverImage": null,
         "coverAlt": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
@@ -5514,12 +5570,12 @@
     "label": "javascript",
     "posts": [
       {
-        "name": "2026-08-12-nodejs-concurrency-event-loop",
+        "name": "2026-08-10-nodejs-concurrency-event-loop",
         "title": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
-        "date": "2026-08-12T00:00:00.000Z",
-        "dateString": "Wed Aug 12 2026",
-        "path": "./src/posts/2026-08-12-nodejs-concurrency-event-loop.html",
-        "url": "/posts/2026-08-12-nodejs-concurrency-event-loop/",
+        "date": "2026-08-10T00:00:00.000Z",
+        "dateString": "Mon Aug 10 2026",
+        "path": "./src/posts/2026-08-10-nodejs-concurrency-event-loop.html",
+        "url": "/posts/2026-08-10-nodejs-concurrency-event-loop/",
         "excerpt": "Your server is slow because you are fighting a runtime you never learned",
         "coverImage": null,
         "coverAlt": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
@@ -5560,6 +5616,198 @@
     "name": "javascript",
     "slug": "javascript",
     "url": "./tags/javascript.html",
+    "count": 1
+  },
+  {
+    "key": "culture",
+    "label": "culture",
+    "posts": [
+      {
+        "name": "2026-08-12-the-bullshit-doesnt-scale",
+        "title": "The Bullshits Doesn't Scale",
+        "date": "2026-08-12T00:00:00.000Z",
+        "dateString": "Wed Aug 12 2026",
+        "path": "./src/posts/2026-08-12-the-bullshit-doesnt-scale.html",
+        "url": "/posts/2026-08-12-the-bullshit-doesnt-scale/",
+        "excerpt": "Before anyone gets creative with their parsing: the subject of this analysis and the author are two entirely separate entities.",
+        "coverImage": null,
+        "coverAlt": "The Bullshits Doesn't Scale",
+        "tags": [
+          {
+            "key": "culture",
+            "label": "culture",
+            "url": "./tags/culture.html"
+          },
+          {
+            "key": "opinion",
+            "label": "opinion",
+            "url": "./tags/opinion.html"
+          },
+          {
+            "key": "leadership",
+            "label": "leadership",
+            "url": "./tags/leadership.html"
+          },
+          {
+            "key": "engineering",
+            "label": "engineering",
+            "url": "./tags/engineering.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "culture",
+    "slug": "culture",
+    "url": "./tags/culture.html",
+    "count": 1
+  },
+  {
+    "key": "opinion",
+    "label": "opinion",
+    "posts": [
+      {
+        "name": "2026-08-12-the-bullshit-doesnt-scale",
+        "title": "The Bullshits Doesn't Scale",
+        "date": "2026-08-12T00:00:00.000Z",
+        "dateString": "Wed Aug 12 2026",
+        "path": "./src/posts/2026-08-12-the-bullshit-doesnt-scale.html",
+        "url": "/posts/2026-08-12-the-bullshit-doesnt-scale/",
+        "excerpt": "Before anyone gets creative with their parsing: the subject of this analysis and the author are two entirely separate entities.",
+        "coverImage": null,
+        "coverAlt": "The Bullshits Doesn't Scale",
+        "tags": [
+          {
+            "key": "culture",
+            "label": "culture",
+            "url": "./tags/culture.html"
+          },
+          {
+            "key": "opinion",
+            "label": "opinion",
+            "url": "./tags/opinion.html"
+          },
+          {
+            "key": "leadership",
+            "label": "leadership",
+            "url": "./tags/leadership.html"
+          },
+          {
+            "key": "engineering",
+            "label": "engineering",
+            "url": "./tags/engineering.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "opinion",
+    "slug": "opinion",
+    "url": "./tags/opinion.html",
+    "count": 1
+  },
+  {
+    "key": "leadership",
+    "label": "leadership",
+    "posts": [
+      {
+        "name": "2026-08-12-the-bullshit-doesnt-scale",
+        "title": "The Bullshits Doesn't Scale",
+        "date": "2026-08-12T00:00:00.000Z",
+        "dateString": "Wed Aug 12 2026",
+        "path": "./src/posts/2026-08-12-the-bullshit-doesnt-scale.html",
+        "url": "/posts/2026-08-12-the-bullshit-doesnt-scale/",
+        "excerpt": "Before anyone gets creative with their parsing: the subject of this analysis and the author are two entirely separate entities.",
+        "coverImage": null,
+        "coverAlt": "The Bullshits Doesn't Scale",
+        "tags": [
+          {
+            "key": "culture",
+            "label": "culture",
+            "url": "./tags/culture.html"
+          },
+          {
+            "key": "opinion",
+            "label": "opinion",
+            "url": "./tags/opinion.html"
+          },
+          {
+            "key": "leadership",
+            "label": "leadership",
+            "url": "./tags/leadership.html"
+          },
+          {
+            "key": "engineering",
+            "label": "engineering",
+            "url": "./tags/engineering.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "leadership",
+    "slug": "leadership",
+    "url": "./tags/leadership.html",
+    "count": 1
+  },
+  {
+    "key": "engineering",
+    "label": "engineering",
+    "posts": [
+      {
+        "name": "2026-08-12-the-bullshit-doesnt-scale",
+        "title": "The Bullshits Doesn't Scale",
+        "date": "2026-08-12T00:00:00.000Z",
+        "dateString": "Wed Aug 12 2026",
+        "path": "./src/posts/2026-08-12-the-bullshit-doesnt-scale.html",
+        "url": "/posts/2026-08-12-the-bullshit-doesnt-scale/",
+        "excerpt": "Before anyone gets creative with their parsing: the subject of this analysis and the author are two entirely separate entities.",
+        "coverImage": null,
+        "coverAlt": "The Bullshits Doesn't Scale",
+        "tags": [
+          {
+            "key": "culture",
+            "label": "culture",
+            "url": "./tags/culture.html"
+          },
+          {
+            "key": "opinion",
+            "label": "opinion",
+            "url": "./tags/opinion.html"
+          },
+          {
+            "key": "leadership",
+            "label": "leadership",
+            "url": "./tags/leadership.html"
+          },
+          {
+            "key": "engineering",
+            "label": "engineering",
+            "url": "./tags/engineering.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "engineering",
+    "slug": "engineering",
+    "url": "./tags/engineering.html",
     "count": 1
   }
 ]

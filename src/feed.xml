@@ -8,10 +8,17 @@
     <language>en</language>
     <lastBuildDate>Wed, 12 Aug 2026 00:00:00 GMT</lastBuildDate>
     <item>
-      <title>Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</title>
-      <link>https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html</link>
-      <guid isPermaLink="true">https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html</guid>
+      <title>The Bullshits Doesn&apos;t Scale</title>
+      <link>https://dout.dev/posts/2026-08-12-the-bullshit-doesnt-scale.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-12-the-bullshit-doesnt-scale.html</guid>
       <pubDate>Wed, 12 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Before anyone gets creative with their parsing: the subject of this analysis and the author are two entirely separate entities.</description>
+    </item>
+    <item>
+      <title>Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</title>
+      <link>https://dout.dev/posts/2026-08-10-nodejs-concurrency-event-loop.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-10-nodejs-concurrency-event-loop.html</guid>
+      <pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate>
       <description>Your server is slow because you are fighting a runtime you never learned</description>
     </item>
     <item>
@@ -41,6 +48,13 @@
       <guid isPermaLink="true">https://dout.dev/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.html</guid>
       <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
       <description>The industry ran a forty-four-meter circle and landed in your living room</description>
+    </item>
+    <item>
+      <title>How to Write Agent Skills That Actually Trigger (The Art of Not Being Ignored)</title>
+      <link>https://dout.dev/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger.html</guid>
+      <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The mistake most people make</description>
     </item>
     <item>
       <title>Accessibility by Design (Not by Audit, Not by Checklist, by Design)</title>
@@ -132,20 +146,6 @@
       <guid isPermaLink="true">https://dout.dev/posts/2026-06-20-pi-dev-deepseek-v4-flash-daily-loop.html</guid>
       <pubDate>Sat, 20 Jun 2026 00:00:00 GMT</pubDate>
       <description>The headline numbers</description>
-    </item>
-    <item>
-      <title>Client-Side Search on a Static Dataset (No Server, No Algolia, No Bullshit)</title>
-      <link>https://dout.dev/posts/2026-06-16-client-side-search-static-dataset.html</link>
-      <guid isPermaLink="true">https://dout.dev/posts/2026-06-16-client-side-search-static-dataset.html</guid>
-      <pubDate>Tue, 16 Jun 2026 00:00:00 GMT</pubDate>
-      <description>The constraint (no backend, no excuses)</description>
-    </item>
-    <item>
-      <title>The End of Borrowed Abstractions</title>
-      <link>https://dout.dev/posts/2026-06-13-the-end-of-borrowed-abstractions.html</link>
-      <guid isPermaLink="true">https://dout.dev/posts/2026-06-13-the-end-of-borrowed-abstractions.html</guid>
-      <pubDate>Sat, 13 Jun 2026 00:00:00 GMT</pubDate>
-      <description>The reflex that shaped software</description>
     </item>
   </channel>
 </rss>

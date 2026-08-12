@@ -386,6 +386,15 @@
       "fallbackPngPath": "/assets/og/posts/2026-07-25-accessibility-by-design-card.png",
       "fallbackSvgPath": "/assets/og/posts/2026-07-25-accessibility-by-design-card.svg"
     },
+    "post:2026-07-28-how-to-write-agent-skills-that-actually-trigger": {
+      "kind": "post",
+      "slug": "2026-07-28-how-to-write-agent-skills-that-actually-trigger",
+      "hash": "be0a2609d3db236397ba6434d16098a8cab3b6e1",
+      "pngPath": "/assets/og/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger.png",
+      "svgPath": "/assets/og/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger-card.svg"
+    },
     "post:2026-07-30-vanilla-js-plus-llm-is-the-only-way": {
       "kind": "post",
       "slug": "2026-07-30-vanilla-js-plus-llm-is-the-only-way",
@@ -422,14 +431,23 @@
       "fallbackPngPath": "/assets/og/posts/2026-08-09-html-is-automation-disguised-as-markup-card.png",
       "fallbackSvgPath": "/assets/og/posts/2026-08-09-html-is-automation-disguised-as-markup-card.svg"
     },
-    "post:2026-08-12-nodejs-concurrency-event-loop": {
+    "post:2026-08-10-nodejs-concurrency-event-loop": {
       "kind": "post",
-      "slug": "2026-08-12-nodejs-concurrency-event-loop",
-      "hash": "b9440a1dea16f52972015e326599cc00ddf9d811",
-      "pngPath": "/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop.png",
-      "svgPath": "/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop.svg",
-      "fallbackPngPath": "/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop-card.png",
-      "fallbackSvgPath": "/assets/og/posts/2026-08-12-nodejs-concurrency-event-loop-card.svg"
+      "slug": "2026-08-10-nodejs-concurrency-event-loop",
+      "hash": "f769db7388ce13646b810aefd3753f143081f913",
+      "pngPath": "/assets/og/posts/2026-08-10-nodejs-concurrency-event-loop.png",
+      "svgPath": "/assets/og/posts/2026-08-10-nodejs-concurrency-event-loop.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-08-10-nodejs-concurrency-event-loop-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-08-10-nodejs-concurrency-event-loop-card.svg"
+    },
+    "post:2026-08-12-the-bullshit-doesnt-scale": {
+      "kind": "post",
+      "slug": "2026-08-12-the-bullshit-doesnt-scale",
+      "hash": "cb181344ab987e45721be8f784d6bbe425dfc750",
+      "pngPath": "/assets/og/posts/2026-08-12-the-bullshit-doesnt-scale.png",
+      "svgPath": "/assets/og/posts/2026-08-12-the-bullshit-doesnt-scale.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-08-12-the-bullshit-doesnt-scale-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-08-12-the-bullshit-doesnt-scale-card.svg"
     },
     "tag:making-of": {
       "kind": "tag",
@@ -704,6 +722,34 @@
       "pngPath": "/assets/og/tags/javascript.png",
       "svgPath": "/assets/og/tags/javascript.svg"
     },
+    "tag:culture": {
+      "kind": "tag",
+      "slug": "culture",
+      "hash": "638fc79113bd1c7be2cac2759ca5f184c1ab4fa2",
+      "pngPath": "/assets/og/tags/culture.png",
+      "svgPath": "/assets/og/tags/culture.svg"
+    },
+    "tag:opinion": {
+      "kind": "tag",
+      "slug": "opinion",
+      "hash": "91a3ac81f0755ed59c9882cee6e721fe38a59727",
+      "pngPath": "/assets/og/tags/opinion.png",
+      "svgPath": "/assets/og/tags/opinion.svg"
+    },
+    "tag:leadership": {
+      "kind": "tag",
+      "slug": "leadership",
+      "hash": "796376cca2f7d188be1eec2b09cdcbd407e25a19",
+      "pngPath": "/assets/og/tags/leadership.png",
+      "svgPath": "/assets/og/tags/leadership.svg"
+    },
+    "tag:engineering": {
+      "kind": "tag",
+      "slug": "engineering",
+      "hash": "49afd7d0fb7ddce06a09f20f0f230e3a07f8b749",
+      "pngPath": "/assets/og/tags/engineering.png",
+      "svgPath": "/assets/og/tags/engineering.svg"
+    },
     "month:2026-04": {
       "kind": "month",
       "slug": "2026-04",
@@ -773,6 +819,13 @@
       "hash": "b5e55ba7c70211fbd16a33a04e2e123318effcfb",
       "pngPath": "/assets/og/series/accessibility.png",
       "svgPath": "/assets/og/series/accessibility.svg"
+    },
+    "series:ai": {
+      "kind": "series",
+      "slug": "ai",
+      "hash": "5da80d3ef528392c010c727b6253532f25c60354",
+      "pngPath": "/assets/og/series/ai.png",
+      "svgPath": "/assets/og/series/ai.svg"
     },
     "series:the-post-framework-era": {
       "kind": "series",

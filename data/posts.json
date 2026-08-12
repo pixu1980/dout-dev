@@ -3370,7 +3370,7 @@
     "title": "How to Write Agent Skills That Actually Trigger (The Art of Not Being Ignored)",
     "date": "2026-07-28T00:00:00.000Z",
     "dateString": "Tue Jul 28 2026",
-    "published": false,
+    "published": true,
     "tags": [
       {
         "key": "ai",
@@ -4059,10 +4059,10 @@
     "path": "./src/posts/2026-08-09-html-is-automation-disguised-as-markup.html"
   },
   {
-    "name": "2026-08-12-nodejs-concurrency-event-loop",
+    "name": "2026-08-10-nodejs-concurrency-event-loop",
     "title": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
-    "date": "2026-08-12T00:00:00.000Z",
-    "dateString": "Wed Aug 12 2026",
+    "date": "2026-08-10T00:00:00.000Z",
+    "dateString": "Mon Aug 10 2026",
     "published": true,
     "tags": [
       {
@@ -4194,8 +4194,82 @@
     "coverAlt": "Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop",
     "pinned": false,
     "layout": "post",
-    "source": "data/posts/2026-08-12-nodejs-concurrency-event-loop.md",
-    "path": "./src/posts/2026-08-12-nodejs-concurrency-event-loop.html"
+    "source": "data/posts/2026-08-10-nodejs-concurrency-event-loop.md",
+    "path": "./src/posts/2026-08-10-nodejs-concurrency-event-loop.html"
+  },
+  {
+    "name": "2026-08-12-the-bullshit-doesnt-scale",
+    "title": "The Bullshits Doesn't Scale",
+    "date": "2026-08-12T00:00:00.000Z",
+    "dateString": "Wed Aug 12 2026",
+    "published": true,
+    "tags": [
+      {
+        "key": "culture",
+        "label": "culture",
+        "url": "./tags/culture.html"
+      },
+      {
+        "key": "opinion",
+        "label": "opinion",
+        "url": "./tags/opinion.html"
+      },
+      {
+        "key": "leadership",
+        "label": "leadership",
+        "url": "./tags/leadership.html"
+      },
+      {
+        "key": "engineering",
+        "label": "engineering",
+        "url": "./tags/engineering.html"
+      }
+    ],
+    "series": "Bold Opinions",
+    "description": "Incompetence into confidence, bullshits into strategy, bluffing into a career - it works, until the results arrive. A bug report about a professional category that eventually runs into consequences.",
+    "author": {
+      "name": "Emiliano \"pixu1980\" Pisu",
+      "url": "https://pixu.dev"
+    },
+    "excerpt": "Before anyone gets creative with their parsing: the subject of this analysis and the author are two entirely separate entities.",
+    "content": "<h2 id=\"before-anyone-gets-creative-with-their-parsing-the-subject-of-this-analysis-and-the-author-are-two-entirely-separate-entities\" tabindex=\"0\" data-toc-anchor=\"true\">Before anyone gets creative with their parsing: the subject of this analysis and the author are two entirely separate entities.</h2>\n<p>Consider this a bug report.</p>\n<p>Except this time, the bug had access to the roadmap.</p>\n<p>I'm talking about that fascinating professional category capable of turning incompetence into confidence, bullshit into strategy, and bluffing into a career.</p>\n<p>And the best part is that, for a while, it actually works.</p>\n<p>You can bluff.</p>\n<p>You can sell confidence instead of competence.</p>\n<p>You can fill meetings with words, turn processes into theater, and bury problems under explanations complicated enough to make it look like the blame always belongs somewhere else.</p>\n<p>You can even convince yourself that managing people means manipulating the perception of what's happening, instead of taking responsibility for what you do.</p>\n<h2 id=\"for-a-while-it-can-work\" tabindex=\"0\" data-toc-anchor=\"true\">For a while, it can work.</h2>\n<p>The problem is that reality has this annoying habit of producing measurable results.</p>\n<p>And when incompetence, arrogance, and a certain talent for snake-oil salesmanship start leaving enough wreckage behind, even the most patient companies eventually do the math.</p>\n<p>Maybe after spending money.</p>\n<p>Maybe after burning energy.</p>\n<p>Maybe after wasting time and losing good people.</p>\n<p>But eventually, they do.</p>\n<p>And that's when the castle of storytelling finally collides with that ancient, decidedly non-agile concept we call \"consequences\".</p>\n<p>Some call it accountability.</p>\n<p>Some call it corporate natural selection.</p>\n<p>Romantically, I prefer to call it <code>karma</code>.</p>\n<p>Because you can pretend to know how to do a job for a very long time.</p>\n<p>The difficult part is keeping the act going once the people around you start looking at results instead of slides.</p>\n<p>And thankfully, there are still companies healthy enough to realize, even if a little late, that sometimes the best way to improve a product isn't to add a feature.</p>\n<p>It's to remove a bug.</p>\n<h2 id=\"best-wishes\" tabindex=\"0\" data-toc-anchor=\"true\">Best Wishes</h2>\n<p>To all you Senior Email Forwarders out there, I wish you nothing but the best.</p>\n",
+    "toc": [
+      {
+        "id": "before-anyone-gets-creative-with-their-parsing-the-subject-of-this-analysis-and-the-author-are-two-entirely-separate-entities",
+        "level": 2,
+        "text": "Before anyone gets creative with their parsing: the subject of this analysis and the author are two entirely separate entities."
+      },
+      {
+        "id": "for-a-while-it-can-work",
+        "level": 2,
+        "text": "For a while, it can work."
+      },
+      {
+        "id": "best-wishes",
+        "level": 2,
+        "text": "Best Wishes"
+      }
+    ],
+    "keywords": [
+      "best",
+      "call",
+      "bug",
+      "time",
+      "instead",
+      "enough",
+      "even",
+      "people",
+      "maybe",
+      "incompetence",
+      "confidence",
+      "part"
+    ],
+    "coverImage": null,
+    "coverAlt": "The Bullshits Doesn't Scale",
+    "pinned": false,
+    "layout": "post",
+    "source": "data/posts/2026-08-12-the-bullshit-doesnt-scale.md",
+    "path": "./src/posts/2026-08-12-the-bullshit-doesnt-scale.html"
   },
   {
     "name": "2026-11-17-one-year-of-dout-dev-rebuilt",

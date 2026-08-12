@@ -161,6 +161,10 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://dout.dev/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://dout.dev/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.html</loc>
     <changefreq>weekly</changefreq>
   </url>
@@ -177,7 +181,11 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html</loc>
+    <loc>https://dout.dev/posts/2026-08-10-nodejs-concurrency-event-loop.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://dout.dev/posts/2026-08-12-the-bullshit-doesnt-scale.html</loc>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -337,6 +345,22 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://dout.dev/tags/culture.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://dout.dev/tags/opinion.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://dout.dev/tags/leadership.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://dout.dev/tags/engineering.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://dout.dev/months/2026-04.html</loc>
     <changefreq>weekly</changefreq>
   </url>
@@ -374,6 +398,10 @@
   </url>
   <url>
     <loc>https://dout.dev/series/accessibility.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://dout.dev/series/ai.html</loc>
     <changefreq>weekly</changefreq>
   </url>
   <url>

@@ -6,12 +6,12 @@
     <description>RSS feed for posts tagged with architecture</description>
     <atom:link href="https://dout.dev/tags/architecture.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Wed, 12 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 10 Aug 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</title>
-      <link>https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html</link>
-      <guid isPermaLink="true">https://dout.dev/posts/2026-08-12-nodejs-concurrency-event-loop.html</guid>
-      <pubDate>Wed, 12 Aug 2026 00:00:00 GMT</pubDate>
+      <link>https://dout.dev/posts/2026-08-10-nodejs-concurrency-event-loop.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-10-nodejs-concurrency-event-loop.html</guid>
+      <pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate>
       <description>Your server is slow because you are fighting a runtime you never learned</description>
     </item>
     <item>
@@ -27,6 +27,13 @@
       <guid isPermaLink="true">https://dout.dev/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.html</guid>
       <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
       <description>The industry ran a forty-four-meter circle and landed in your living room</description>
+    </item>
+    <item>
+      <title>How to Write Agent Skills That Actually Trigger (The Art of Not Being Ignored)</title>
+      <link>https://dout.dev/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-07-28-how-to-write-agent-skills-that-actually-trigger.html</guid>
+      <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The mistake most people make</description>
     </item>
     <item>
       <title>pnpm Workspaces for a Single Site: Needed or Not (Spoiler: It Depends)</title>

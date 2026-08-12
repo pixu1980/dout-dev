@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>dout.dev - leadership</title>
+    <link>https://dout.dev/tags/leadership/</link>
+    <description>RSS feed for posts tagged with leadership</description>
+    <atom:link href="https://dout.dev/tags/leadership.xml" rel="self" type="application/rss+xml" />
+    <language>en</language>
+    <lastBuildDate>Wed, 12 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>The Bullshits Doesn&apos;t Scale</title>
+      <link>https://dout.dev/posts/2026-08-12-the-bullshit-doesnt-scale.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-08-12-the-bullshit-doesnt-scale.html</guid>
+      <pubDate>Wed, 12 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Before anyone gets creative with their parsing: the subject of this analysis and the author are two entirely separate entities.</description>
+    </item>
+  </channel>
+</rss>
