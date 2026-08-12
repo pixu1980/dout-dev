@@ -6,7 +6,7 @@
     "posts": [
       {
         "name": "2026-08-12-the-bullshit-doesnt-scale",
-        "title": "The Bullshits Doesn't Scale",
+        "title": "The Bullshit Doesn't Scale",
         "date": "2026-08-12T00:00:00.000Z",
         "dateString": "Wed Aug 12 2026",
         "path": "./src/posts/2026-08-12-the-bullshit-doesnt-scale.html",
@@ -15,7 +15,7 @@
         "coverImage": "/assets/og/posts/2026-08-12-the-bullshit-doesnt-scale-card.png",
         "coverWidth": 1200,
         "coverHeight": 900,
-        "coverAlt": "The Bullshits Doesn't Scale",
+        "coverAlt": "The Bullshit Doesn't Scale",
         "tags": [
           {
             "key": "culture",

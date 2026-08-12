@@ -4199,7 +4199,7 @@
   },
   {
     "name": "2026-08-12-the-bullshit-doesnt-scale",
-    "title": "The Bullshits Doesn't Scale",
+    "title": "The Bullshit Doesn't Scale",
     "date": "2026-08-12T00:00:00.000Z",
     "dateString": "Wed Aug 12 2026",
     "published": true,
@@ -4226,7 +4226,7 @@
       }
     ],
     "series": "Bold Opinions",
-    "description": "Incompetence into confidence, bullshits into strategy, bluffing into a career - it works, until the results arrive. A bug report about a professional category that eventually runs into consequences.",
+    "description": "Incompetence into confidence, bullshit into strategy, bluffing into a career - it works, until the results arrive. A bug report about a professional category that eventually runs into consequences.",
     "author": {
       "name": "Emiliano \"pixu1980\" Pisu",
       "url": "https://pixu.dev"
@@ -4260,12 +4260,12 @@
       "even",
       "people",
       "maybe",
+      "bullshit",
       "incompetence",
-      "confidence",
-      "part"
+      "confidence"
     ],
     "coverImage": null,
-    "coverAlt": "The Bullshits Doesn't Scale",
+    "coverAlt": "The Bullshit Doesn't Scale",
     "pinned": false,
     "layout": "post",
     "source": "data/posts/2026-08-12-the-bullshit-doesnt-scale.md",
