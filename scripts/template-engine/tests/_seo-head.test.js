@@ -183,7 +183,15 @@ describe('TemplateEngine - SEO head rendering', () => {
       ],
       loadMore: null,
       ogImageUrl: 'https://dout.dev/assets/og/pages/home.png',
-      posts: [],
+      posts: [
+        {
+          date: '2026-04-20T12:00:00.000Z',
+          excerpt: 'Featured article excerpt.',
+          name: 'example-post',
+          title: 'Example Post',
+          tags: [{ key: 'css', label: 'css', url: '/tags/css.html' }],
+        },
+      ],
       stats: { featured: 1, latest: 3, months: 2, posts: 3, series: 1, tags: 2 },
       title: 'dout.dev',
       topTags: [{ name: 'CSS', slug: 'css' }],
@@ -191,41 +199,39 @@ describe('TemplateEngine - SEO head rendering', () => {
 
     assert.notEqual(document.querySelector('[data-hero-copy] > [data-hero-stats]'), null);
     assert.equal(
-      document.querySelector('[data-hero][data-hero-variant="home"] + [data-hero-stats]'),
+      document.querySelector('[data-hero][data-hero-variant="home"] > [data-hero-stats]'),
       null
     );
     assert.equal(document.querySelector('[data-hero-panel] [data-hero-stats]'), null);
     assert.equal(
-      document.querySelector('[data-hero-copy] > [data-eyebrow]')?.textContent.trim(),
-      'Editorial notes and stats'
-    );
-    assert.equal(
       document.querySelector('[data-hero-panel] [data-eyebrow]')?.textContent.trim(),
-      'Featured'
+      'Featured Articles'
     );
-    assert.equal(
-      document.querySelector('#latest-title')?.textContent.trim(),
-      'Fresh from the sources'
-    );
-    assert.equal(
-      document.querySelector('[data-feature-card] [data-text-link]')?.textContent.trim(),
-      'Read the post'
+    assert.deepEqual(
+      Array.from(document.querySelectorAll('[data-hero-stats] dt')).map((node) =>
+        node.textContent.trim()
+      ),
+      ['Posts', 'Topics', 'Series', 'Months', 'Featured', 'Latest']
     );
     assert.equal(document.querySelector('[data-hero-copy]')?.tagName, 'ARTICLE');
     assert.equal(document.querySelector('[data-hero-panel]')?.tagName, 'ARTICLE');
     assert.equal(document.querySelector('[data-hero-actions]')?.tagName, 'SECTION');
-    assert.equal(document.querySelector('[data-hero-topics]')?.tagName, 'SECTION');
-    assert.equal(
-      document.querySelector('[data-hero-topics-title]')?.textContent.trim(),
-      'Popular Topics'
-    );
     assert.equal(document.querySelector('[data-hero-stats]')?.tagName, 'SECTION');
     assert.deepEqual(
       Array.from(document.querySelectorAll('[data-hero-stats] > *')).map((node) => node.tagName),
       ['DL', 'DL', 'DL', 'DL', 'DL', 'DL']
     );
-    assert.equal(document.querySelector('[data-section-heading] > header')?.tagName, 'HEADER');
+    assert.equal(document.querySelectorAll('[data-popular-topics] a[data-tag]').length, 1);
+    assert.equal(
+      document.querySelector('[data-popular-topics-title]')?.textContent.trim(),
+      'Popular Topics'
+    );
     assert.equal(document.querySelector('[data-section-heading-actions]')?.tagName, 'SECTION');
+    assert.equal(
+      document.querySelector('[data-post-feed-shell] header [data-eyebrow]')?.textContent.trim(),
+      'Recent Articles'
+    );
+    assert.equal(document.querySelectorAll('[data-post-feed] [data-post-feed-item]').length, 1);
   });
 
   test('component CSS renders CTA arrows with SVG masks and crops side media predictably', () => {
@@ -278,7 +284,7 @@ describe('TemplateEngine - SEO head rendering', () => {
     assert.doesNotMatch(seriesRule, /max-block-size:|min-block-size:/);
   });
 
-  test('base layout renders a CSS skeleton while user preferences load', () => {
+  test('base layout marks user preferences ready and loads the bootstrap module', () => {
     const document = renderDocument('src/templates/home.html', {
       canonicalUrl: 'https://dout.dev/',
       description: 'Latest field notes from dout.dev.',
@@ -293,34 +299,38 @@ describe('TemplateEngine - SEO head rendering', () => {
     });
     const html = document.documentElement.outerHTML;
 
-    assert.notEqual(document.querySelector('[data-preferences-skeleton]'), null);
-    assert.equal(
-      document.querySelector('[data-preferences-skeleton]')?.getAttribute('aria-hidden'),
-      'true'
-    );
+    // The base layout marks preferences as ready synchronously to avoid FOUC, then
+    // the deferred bootstrap module applies stored preferences on top.
+    assert.match(html, /dataset\.userPreferences\s*=\s*'ready'/);
     assert.notEqual(
       document.querySelector('script[type="module"][src="/scripts/user-preferences-bootstrap.js"]'),
       null
     );
-    assert.match(html, /dataset\.userPreferences\s*=\s*'loading'/);
+    assert.equal(document.body.getAttribute('data-site-shell'), '');
   });
 
-  test('preference skeleton CSS hides page chrome until bootstrap marks it ready', () => {
-    const css = readFileSync('src/styles/layers/components.css', 'utf8');
+  test('base layout styles the file-preview warning for file: mode', () => {
+    const document = renderDocument('src/templates/home.html', {
+      canonicalUrl: 'https://dout.dev/',
+      description: 'Latest field notes from dout.dev.',
+      featuredPost: null,
+      featuredPosts: [],
+      loadMore: null,
+      ogImageUrl: 'https://dout.dev/assets/og/pages/home.png',
+      posts: [],
+      stats: { posts: 0, series: 0, tags: 0 },
+      title: 'dout.dev',
+      topTags: [],
+    });
+    const style = Array.from(document.querySelectorAll('style'))
+      .map((node) => node.textContent)
+      .join('\n');
 
-    assert.match(
-      css,
-      /:root\[data-user-preferences='loading'\]\s+\[data-preferences-skeleton\]\s*\{/s
-    );
-    assert.match(
-      css,
-      /:root\[data-user-preferences='loading'\]\s+\[data-site-shell\]\s*>\s*:not\(\[data-preferences-skeleton\]\)/s
-    );
-    assert.match(css, /\[data-skeleton-text\]\s*\{/s);
-    assert.match(css, /\[data-skeleton-media\]\s*\{/s);
-    assert.match(
-      css,
-      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\[data-preferences-skeleton\]/s
+    assert.match(style, /\[data-file-preview-warning\]\s*\{/s);
+    assert.match(style, /html\[data-preview-mode='file'\]\s+\[data-file-preview-warning\]\s*\{/s);
+    assert.equal(
+      document.body.querySelector('[data-file-preview-warning]')?.getAttribute('role'),
+      'alert'
     );
   });
 });

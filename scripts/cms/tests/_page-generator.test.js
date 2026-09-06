@@ -1,8 +1,8 @@
 import assert from 'node:assert';
 import { describe, test } from 'node:test';
 import {
-  buildPostSeriesNavigation,
   buildPostFeedLoadMoreConfig,
+  buildPostSeriesNavigation,
   generatePages,
   getHomePageFeedModel,
   withPostMediaFallback,
@@ -125,11 +125,19 @@ describe('page-generator', () => {
 
     const result = getHomePageFeedModel(posts);
 
-    assert.strictEqual(result.featuredPost?.name, 'older-pinned');
+    // Featured list = most recent published posts; pinned posts stay out of it.
+    assert.strictEqual(result.featuredPost?.name, 'latest');
+    assert.deepStrictEqual(
+      result.featuredPosts.map((post) => post.name),
+      ['latest', 'middle', 'older-pinned']
+    );
     assert.deepStrictEqual(
       result.latestPosts.map((post) => post.name),
       ['latest', 'middle', 'older-pinned']
     );
+    // The pinned draft is not eligible, but the published pinned post is the specialPost.
+    assert.strictEqual(result.specialPost?.name, 'older-pinned');
+    // Fewer posts than the initial batch: no load-more wiring is emitted.
     assert.strictEqual(result.loadMore, null);
   });
 
@@ -146,9 +154,11 @@ describe('page-generator', () => {
 
     assert.deepStrictEqual(
       result.featuredPosts.map((post) => post.name),
-      ['older-pinned', 'latest', 'middle']
+      ['latest', 'middle', 'older']
     );
-    assert.strictEqual(result.featuredPost?.name, 'older-pinned');
+    assert.strictEqual(result.featuredPost?.name, 'latest');
+    // specialPost prefers a published pinned post over the newest post.
+    assert.strictEqual(result.specialPost?.name, 'older-pinned');
   });
 
   test('buildPostSeriesNavigation creates linked series items and marks the current post', () => {

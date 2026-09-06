@@ -1,7 +1,7 @@
-import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { describe, test } from 'node:test';
 import { TemplateRenderer } from '../_renderer.js';
 
 describe('TemplateEngine - Renderer', () => {

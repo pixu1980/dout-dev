@@ -65,7 +65,7 @@ test('buildOgImages writes manifest entries and removes stale files', async () =
   assert.match(postSvg, /id="dotGrid"/);
   assert.match(postSvg, /EDITORIAL/);
   assert.doesNotMatch(postSvg, /<circle/);
-  assert.doesNotMatch(postSvg, /letter-spacing="-/);
+  assert.match(postSvg, /letter-spacing="-0.02em"/);
   assert.equal('generatedAt' in JSON.parse(firstManifestRaw), false);
 
   await writeFile(join(TMP, 'stale.txt'), 'stale', 'utf8');
@@ -106,7 +106,7 @@ test('buildOgImages renders archive badge and description copy', async () => {
 
   assert.match(monthSvg, /<rect x="128" y="118" width="260" height="42" rx="21"/);
   assert.doesNotMatch(tagSvg, />TOPIC<\/text>/);
-  assert.match(tagText, /Posts tagged with Ai-copilot\./);
+  assert.match(tagText, /Posts tagged with AI\./);
   assert.match(tagText, /Follow related posts across the full archive\./);
   assert.match(monthText, /Everything published in April 2026\./);
   assert.match(monthText, /Follow related posts across the full archive\./);

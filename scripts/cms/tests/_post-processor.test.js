@@ -1,6 +1,6 @@
-import { test, describe } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
+import { describe, test } from 'node:test';
 import { processMarkdown } from '../_post-processor.js';
 
 describe('post-processor', () => {
@@ -29,7 +29,7 @@ Another paragraph here.`;
     assert.ok(result.excerpt.includes('Hello World'));
     assert.strictEqual(result.tags.length, 2);
     assert.strictEqual(result.tags[0].key, 'javascript');
-    assert.strictEqual(result.tags[0].label, 'Javascript');
+    assert.strictEqual(result.tags[0].label, 'javascript');
   });
 
   test('processMarkdown should preserve front-matter description', () => {
@@ -79,11 +79,11 @@ Post content.`;
 
     assert.strictEqual(result.tags.length, 4);
     assert.strictEqual(result.tags[0].key, 'javascript');
-    assert.strictEqual(result.tags[0].label, 'Javascript');
+    assert.strictEqual(result.tags[0].label, 'javascript');
     assert.strictEqual(result.tags[1].key, 'css');
-    assert.strictEqual(result.tags[1].label, 'Css');
+    assert.strictEqual(result.tags[1].label, 'css');
     assert.strictEqual(result.tags[3].key, 'web-dev');
-    assert.strictEqual(result.tags[3].label, 'Web-dev');
+    assert.strictEqual(result.tags[3].label, 'web-dev');
   });
 
   test('processMarkdown should create clean excerpt removing markdown', () => {
@@ -180,12 +180,15 @@ Minimal content.`;
     const result = processMarkdown(filePath, raw);
 
     assert.strictEqual(result.name, '2026-04-04-how-i-built-dout-dev');
-    assert.strictEqual(result.title, 'How I Built dout.dev');
+    assert.strictEqual(
+      result.title,
+      'How I Built dout.dev (and why I did not use a framework like a normal person)'
+    );
     assert.strictEqual(result.published, true);
     assert.ok(result.date.includes('2026-04-04'));
     assert.strictEqual(result.tags.length, 3);
     assert.strictEqual(result.tags[0].key, 'making-of');
-    assert.strictEqual(result.tags[0].label, 'Making-of');
+    assert.strictEqual(result.tags[0].label, 'making-of');
     assert.ok(result.content.includes('<p>'));
     assert.ok(result.excerpt.includes('What the stack is, exactly'));
     assert.strictEqual(result.layout, 'post');

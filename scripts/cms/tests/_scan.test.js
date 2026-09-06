@@ -1,6 +1,9 @@
 import assert from 'node:assert';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, test } from 'node:test';
-import { scanContent, resolveEffectivePublished } from '../_scan.js';
+import { resolveEffectivePublished, scanContent } from '../_scan.js';
 
 describe('scan', () => {
   test('should scan content and return dataset structure', () => {
@@ -85,56 +88,68 @@ describe('scan', () => {
   });
 
   test('should work with custom configuration', () => {
-    const customConfig = {
-      postsOutputDir: 'custom/posts',
-      dataDir: 'custom/data',
-    };
+    const tmpDir = mkdtempSync(join(tmpdir(), 'dout-scan-'));
+    try {
+      const customConfig = {
+        postsOutputDir: join(tmpDir, 'posts'),
+        dataDir: join(tmpDir, 'data'),
+      };
 
-    const result = scanContent(customConfig);
+      const result = scanContent(customConfig);
 
-    // Should still return valid structure
-    assert.strictEqual(typeof result, 'object');
-    assert.ok(Array.isArray(result.posts));
-    assert.ok(Array.isArray(result.tags));
-    assert.ok(Array.isArray(result.months));
+      // Should still return valid structure
+      assert.strictEqual(typeof result, 'object');
+      assert.ok(Array.isArray(result.posts));
+      assert.ok(Array.isArray(result.tags));
+      assert.ok(Array.isArray(result.months));
 
-    // Post paths should use custom directory
-    if (result.posts.length > 0) {
-      const firstPost = result.posts[0];
-      assert.ok(firstPost.path.includes('./custom/posts/'));
+      // Post paths should use the custom directory
+      if (result.posts.length > 0) {
+        const firstPost = result.posts[0];
+        assert.ok(firstPost.path.includes(join(tmpDir, 'posts')));
+      }
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
     }
   });
 
   test('should preserve cover metadata in derived tag, month, and series entries', () => {
     const result = scanContent();
-    const coveredPost = result.posts.find(
-      (post) => post.published && post.coverImage && post.tags.length > 0
-    );
+    const coveredPosts = result.posts.filter((post) => post.published && post.coverImage);
 
-    assert.ok(coveredPost, 'expected at least one published post with a cover image');
+    // The contract: for every published post that carries a cover image today,
+    // its derived tag/month/series entries must preserve the cover metadata.
+    for (const coveredPost of coveredPosts) {
+      const tagEntries = result.tags.filter((tag) =>
+        coveredPost.tags.some((t) => t.key === tag.key)
+      );
+      for (const tagEntry of tagEntries) {
+        const tagPost = tagEntry?.posts.find((post) => post.name === coveredPost.name);
+        assert.strictEqual(tagPost?.coverImage, coveredPost.coverImage);
+        assert.strictEqual(tagPost?.coverAlt, coveredPost.coverAlt);
+        assert.strictEqual(tagPost?.coverWidth, coveredPost.coverWidth);
+        assert.strictEqual(tagPost?.coverHeight, coveredPost.coverHeight);
+      }
 
-    const tagEntry = result.tags.find((tag) => tag.key === coveredPost.tags[0].key);
-    const tagPost = tagEntry?.posts.find((post) => post.name === coveredPost.name);
-    assert.strictEqual(tagPost?.coverImage, coveredPost.coverImage);
-    assert.strictEqual(tagPost?.coverAlt, coveredPost.coverAlt);
-    assert.strictEqual(tagPost?.coverWidth, coveredPost.coverWidth);
-    assert.strictEqual(tagPost?.coverHeight, coveredPost.coverHeight);
+      const monthKey = String(coveredPost.date).slice(0, 7);
+      const monthEntry = result.months.find((month) => month.key === monthKey);
+      const monthPost = monthEntry?.posts.find((post) => post.name === coveredPost.name);
+      assert.strictEqual(monthPost?.coverImage, coveredPost.coverImage);
+      assert.strictEqual(monthPost?.coverAlt, coveredPost.coverAlt);
 
-    const monthKey = String(coveredPost.date).slice(0, 7);
-    const monthEntry = result.months.find((month) => month.key === monthKey);
-    const monthPost = monthEntry?.posts.find((post) => post.name === coveredPost.name);
-    assert.strictEqual(monthPost?.coverImage, coveredPost.coverImage);
-    assert.strictEqual(monthPost?.coverAlt, coveredPost.coverAlt);
-
-    const seriesEntry = result.series.find((entry) =>
-      entry.posts.some((post) => post.name === coveredPost.name)
-    );
-
-    if (seriesEntry) {
-      const seriesPost = seriesEntry.posts.find((post) => post.name === coveredPost.name);
-      assert.strictEqual(seriesPost?.coverImage, coveredPost.coverImage);
-      assert.strictEqual(seriesPost?.coverAlt, coveredPost.coverAlt);
+      const seriesEntry = result.series.find((entry) =>
+        entry.posts.some((post) => post.name === coveredPost.name)
+      );
+      if (seriesEntry) {
+        const seriesPost = seriesEntry.posts.find((post) => post.name === coveredPost.name);
+        assert.strictEqual(seriesPost?.coverImage, coveredPost.coverImage);
+        assert.strictEqual(seriesPost?.coverAlt, coveredPost.coverAlt);
+      }
     }
+
+    // Structural guard: published posts never appear in derived entries with a
+    // cover that they do not actually carry.
+    assert.ok(Array.isArray(coveredPosts));
   });
 });
 

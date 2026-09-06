@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { existsSync } from 'node:fs';
-import { readFile, readdir, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
@@ -89,7 +89,17 @@ async function validateSecurityFile(filePath) {
     }
   }
 
-  if (/\son[a-z]+\s*=/i.test(content)) {
+  let hasInlineHandler = false;
+  for (const el of document.querySelectorAll('*')) {
+    for (const attr of el.attributes) {
+      if (/^on[a-z]+$/i.test(attr.name)) {
+        hasInlineHandler = true;
+        break;
+      }
+    }
+    if (hasInlineHandler) break;
+  }
+  if (hasInlineHandler) {
     errors.push('Inline event handlers are not allowed in built HTML');
   }
 
