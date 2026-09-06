@@ -86,6 +86,8 @@ export default defineConfig(({ command }) => ({
         ...findHtmlFiles(resolve(__dirname, 'src/tags'), 'tags'),
         ...findHtmlFiles(resolve(__dirname, 'src/months'), 'months'),
         ...findHtmlFiles(resolve(__dirname, 'src/series'), 'series'),
+        // CMS-generated author pages (linked from sitemap and client-side search)
+        ...findHtmlFiles(resolve(__dirname, 'src/authors'), 'authors'),
       },
     },
   },

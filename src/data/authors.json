@@ -5,51 +5,6 @@
     "url": "https://pixu.dev",
     "posts": [
       {
-        "name": "2026-09-10-pix-galaxy-mcp",
-        "title": "Deterministic LLM Code with pix-galaxy-mcp",
-        "date": "2026-09-10T00:00:00.000Z",
-        "dateString": "Thu Sep 10 2026",
-        "path": "./src/posts/2026-09-10-pix-galaxy-mcp.html",
-        "url": "/posts/2026-09-10-pix-galaxy-mcp/",
-        "excerpt": "A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.",
-        "coverImage": "/assets/og/posts/2026-09-10-pix-galaxy-mcp-card.png",
-        "coverWidth": 1200,
-        "coverHeight": 900,
-        "coverAlt": "Deterministic LLM Code with pix-galaxy-mcp",
-        "tags": [
-          {
-            "key": "ai",
-            "label": "ai",
-            "url": "./tags/ai.html"
-          },
-          {
-            "key": "mcp",
-            "label": "mcp",
-            "url": "./tags/mcp.html"
-          },
-          {
-            "key": "llm",
-            "label": "llm",
-            "url": "./tags/llm.html"
-          },
-          {
-            "key": "developer-experience",
-            "label": "developer-experience",
-            "url": "./tags/developer-experience.html"
-          },
-          {
-            "key": "software-engineering",
-            "label": "software-engineering",
-            "url": "./tags/software-engineering.html"
-          }
-        ],
-        "pinned": false,
-        "author": {
-          "name": "Emiliano \"pixu1980\" Pisu",
-          "url": "https://pixu.dev"
-        }
-      },
-      {
         "name": "2026-09-06-classless-css-attributes-as-a-component-api",
         "title": "Classless CSS: Attributes as a Component API",
         "date": "2026-09-06T00:00:00.000Z",
@@ -1727,6 +1682,6 @@
     ],
     "description": "Articles by Emiliano \"pixu1980\" Pisu.",
     "pageUrl": "./authors/emiliano-pixu1980-pisu.html",
-    "count": 45
+    "count": 44
   }
 ]

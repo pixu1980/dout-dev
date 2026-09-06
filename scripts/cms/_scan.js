@@ -5,6 +5,26 @@ import { resolveConfig } from './_config.js';
 import { processMarkdown } from './_post-processor.js';
 import { ensureDir, readFile, scanDirRecursive, writeJson } from './_utils.js';
 
+/**
+ * Decides whether a post is live at the given moment.
+ *
+ * A post is published only when its frontmatter says so (`published: true`)
+ * AND, if it carries a date, that date is not in the future. A future-dated
+ * post is a scheduled post: it must not leak into pages, indices, feeds, or
+ * sitemaps before its date, even if someone flips `published` to true early.
+ *
+ * @param {object|null|undefined} post
+ * @param {Date} [now]
+ * @returns {boolean}
+ */
+export function resolveEffectivePublished(post, now = new Date()) {
+  if (!post || post.published === false) return false;
+  if (!post.date) return post.published === true;
+  const date = new Date(post.date);
+  if (Number.isNaN(date.getTime())) return post.published === true;
+  return date.getTime() <= now.getTime();
+}
+
 export function scanContent(userConfig = {}) {
   const config = resolveConfig(userConfig);
   const files = scanDirRecursive(config.contentDir, ['.md']);
@@ -16,6 +36,10 @@ export function scanContent(userConfig = {}) {
     post.tags = post.tags.map((t) => ({ ...t, url: `./tags/${t.key}.html` }));
     return post;
   });
+  const now = new Date();
+  for (const post of posts) {
+    post.published = resolveEffectivePublished(post, now);
+  }
   const published = posts.filter((p) => p.published);
   const tagsMap = new Map();
   for (const p of published) {

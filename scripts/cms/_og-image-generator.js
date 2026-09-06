@@ -20,6 +20,7 @@ const KIND_FOLDERS = {
   tag: 'tags',
   month: 'months',
   series: 'series',
+  author: 'authors',
 };
 
 const KIND_STYLES = {
@@ -28,6 +29,7 @@ const KIND_STYLES = {
   tag: { accent: '#2f8fd8', badge: 'Topic', soft: '#cfeaff' },
   month: { accent: '#2d9f87', badge: 'Month archive', soft: '#c9f0e6' },
   series: { accent: '#d95b7e', badge: 'Series', soft: '#ffd2de' },
+  author: { accent: '#8a63d2', badge: 'Author', soft: '#e2d6f7' },
 };
 
 const STATIC_PAGE_ENTRIES = [
@@ -274,6 +276,7 @@ function getOgEntries(dataset, config) {
   const tags = dataset?.tags || [];
   const months = dataset?.months || [];
   const series = dataset?.series || [];
+  const authors = dataset?.authors || [];
 
   return [
     ...STATIC_PAGE_ENTRIES,
@@ -319,6 +322,14 @@ function getOgEntries(dataset, config) {
       description: appendArchiveDescription(
         entry.description || `A series of posts about ${entry.title}.`
       ),
+    })),
+    ...authors.map((author) => ({
+      key: `author:${author.slug}`,
+      kind: 'author',
+      slug: author.slug,
+      eyebrow: 'Author',
+      title: author.name,
+      description: appendArchiveDescription(`Articles by ${author.name} on dout.dev.`),
     })),
   ];
 }

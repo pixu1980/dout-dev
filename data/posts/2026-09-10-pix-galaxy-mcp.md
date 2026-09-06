@@ -3,7 +3,7 @@ title: 'Deterministic LLM Code with pix-galaxy-mcp'
 date: '2026-09-10'
 author: 'Emiliano "pixu1980" Pisu'
 author_link: "https://pixu.dev"
-published: true
+published: false
 tags: ['ai', 'mcp', 'llm', 'developer-experience', 'software-engineering']
 series: false
 description: 'An MCP knowledge layer that selects the right rules, validates generated code, preserves continuity across sessions, and avoids unnecessary model calls.'

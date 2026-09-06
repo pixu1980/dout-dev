@@ -197,10 +197,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://dout.dev/posts/2026-09-10-pix-galaxy-mcp.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://dout.dev/tags/making-of.html</loc>
     <changefreq>weekly</changefreq>
   </url>
@@ -386,18 +382,6 @@
   </url>
   <url>
     <loc>https://dout.dev/tags/component-design.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://dout.dev/tags/mcp.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://dout.dev/tags/developer-experience.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://dout.dev/tags/software-engineering.html</loc>
     <changefreq>weekly</changefreq>
   </url>
   <url>

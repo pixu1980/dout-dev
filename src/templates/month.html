@@ -50,7 +50,7 @@
     <if condition="monthTags && monthTags.length">
       <div data-tag-list>
         <for each="tag in monthTags">
-          <a data-tag href="/tags/{{ tag | tagHref }}">{{ tag | tagLabel }}</a>
+          <a data-tag href="{{ tag | tagHref }}">{{ tag | tagLabel }}</a>
         </for>
       </div>
     </if>

@@ -1758,55 +1758,12 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
-      },
-      {
-        "name": "2026-09-10-pix-galaxy-mcp",
-        "title": "Deterministic LLM Code with pix-galaxy-mcp",
-        "date": "2026-09-10T00:00:00.000Z",
-        "dateString": "Thu Sep 10 2026",
-        "path": "./src/posts/2026-09-10-pix-galaxy-mcp.html",
-        "url": "/posts/2026-09-10-pix-galaxy-mcp/",
-        "excerpt": "A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.",
-        "coverImage": null,
-        "coverAlt": "Deterministic LLM Code with pix-galaxy-mcp",
-        "tags": [
-          {
-            "key": "ai",
-            "label": "ai",
-            "url": "./tags/ai.html"
-          },
-          {
-            "key": "mcp",
-            "label": "mcp",
-            "url": "./tags/mcp.html"
-          },
-          {
-            "key": "llm",
-            "label": "llm",
-            "url": "./tags/llm.html"
-          },
-          {
-            "key": "developer-experience",
-            "label": "developer-experience",
-            "url": "./tags/developer-experience.html"
-          },
-          {
-            "key": "software-engineering",
-            "label": "software-engineering",
-            "url": "./tags/software-engineering.html"
-          }
-        ],
-        "pinned": false,
-        "author": {
-          "name": "Emiliano \"pixu1980\" Pisu",
-          "url": "https://pixu.dev"
-        }
       }
     ],
     "name": "ai",
     "slug": "ai",
     "url": "./tags/ai.html",
-    "count": 6
+    "count": 5
   },
   {
     "key": "workflow",
@@ -5394,55 +5351,12 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
-      },
-      {
-        "name": "2026-09-10-pix-galaxy-mcp",
-        "title": "Deterministic LLM Code with pix-galaxy-mcp",
-        "date": "2026-09-10T00:00:00.000Z",
-        "dateString": "Thu Sep 10 2026",
-        "path": "./src/posts/2026-09-10-pix-galaxy-mcp.html",
-        "url": "/posts/2026-09-10-pix-galaxy-mcp/",
-        "excerpt": "A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.",
-        "coverImage": null,
-        "coverAlt": "Deterministic LLM Code with pix-galaxy-mcp",
-        "tags": [
-          {
-            "key": "ai",
-            "label": "ai",
-            "url": "./tags/ai.html"
-          },
-          {
-            "key": "mcp",
-            "label": "mcp",
-            "url": "./tags/mcp.html"
-          },
-          {
-            "key": "llm",
-            "label": "llm",
-            "url": "./tags/llm.html"
-          },
-          {
-            "key": "developer-experience",
-            "label": "developer-experience",
-            "url": "./tags/developer-experience.html"
-          },
-          {
-            "key": "software-engineering",
-            "label": "software-engineering",
-            "url": "./tags/software-engineering.html"
-          }
-        ],
-        "pinned": false,
-        "author": {
-          "name": "Emiliano \"pixu1980\" Pisu",
-          "url": "https://pixu.dev"
-        }
       }
     ],
     "name": "llm",
     "slug": "llm",
     "url": "./tags/llm.html",
-    "count": 2
+    "count": 1
   },
   {
     "key": "web-standards",
@@ -6510,165 +6424,6 @@
     "name": "component-design",
     "slug": "component-design",
     "url": "./tags/component-design.html",
-    "count": 1
-  },
-  {
-    "key": "mcp",
-    "label": "mcp",
-    "posts": [
-      {
-        "name": "2026-09-10-pix-galaxy-mcp",
-        "title": "Deterministic LLM Code with pix-galaxy-mcp",
-        "date": "2026-09-10T00:00:00.000Z",
-        "dateString": "Thu Sep 10 2026",
-        "path": "./src/posts/2026-09-10-pix-galaxy-mcp.html",
-        "url": "/posts/2026-09-10-pix-galaxy-mcp/",
-        "excerpt": "A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.",
-        "coverImage": null,
-        "coverAlt": "Deterministic LLM Code with pix-galaxy-mcp",
-        "tags": [
-          {
-            "key": "ai",
-            "label": "ai",
-            "url": "./tags/ai.html"
-          },
-          {
-            "key": "mcp",
-            "label": "mcp",
-            "url": "./tags/mcp.html"
-          },
-          {
-            "key": "llm",
-            "label": "llm",
-            "url": "./tags/llm.html"
-          },
-          {
-            "key": "developer-experience",
-            "label": "developer-experience",
-            "url": "./tags/developer-experience.html"
-          },
-          {
-            "key": "software-engineering",
-            "label": "software-engineering",
-            "url": "./tags/software-engineering.html"
-          }
-        ],
-        "pinned": false,
-        "author": {
-          "name": "Emiliano \"pixu1980\" Pisu",
-          "url": "https://pixu.dev"
-        }
-      }
-    ],
-    "name": "mcp",
-    "slug": "mcp",
-    "url": "./tags/mcp.html",
-    "count": 1
-  },
-  {
-    "key": "developer-experience",
-    "label": "developer-experience",
-    "posts": [
-      {
-        "name": "2026-09-10-pix-galaxy-mcp",
-        "title": "Deterministic LLM Code with pix-galaxy-mcp",
-        "date": "2026-09-10T00:00:00.000Z",
-        "dateString": "Thu Sep 10 2026",
-        "path": "./src/posts/2026-09-10-pix-galaxy-mcp.html",
-        "url": "/posts/2026-09-10-pix-galaxy-mcp/",
-        "excerpt": "A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.",
-        "coverImage": null,
-        "coverAlt": "Deterministic LLM Code with pix-galaxy-mcp",
-        "tags": [
-          {
-            "key": "ai",
-            "label": "ai",
-            "url": "./tags/ai.html"
-          },
-          {
-            "key": "mcp",
-            "label": "mcp",
-            "url": "./tags/mcp.html"
-          },
-          {
-            "key": "llm",
-            "label": "llm",
-            "url": "./tags/llm.html"
-          },
-          {
-            "key": "developer-experience",
-            "label": "developer-experience",
-            "url": "./tags/developer-experience.html"
-          },
-          {
-            "key": "software-engineering",
-            "label": "software-engineering",
-            "url": "./tags/software-engineering.html"
-          }
-        ],
-        "pinned": false,
-        "author": {
-          "name": "Emiliano \"pixu1980\" Pisu",
-          "url": "https://pixu.dev"
-        }
-      }
-    ],
-    "name": "developer-experience",
-    "slug": "developer-experience",
-    "url": "./tags/developer-experience.html",
-    "count": 1
-  },
-  {
-    "key": "software-engineering",
-    "label": "software-engineering",
-    "posts": [
-      {
-        "name": "2026-09-10-pix-galaxy-mcp",
-        "title": "Deterministic LLM Code with pix-galaxy-mcp",
-        "date": "2026-09-10T00:00:00.000Z",
-        "dateString": "Thu Sep 10 2026",
-        "path": "./src/posts/2026-09-10-pix-galaxy-mcp.html",
-        "url": "/posts/2026-09-10-pix-galaxy-mcp/",
-        "excerpt": "A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.",
-        "coverImage": null,
-        "coverAlt": "Deterministic LLM Code with pix-galaxy-mcp",
-        "tags": [
-          {
-            "key": "ai",
-            "label": "ai",
-            "url": "./tags/ai.html"
-          },
-          {
-            "key": "mcp",
-            "label": "mcp",
-            "url": "./tags/mcp.html"
-          },
-          {
-            "key": "llm",
-            "label": "llm",
-            "url": "./tags/llm.html"
-          },
-          {
-            "key": "developer-experience",
-            "label": "developer-experience",
-            "url": "./tags/developer-experience.html"
-          },
-          {
-            "key": "software-engineering",
-            "label": "software-engineering",
-            "url": "./tags/software-engineering.html"
-          }
-        ],
-        "pinned": false,
-        "author": {
-          "name": "Emiliano \"pixu1980\" Pisu",
-          "url": "https://pixu.dev"
-        }
-      }
-    ],
-    "name": "software-engineering",
-    "slug": "software-engineering",
-    "url": "./tags/software-engineering.html",
     "count": 1
   }
 ]

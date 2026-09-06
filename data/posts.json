@@ -4499,7 +4499,7 @@
     "title": "Deterministic LLM Code with pix-galaxy-mcp",
     "date": "2026-09-10T00:00:00.000Z",
     "dateString": "Thu Sep 10 2026",
-    "published": true,
+    "published": false,
     "tags": [
       {
         "key": "ai",

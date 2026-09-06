@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { describe, test } from 'node:test';
-import { scanContent } from '../_scan.js';
+import { scanContent, resolveEffectivePublished } from '../_scan.js';
 
 describe('scan', () => {
   test('should scan content and return dataset structure', () => {
@@ -135,5 +135,57 @@ describe('scan', () => {
       assert.strictEqual(seriesPost?.coverImage, coveredPost.coverImage);
       assert.strictEqual(seriesPost?.coverAlt, coveredPost.coverAlt);
     }
+  });
+});
+
+describe('resolveEffectivePublished (future-date guard)', () => {
+  const NOW = new Date('2026-09-06T12:00:00.000Z');
+
+  test('published post dated in the future is not live', () => {
+    const post = { published: true, date: '2026-09-10T00:00:00.000Z' };
+    assert.strictEqual(resolveEffectivePublished(post, NOW), false);
+  });
+
+  test('published post dated in the past or today is live', () => {
+    const today = { published: true, date: '2026-09-06T08:00:00.000Z' };
+    const past = { published: true, date: '2026-08-10T00:00:00.000Z' };
+    assert.strictEqual(resolveEffectivePublished(today, NOW), true);
+    assert.strictEqual(resolveEffectivePublished(past, NOW), true);
+  });
+
+  test('unpublished post stays not live regardless of its date', () => {
+    const past = { published: false, date: '2026-08-10T00:00:00.000Z' };
+    const future = { published: false, date: '2026-10-01T00:00:00.000Z' };
+    assert.strictEqual(resolveEffectivePublished(past, NOW), false);
+    assert.strictEqual(resolveEffectivePublished(future, NOW), false);
+  });
+
+  test('post without a date follows the frontmatter flag only', () => {
+    assert.strictEqual(resolveEffectivePublished({ published: true }, NOW), true);
+    assert.strictEqual(resolveEffectivePublished({ published: false }, NOW), false);
+  });
+
+  test('post with an invalid date follows the frontmatter flag only', () => {
+    assert.strictEqual(
+      resolveEffectivePublished({ published: true, date: 'not-a-date' }, NOW),
+      true
+    );
+    assert.strictEqual(
+      resolveEffectivePublished({ published: false, date: 'not-a-date' }, NOW),
+      false
+    );
+  });
+
+  test('scan excludes the future-dated September post from the live dataset', () => {
+    const result = scanContent();
+    const galaxy = result.posts.find((post) => post.name === '2026-09-10-pix-galaxy-mcp');
+    assert.ok(galaxy, 'expected the 2026-09-10 post in the scanned dataset');
+    assert.strictEqual(galaxy.published, false);
+    assert.ok(
+      result.posts.every(
+        (post) => !post.published || !post.date || new Date(post.date).getTime() <= Date.now()
+      ),
+      'no published post may be dated in the future'
+    );
   });
 });
