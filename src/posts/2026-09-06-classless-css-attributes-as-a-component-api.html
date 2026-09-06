@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Classless CSS: Attributes as a Component API</title>
+    <meta name="theme-color" content="#ff6b3d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta
+      name="description"
+      content="When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute."
+    />
+    <meta name="author" content='Emiliano "pixu1980" Pisu' />
+    <meta name="robots" content="index,follow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; style-src 'self' 'unsafe-inline'; connect-src 'self' https://giscus.app; frame-src https://giscus.app https://codepen.io"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="dout:analytics-endpoint" content="" />
+    <meta name="dout:analytics-dashboard" content="/privacy.html" />
+    <link rel="canonical" href="https://dout.dev/posts/2026-09-06-classless-css-attributes-as-a-component-api.html" />
+    <meta property="og:site_name" content="dout.dev" />
+    <meta property="og:locale" content="en-US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="dout.dev" href="/feed.rss" />
+    <link rel="alternate" type="application/feed+json" title="dout.dev JSON Feed" href="/feed.json" />
+    <script>
+      document.documentElement.dataset.userPreferences = 'ready';
+      if (location.protocol === 'file:') {
+        document.documentElement.dataset.previewMode = 'file';
+      }
+
+      (function () {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) return;
+
+        function updateThemeColor() {
+          var root = document.documentElement;
+          var scheme = root.getAttribute('data-color-scheme') || '';
+          var isDark = scheme === 'dark' || (!scheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var h = root.style.getPropertyValue('--dout--accent-h').trim() || '16';
+          var s = root.style.getPropertyValue('--dout--accent-s').trim() || '95%';
+          var l = isDark ? '22%' : '58%';
+          meta.content = 'hsl(' + h + ', ' + s + ', ' + l + ')';
+        }
+
+        updateThemeColor();
+
+        var observer = new MutationObserver(function () {
+          updateThemeColor();
+        });
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-color-scheme', 'style'],
+        });
+
+        var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mediaQuery.addEventListener) {
+          mediaQuery.addEventListener('change', updateThemeColor);
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --dout--file-preview-border: #d9a441;
+        --dout--file-preview-bg: #fff3cd;
+        --dout--file-preview-text: #5c3b00;
+      }
+
+      [data-file-preview-warning] {
+        display: none;
+        margin: 0;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--dout--file-preview-border);
+        background: var(--dout--file-preview-bg);
+        color: var(--dout--file-preview-text);
+        font:
+          600 0.95rem/1.4 'Avenir Next',
+          'Segoe UI Variable Text',
+          'Helvetica Neue',
+          sans-serif;
+      }
+
+      html[data-preview-mode='file'] [data-file-preview-warning] {
+        display: block;
+      }
+
+      [data-file-preview-warning] code {
+        font:
+          700 0.92em/1.2 'SFMono-Regular',
+          'SF Mono',
+          'Consolas',
+          'Liberation Mono',
+          monospace;
+      }
+    </style>
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Classless CSS: Attributes as a Component API" />
+    <meta
+      property="og:description"
+      content="When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute."
+    />
+    <meta
+      property="og:url"
+      content="https://dout.dev/posts/2026-09-06-classless-css-attributes-as-a-component-api.html"
+    />
+    <meta
+      property="og:image"
+      content="https://dout.dev/assets/og/posts/2026-09-06-classless-css-attributes-as-a-component-api.png"
+    />
+    <meta property="og:image:alt" content="Preview image for Classless CSS: Attributes as a Component API" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="article:published_time" content="2026-09-06T00:00:00.000Z" />
+    <meta property="article:modified_time" content="2026-09-06T00:00:00.000Z" />
+    <meta property="article:author" content='Emiliano "pixu1980" Pisu' />
+    <meta name="twitter:title" content="Classless CSS: Attributes as a Component API" />
+    <meta
+      name="twitter:description"
+      content="When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute."
+    />
+    <meta
+      name="twitter:image"
+      content="https://dout.dev/assets/og/posts/2026-09-06-classless-css-attributes-as-a-component-api.png"
+    />
+    <meta name="twitter:image:alt" content="Preview image for Classless CSS: Attributes as a Component API" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Classless CSS: Attributes as a Component API",
+        "description": "When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute.",
+        "datePublished": "2026-09-06T00:00:00.000Z",
+        "dateModified": "2026-09-06T00:00:00.000Z",
+        "author": {
+          "@type": "Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://dout.dev/posts/2026-09-06-classless-css-attributes-as-a-component-api.html"
+        },
+        "image": ["https://dout.dev/assets/og/posts/2026-09-06-classless-css-attributes-as-a-component-api.png"],
+        "keywords": "attribute, css, data, class, component, state, one, attributes, html, value, javascript, values"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dout.dev" },
+          { "@type": "ListItem", "position": 2, "name": "Archive", "item": "https://dout.dev/archive.html" },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Classless CSS: Attributes as a Component API",
+            "item": "https://dout.dev/posts/2026-09-06-classless-css-attributes-as-a-component-api.html"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="stylesheet" href="/styles/index.css" />
+    <script type="module" src="/scripts/user-preferences-bootstrap.js"></script>
+  </head>
+  <body data-site-shell="">
+    <p data-file-preview-warning="" role="alert">
+      This page was opened from <code>file://</code>. Chromium blocks the local CSS and JS for this site in that mode.
+      Preview it over HTTP with <code>pnpm dev</code> or <code>pnpm preview</code>.
+    </p>
+    <a data-skip-link="" href="#main">Skip to main content</a>
+    <div id="page-announcer" data-visually-hidden="" aria-live="polite" aria-atomic="true"></div>
+    <header role="banner" data-site-header="">
+      <div data-container="" data-header-bar="">
+        <a data-brand="" href="/">
+          <span data-brand-mark="">dout.dev</span>
+          <span data-brand-tag="">Frontend notes, design systems, and the sharp edges of shipping.</span>
+        </a>
+        <nav id="mainmenu" data-main-nav="" aria-label="Main">
+          <ul data-main-links="" role="list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/archive.html">Archive</a></li>
+            <li><a href="/search.html">Search</a></li>
+            <li><a href="/about.html">About</a></li>
+          </ul>
+        </nav>
+        <div data-header-actions="">
+          <color-scheme-switcher></color-scheme-switcher>
+          <display-preferences-popover></display-preferences-popover>
+          <button data-menu-toggle="" aria-controls="mainmenu" aria-expanded="false" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path
+                d="M2.5 5h15M2.5 10h15M2.5 15h15"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main data-site-main="" id="main" tabindex="-1" aria-label="Main content">
+      <article data-post-layout="" itemscope="" itemtype="https://schema.org/BlogPosting">
+        <header data-post-hero="" data-reveal="">
+          <p data-eyebrow="">Article</p>
+          <p data-post-meta="">
+            <time datetime="2026-09-06" itemprop="datePublished"> September 6, 2026 </time>
+            <span data-post-divider="">/</span>
+            <a href="/archive.html">Archive</a>
+
+            <span data-post-divider="">/</span>
+            <span itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+              <a href="https://pixu.dev" itemprop="url" rel="author"
+                ><span itemprop="name">Emiliano "pixu1980" Pisu</span></a
+              >
+            </span>
+          </p>
+          <h1 itemprop="headline" tabindex="0">Classless CSS: Attributes as a Component API</h1>
+
+          <p data-post-description="">
+            When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML
+            element, and I am not proposing a religious ban on the class attribute.
+          </p>
+
+          <ul data-tag-list="" aria-label="Tags">
+            <li><a data-tag="" href="/tags/css.html">css</a></li>
+
+            <li><a data-tag="" href="/tags/html.html">html</a></li>
+
+            <li><a data-tag="" href="/tags/javascript.html">javascript</a></li>
+
+            <li><a data-tag="" href="/tags/web-standards.html">web-standards</a></li>
+
+            <li><a data-tag="" href="/tags/frontend-architecture.html">frontend-architecture</a></li>
+
+            <li><a data-tag="" href="/tags/component-design.html">component-design</a></li>
+          </ul>
+
+          <figure data-post-cover="">
+            <img
+              src="/assets/og/posts/2026-09-06-classless-css-attributes-as-a-component-api-card.png"
+              alt="Classless CSS: Attributes as a Component API"
+              fetchpriority="high"
+              decoding="async"
+              width="1200"
+              height="900"
+            />
+          </figure>
+        </header>
+
+        <section data-post-shell="" role="region">
+          <h2 data-visually-hidden="">Article content</h2>
+
+          <section data-prose="" itemprop="articleBody">
+            <p>
+              When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML
+              element, and I am not proposing a religious ban on the <code>class</code> attribute.
+            </p>
+            <p>
+              I am talking about a component architecture in which semantic HTML identifies what an element is, while
+              attributes describe its configuration and state.
+            </p>
+            <p>That distinction looks small in the markup. Architecturally, it changes everything.</p>
+            <p>Consider a button built from a collection of classes:</p>
+            <pre is="pix-highlighter" data-lang="html"><code>&lt;button class="primary medium circle icon"&gt;
+  {{icon}}
+&lt;&#x2F;button&gt;</code></pre>
+            <p>Now compare it with the same button described through attributes:</p>
+            <pre is="pix-highlighter" data-lang="html"><code>&lt;button
+  data-variant="primary"
+  data-size="medium"
+  data-shape="circle"
+  data-content="icon"
+  aria-label="Add item"
+&gt;
+  {{icon}}
+&lt;&#x2F;button&gt;</code></pre>
+            <p>
+              Both examples give CSS enough information to render a button. Only the second one exposes a readable
+              component API.
+            </p>
+            <p>The difference is not syntax. It is data modelling.</p>
+            <h2 id="a-class-list-is-an-unordered-bag-of-tokens" tabindex="0" data-toc-anchor="true">
+              A Class List Is an Unordered Bag of Tokens
+            </h2>
+            <p>
+              The <code>class</code> attribute is represented in JavaScript by a live <code>DOMTokenList</code>, and CSS
+              treats a class selector such as <code>.primary</code> as the equivalent of
+              <code>[class~="primary"]</code>. In other words, a class is membership in a whitespace-separated token
+              set, not a named component property. This is defined explicitly by the
+              <a
+                href="https://drafts.csswg.org/selectors/?from=dout.dev#class-html"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >Selectors Level 4 specification</a
+              >
+              and exposed to JavaScript through
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/API/Element/classList?from=dout.dev"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                ><code>Element.classList</code></a
+              >.
+            </p>
+            <p>That means these two elements express exactly the same state to CSS:</p>
+            <pre
+              is="pix-highlighter"
+              data-lang="html"
+            ><code>&lt;button class="primary medium circle icon"&gt;...&lt;&#x2F;button&gt;
+&lt;button class="icon circle medium primary"&gt;...&lt;&#x2F;button&gt;</code></pre>
+            <p>
+              The position of a class in the attribute does not establish priority. If two matching rules assign
+              different values to the same property, the cascade resolves the conflict through origin, importance, layer
+              order, specificity, scope proximity, and finally source order. The order of the tokens in
+              <code>class</code> is irrelevant. The
+              <a
+                href="https://drafts.csswg.org/css-cascade-6/?from=dout.dev#cascade-sort"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >CSS Cascade specification</a
+              >
+              defines that sorting process.
+            </p>
+            <p>This becomes fragile as a component grows:</p>
+            <pre is="pix-highlighter" data-lang="css"><code>.primary {
+  --button-background: oklch(55% 0.2 255);
+}
+
+.danger {
+  --button-background: oklch(55% 0.22 25);
+}</code></pre>
+            <pre
+              is="pix-highlighter"
+              data-lang="html"
+            ><code>&lt;button class="primary danger"&gt;Delete&lt;&#x2F;button&gt;</code></pre>
+            <p>Is this button primary or dangerous?</p>
+            <p>
+              HTML accepts the combination. CSS accepts the combination. <code>classList</code> accepts the combination.
+              Nothing in the model says that <code>primary</code> and <code>danger</code> belong to the same axis and
+              should therefore be mutually exclusive.
+            </p>
+            <p>
+              The result depends on which CSS declaration wins, not on which state the component intentionally
+              represents.
+            </p>
+            <p>The problem gets worse when the same flat token list mixes unrelated concepts:</p>
+            <pre
+              is="pix-highlighter"
+              data-lang="html"
+            ><code>&lt;button class="primary medium circle icon loading elevated compact"&gt;
+  {{icon}}
+&lt;&#x2F;button&gt;</code></pre>
+            <p>
+              Some tokens describe appearance, some describe dimensions, some describe content, and one describes
+              transient state. Their names do not tell a browser, a developer, or a tool how those values relate to one
+              another.
+            </p>
+            <h2 id="attributes-turn-tokens-into-axes" tabindex="0" data-toc-anchor="true">
+              Attributes Turn Tokens Into Axes
+            </h2>
+            <p>An attribute gives every dimension a name:</p>
+            <pre is="pix-highlighter" data-lang="html"><code>&lt;button
+  data-variant="primary"
+  data-size="medium"
+  data-shape="circle"
+  data-content="icon"
+  data-loading
+  aria-label="Save"
+&gt;
+  {{icon}}
+&lt;&#x2F;button&gt;</code></pre>
+            <p>Now the component exposes five separate axes:</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Responsibility</th>
+                  <th>Example cardinality</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>data-variant</code></td>
+                  <td>Visual emphasis or intent</td>
+                  <td>One value</td>
+                </tr>
+                <tr>
+                  <td><code>data-size</code></td>
+                  <td>Component size</td>
+                  <td>One value</td>
+                </tr>
+                <tr>
+                  <td><code>data-shape</code></td>
+                  <td>Geometric treatment</td>
+                  <td>One value</td>
+                </tr>
+                <tr>
+                  <td><code>data-content</code></td>
+                  <td>Content layout</td>
+                  <td>One value</td>
+                </tr>
+                <tr>
+                  <td><code>data-loading</code></td>
+                  <td>Transient state</td>
+                  <td>Present or absent</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              <code>data-variant="primary"</code> cannot accidentally coexist with <code>data-variant="danger"</code>.
+              Setting one replaces the other because an element cannot carry the same attribute twice in conforming
+              HTML.
+            </p>
+            <p>The CSS becomes an explicit mapping from state to design tokens:</p>
+            <pre is="pix-highlighter" data-lang="css"><code>@layer reset, components, themes, overrides;
+
+@layer components {
+  :where(button) {
+    --button-background: oklch(96% 0.01 255);
+    --button-color: oklch(24% 0.03 255);
+    --button-block-size: 2.5rem;
+    --button-inline-size: auto;
+    --button-radius: 0.5rem;
+    --button-padding-inline: 1rem;
+
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: var(--button-inline-size);
+    block-size: var(--button-block-size);
+    padding-inline: var(--button-padding-inline);
+    border: 0;
+    border-radius: var(--button-radius);
+    background: var(--button-background);
+    color: var(--button-color);
+  }
+
+  :where(button[data-variant="primary"]) {
+    --button-background: oklch(55% 0.2 255);
+    --button-color: white;
+  }
+
+  :where(button[data-variant="danger"]) {
+    --button-background: oklch(55% 0.22 25);
+    --button-color: white;
+  }
+
+  :where(button[data-size="medium"]) {
+    --button-block-size: 2.75rem;
+    --button-padding-inline: 1.125rem;
+  }
+
+  :where(button[data-shape="circle"]) {
+    --button-inline-size: var(--button-block-size);
+    --button-radius: 50%;
+    --button-padding-inline: 0;
+  }
+
+  :where(button[data-content="icon"]) {
+    grid-template-columns: 1fr;
+  }
+
+  :where(button[data-loading]) {
+    cursor: progress;
+    opacity: 0.72;
+  }
+}</code></pre>
+            <p>
+              This CSS does not ask a class name to play three roles at once. The element selector establishes the
+              component baseline. Each attribute selector configures one axis. Custom properties provide the values that
+              consumers can replace.
+            </p>
+            <p>
+              The Selectors specification gives attribute selectors more matching modes than simple presence. CSS can
+              match an exact value with <code>[data-size="medium"]</code>, a token in a whitespace-separated value with
+              <code>[data-modifier~="circle"]</code>, a prefix, a suffix, or a substring. It can also combine
+              independent conditions. The complete matching model is documented in
+              <a
+                href="https://drafts.csswg.org/selectors/?from=dout.dev#attribute-representation"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >Selectors Level 4</a
+              >.
+            </p>
+            <p>
+              For example, a rule can address one precise intersection without inventing a new concatenated class name:
+            </p>
+            <pre is="pix-highlighter" data-lang="css"><code>@layer components {
+  :where(
+    button[data-variant="primary"][data-shape="circle"][data-content="icon"]
+  ) {
+    --button-background: oklch(50% 0.22 255);
+  }
+}</code></pre>
+            <p>
+              This is structural granularity. CSS can select a single axis or an exact combination of axes because the
+              markup preserves that information.
+            </p>
+            <h2 id="attribute-selectors-are-not-more-specific" tabindex="0" data-toc-anchor="true">
+              Attribute Selectors Are Not More Specific
+            </h2>
+            <p>
+              There is an important correction to make here: attribute selectors are not inherently easier to override
+              because they have lower specificity.
+            </p>
+            <p>They do not.</p>
+            <p>
+              A class selector and an attribute selector both add <code>0-1-0</code> to specificity. The CSSWG groups
+              class selectors, attribute selectors, and pseudo-classes in the same specificity column. Both the
+              <a
+                href="https://drafts.csswg.org/selectors/?from=dout.dev#specificity-rules"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >Selectors specification</a
+              >
+              and
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity?from=dout.dev"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >MDN's specificity guide</a
+              >
+              make this explicit.
+            </p>
+            <p>These selectors therefore have the same weight:</p>
+            <pre is="pix-highlighter" data-lang="css"><code>.primary {}                    /* 0-1-0 */
+[data-variant="primary"] {}   /* 0-1-0 */</code></pre>
+            <p>Adding an element selector actually makes the attribute version slightly harder to override:</p>
+            <pre is="pix-highlighter" data-lang="css"><code>button[data-variant="primary"] {} /* 0-1-1 */</code></pre>
+            <p>The override advantage comes from architecture, not from the selector type itself.</p>
+            <p>
+              In the previous example, <code>:where()</code> deliberately reduces the component selectors to zero
+              specificity. Cascade layers then define where defaults, themes, and product-level overrides belong. For
+              normal declarations in different layers, later layers take precedence regardless of selector specificity,
+              as defined by the
+              <a
+                href="https://drafts.csswg.org/css-cascade-6/?from=dout.dev#layer-order"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >CSS Cascade specification</a
+              >.
+            </p>
+            <p>That makes a consumer override predictable:</p>
+            <pre is="pix-highlighter" data-lang="css"><code>@layer overrides {
+  :where(button[data-variant="primary"]) {
+    --button-background: oklch(48% 0.18 290);
+  }
+}</code></pre>
+            <p>
+              Attributes provide the address. <code>:where()</code>, custom properties, and cascade layers provide the
+              override strategy.
+            </p>
+            <p>These are different responsibilities, and keeping them separate is what makes the system scale.</p>
+            <h2 id="do-not-rebuild-class-inside-data-modifier" tabindex="0" data-toc-anchor="true">
+              Do Not Rebuild <code>class</code> Inside <code>data-modifier</code>
+            </h2>
+            <p>This version is valid:</p>
+            <pre is="pix-highlighter" data-lang="html"><code>&lt;button
+  data-variant="primary"
+  data-size="medium"
+  data-modifier="circle icon"
+&gt;
+  {{icon}}
+&lt;&#x2F;button&gt;</code></pre>
+            <p>It can be selected using the whitespace-token matcher:</p>
+            <pre is="pix-highlighter" data-lang="css"><code>[data-modifier~="circle"] {}
+[data-modifier~="icon"] {}</code></pre>
+            <p>
+              But <code>data-modifier="circle icon"</code> is still a bag of tokens. It has simply moved that bag from
+              <code>class</code> to another attribute.
+            </p>
+            <p>If <code>circle</code> describes shape and <code>icon</code> describes content, separate them:</p>
+            <pre is="pix-highlighter" data-lang="html"><code>&lt;button
+  data-variant="primary"
+  data-size="medium"
+  data-shape="circle"
+  data-content="icon"
+  aria-label="Add item"
+&gt;
+  {{icon}}
+&lt;&#x2F;button&gt;</code></pre>
+            <p>One attribute per conceptual axis produces a schema. A generic modifier list produces a convention.</p>
+            <p>Conventions live in documentation and memory. Schemas live in the DOM.</p>
+            <h2 id="the-dom-becomes-the-shared-css-and-javascript-contract" tabindex="0" data-toc-anchor="true">
+              The DOM Becomes the Shared CSS and JavaScript Contract
+            </h2>
+            <p>
+              HTML defines <code>data-*</code> attributes specifically for custom data, state, and annotations for which
+              no more appropriate element or attribute exists. It also exposes them through
+              <code>HTMLElement.dataset</code>, a <code>DOMStringMap</code> whose camel-cased properties have read and
+              write access to the corresponding attributes. This behavior is defined by the
+              <a
+                href="https://html.spec.whatwg.org/multipage/dom.html?from=dout.dev#embedding-custom-non-visible-data-with-the-data-*-attributes"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >HTML Standard</a
+              >
+              and documented by
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset?from=dout.dev"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >MDN</a
+              >.
+            </p>
+            <p>The mapping is direct:</p>
+            <pre is="pix-highlighter" data-lang="text"><code>data-variant      &lt;-&gt; dataset.variant
+data-size         &lt;-&gt; dataset.size
+data-shape        &lt;-&gt; dataset.shape
+data-content      &lt;-&gt; dataset.content</code></pre>
+            <p>
+              Changing a component no longer requires JavaScript to know which class must be removed before another
+              class can be added:
+            </p>
+            <pre is="pix-highlighter" data-lang="js"><code>const button = document.querySelector("button");
+
+button.classList.remove("medium");
+button.classList.add("large");
+
+button.classList.remove("primary");
+button.classList.add("danger");</code></pre>
+            <p>Instead, JavaScript updates named properties:</p>
+            <pre is="pix-highlighter" data-lang="js"><code>const button = document.querySelector("button");
+
+button.dataset.size = "large";
+button.dataset.variant = "danger";</code></pre>
+            <p>
+              The browser updates the corresponding HTML attributes, attribute selectors are rematched, and CSS renders
+              the new state. No CSS-specific mutation API is required.
+            </p>
+            <p>
+              There is one detail worth remembering: values written through <code>dataset</code> are always converted to
+              strings. Assigning <code>false</code> does not remove an attribute. It creates a value of
+              <code>"false"</code>, as documented by
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset?from=dout.dev#setting_values"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >MDN's <code>dataset</code> reference</a
+              >.
+            </p>
+            <p>For a presence-based boolean state, use presence deliberately:</p>
+            <pre
+              is="pix-highlighter"
+              data-lang="js"
+            ><code>button.toggleAttribute("data-loading", isLoading);</code></pre>
+            <pre is="pix-highlighter" data-lang="css"><code>:where(button[data-loading]) {
+  cursor: progress;
+}</code></pre>
+            <p>
+              This creates a small, declarative state machine in the DOM. JavaScript owns state transitions. CSS owns
+              presentation. HTML is the contract they both understand.
+            </p>
+            <h2 id="typed-attr-makes-that-contract-more-powerful" tabindex="0" data-toc-anchor="true">
+              Typed <code>attr()</code> Makes That Contract More Powerful
+            </h2>
+            <p>
+              Historically, CSS could reliably use <code>attr()</code> mainly to produce text through
+              <code>content</code>. The modern syntax defined in
+              <a
+                href="https://drafts.csswg.org/css-values-5/?from=dout.dev#attr-notation"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >CSS Values and Units Level 5</a
+              >
+              can parse an attribute as a specific CSS type and use it in any property:
+            </p>
+            <pre is="pix-highlighter" data-lang="html"><code>&lt;button
+  data-variant="primary"
+  data-inline-padding="1.25"
+  data-accent="oklch(55% 0.2 255)"
+&gt;
+  Save changes
+&lt;&#x2F;button&gt;</code></pre>
+            <pre is="pix-highlighter" data-lang="css"><code>@layer components {
+  :where(button[data-inline-padding]) {
+    padding-inline: attr(data-inline-padding rem, 1rem);
+  }
+
+  :where(button[data-accent]) {
+    background: attr(
+      data-accent type(&lt;color&gt;),
+      var(--button-background)
+    );
+  }
+}</code></pre>
+            <p>
+              JavaScript still sees strings through <code>dataset</code>, but CSS can parse those strings as a
+              <code>&lt;color&gt;</code>, <code>&lt;number&gt;</code>, <code>&lt;length&gt;</code>,
+              <code>&lt;percentage&gt;</code>, angle, time, or another supported CSS type. If parsing fails,
+              <code>attr()</code> can use a declared fallback.
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/attr?from=dout.dev#syntax"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >MDN documents the syntax, types, fallbacks, security constraints, and feature detection</a
+              >.
+            </p>
+            <p>This is a meaningful interoperability improvement. An attribute can be:</p>
+            <ul>
+              <li data-reveal="">serialized in HTML;</li>
+              <li data-reveal="">read and written through <code>dataset</code>;</li>
+              <li data-reveal="">observed by component code;</li>
+              <li data-reveal="">matched as component state by CSS;</li>
+              <li data-reveal="">parsed into a typed CSS value without JavaScript copying it into an inline style.</li>
+            </ul>
+            <p>
+              <a
+                href="https://developer.chrome.com/blog/advanced-attr?from=dout.dev"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >Advanced <code>attr()</code> shipped in Chromium 133</a
+              >, and cross-browser interoperability for it is part of
+              <a
+                href="https://webkit.org/blog/17818/announcing-interop-2026/?from=dout.dev"
+                target="_blank"
+                referrerpolicy="strict-origin-when-cross-origin"
+                rel="noopener"
+                >Interop 2026</a
+              >. MDN still marks usage on properties other than <code>content</code> as experimental, so feature
+              detection and a stable fallback remain appropriate:
+            </p>
+            <pre is="pix-highlighter" data-lang="css"><code>@supports (padding: attr(data-padding rem, 1rem)) {
+  :where(button[data-padding]) {
+    padding-inline: attr(data-padding rem, 1rem);
+  }
+}</code></pre>
+            <p>
+              Typed <code>attr()</code> should not become an excuse to put every design value into HTML. Enumerated
+              attributes such as <code>data-size="medium"</code> are usually the better public API because they keep the
+              design system constrained. Typed values are useful when the value is genuinely data-driven, continuous, or
+              intended as a controlled escape hatch.
+            </p>
+            <p>The architecture matters more than the novelty of the syntax.</p>
+            <h2 id="use-native-attributes-when-native-semantics-exist" tabindex="0" data-toc-anchor="true">
+              Use Native Attributes When Native Semantics Exist
+            </h2>
+            <p>
+              <code>data-*</code> does not add behavior, meaning, accessibility, or validation by itself. The HTML
+              Standard says custom data attributes are intended for cases where no more appropriate attribute or element
+              exists.
+            </p>
+            <p>Use the platform state when the platform already has one:</p>
+            <pre
+              is="pix-highlighter"
+              data-lang="html"
+            ><code>&lt;button type="button" disabled&gt;Save&lt;&#x2F;button&gt;
+
+&lt;button type="button" aria-pressed="true"&gt;
+  Bold
+&lt;&#x2F;button&gt;</code></pre>
+            <pre is="pix-highlighter" data-lang="css"><code>@layer components {
+  :where(button:disabled) {
+    cursor: not-allowed;
+    opacity: 0.56;
+  }
+
+  :where(button[aria-pressed="true"]) {
+    --button-background: oklch(45% 0.18 255);
+  }
+}</code></pre>
+            <p>
+              Do not create <code>data-disabled</code> when <code>disabled</code> is the real state. Do not create
+              <code>data-pressed</code> while leaving assistive technology unaware of the pressed state. Custom
+              attributes are for custom dimensions, not replicas of the platform.
+            </p>
+            <h2 id="attributes-do-not-validate-themselves" tabindex="0" data-toc-anchor="true">
+              Attributes Do Not Validate Themselves
+            </h2>
+            <p>An attribute-based API is clearer, but HTML will still accept this:</p>
+            <pre is="pix-highlighter" data-lang="html"><code>&lt;button data-size="enormous" data-variant="banana"&gt;
+  Unexpected button
+&lt;&#x2F;button&gt;</code></pre>
+            <p>
+              Attribute axes make invalid values easier to detect, document, type, lint, and test. They do not
+              automatically reject them.
+            </p>
+            <p>A robust component should define its allowed values and fall back safely:</p>
+            <pre is="pix-highlighter" data-lang="js"><code>const variants = new Set(["neutral", "primary", "danger"]);
+const sizes = new Set(["small", "medium", "large"]);
+
+function normalizeButton(button) {
+  if (!variants.has(button.dataset.variant)) {
+    button.dataset.variant = "neutral";
+  }
+
+  if (!sizes.has(button.dataset.size)) {
+    button.dataset.size = "medium";
+  }
+}</code></pre>
+            <p>
+              This is another architectural benefit. The validation code can address <code>variant</code> and
+              <code>size</code> as named properties instead of inferring their roles from one shared token list.
+            </p>
+            <h2 id="the-real-meaning-of-classless" tabindex="0" data-toc-anchor="true">
+              The Real Meaning of Classless
+            </h2>
+            <p>
+              Classes are useful. They remain excellent hooks for grouping unrelated elements, identifying
+              application-owned regions, integrating with existing systems, and addressing cases that do not deserve a
+              formal state axis.
+            </p>
+            <p>
+              The problem is not the existence of classes. The problem is using a flat class list as the entire public
+              API of a component.
+            </p>
+            <p>A class such as <code>.primary</code> says, "this element belongs to a group called primary."</p>
+            <p>
+              An attribute such as <code>data-variant="primary"</code> says, "the value of this component's variant
+              property is primary."
+            </p>
+            <p>
+              Those statements may produce the same pixels today. Only one of them establishes a contract that CSS,
+              JavaScript, tooling, tests, and future typed attribute values can share.
+            </p>
+            <p>That is the classless approach I care about:</p>
+            <ul>
+              <li data-reveal="">semantic elements for identity;</li>
+              <li data-reveal="">native attributes for native state;</li>
+              <li data-reveal=""><code>data-*</code> attributes for custom configuration;</li>
+              <li data-reveal="">one attribute for each conceptual axis;</li>
+              <li data-reveal="">low-specificity selectors with <code>:where()</code>;</li>
+              <li data-reveal="">custom properties for configurable values;</li>
+              <li data-reveal="">cascade layers for predictable ownership and overrides;</li>
+              <li data-reveal=""><code>dataset</code> for direct JavaScript interoperability;</li>
+              <li data-reveal="">typed <code>attr()</code> as progressive enhancement for data-driven CSS values.</li>
+            </ul>
+            <p>It is not fewer characters. It is less ambiguity.</p>
+            <p>
+              And less ambiguity is what makes a component system easier to extend, override, automate, and maintain.
+            </p>
+            <h2 id="sources-and-further-reading" tabindex="0" data-toc-anchor="true">Sources and Further Reading</h2>
+            <ul>
+              <li data-reveal="">
+                <a
+                  href="https://drafts.csswg.org/selectors/?from=dout.dev#attribute-representation"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >Selectors Level 4: Attribute selectors</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://drafts.csswg.org/selectors/?from=dout.dev#class-html"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >Selectors Level 4: Class selectors</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://drafts.csswg.org/selectors/?from=dout.dev#specificity-rules"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >Selectors Level 4: Specificity</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://drafts.csswg.org/css-cascade-6/?from=dout.dev#cascade-sort"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >CSS Cascading and Inheritance: Cascade sorting order</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://drafts.csswg.org/css-cascade-6/?from=dout.dev#layer-order"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >CSS Cascading and Inheritance: Layer order</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://html.spec.whatwg.org/multipage/dom.html?from=dout.dev#embedding-custom-non-visible-data-with-the-data-*-attributes"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >HTML Standard: Custom data attributes and <code>dataset</code></a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >MDN: Using data attributes</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >MDN: <code>HTMLElement.dataset</code></a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://drafts.csswg.org/css-values-5/?from=dout.dev#attr-notation"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >CSS Values and Units Level 5: <code>attr()</code></a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/attr?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >MDN: <code>attr()</code></a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://developer.chrome.com/blog/advanced-attr?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >Chrome for Developers: CSS <code>attr()</code> gets an upgrade</a
+                >
+              </li>
+              <li data-reveal="">
+                <a
+                  href="https://webkit.org/blog/17818/announcing-interop-2026/?from=dout.dev"
+                  target="_blank"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  rel="noopener"
+                  >WebKit: Interop 2026</a
+                >
+              </li>
+            </ul>
+          </section>
+        </section>
+
+        <aside data-post-sidebar="" role="complementary">
+          <nav data-post-toc="">
+            <h2>TOC</h2>
+            <ol data-post-toc-list="">
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#a-class-list-is-an-unordered-bag-of-tokens"
+                  >A Class List Is an Unordered Bag of Tokens</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#attributes-turn-tokens-into-axes"
+                  >Attributes Turn Tokens Into Axes</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#attribute-selectors-are-not-more-specific"
+                  >Attribute Selectors Are Not More Specific</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#do-not-rebuild-class-inside-data-modifier"
+                  >Do Not Rebuild class Inside data-modifier</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-dom-becomes-the-shared-css-and-javascript-contract"
+                  >The DOM Becomes the Shared CSS and JavaScript Contract</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#typed-attr-makes-that-contract-more-powerful"
+                  >Typed attr() Makes That Contract More Powerful</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#use-native-attributes-when-native-semantics-exist"
+                  >Use Native Attributes When Native Semantics Exist</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#attributes-do-not-validate-themselves"
+                  >Attributes Do Not Validate Themselves</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#the-real-meaning-of-classless"
+                  >The Real Meaning of Classless</a
+                >
+              </li>
+
+              <li data-post-toc-item="">
+                <a data-post-toc-link="" data-level="2" href="#sources-and-further-reading"
+                  >Sources and Further Reading</a
+                >
+              </li>
+            </ol>
+          </nav>
+        </aside>
+
+        <section data-comments-shell="" data-reveal="">
+          <header data-section-heading="">
+            <p data-eyebrow="">Discussion</p>
+            <h2>Comments live in GitHub Discussions</h2>
+          </header>
+          <p data-comments-note="">Each thread is keyed to the source markdown entry for this post.</p>
+          <script
+            src="https://giscus.app/client.js"
+            data-repo="pixu1980/dout-dev"
+            data-repo-id="MDEwOlJlcG9zaXRvcnkzNDU3NDQ3MDU="
+            data-category="General"
+            data-category-id="DIC_kwDOFJulQc4CjlkE"
+            data-mapping="url"
+            data-term="data/posts/2026-09-06-classless-css-attributes-as-a-component-api.md"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="1"
+            data-input-position="top"
+            data-theme="dark"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async=""
+          ></script>
+        </section>
+
+        <nav data-series-navigation="" aria-label="Series navigation">
+          <section data-series-navigation-group="">
+            <p data-eyebrow="" data-muted="">Series</p>
+            <h2>In this series: Bold Opinions</h2>
+            <ol data-series-navigation-links="">
+              <li>
+                <a href="/posts/2026-05-26-vibe-coding-with-rigor.html" aria-current="false" data-reveal=""
+                  >Vibe Coding With Rigor (Or: How to Use AI Without Your Codebase Turning Into a Dumpster Fire)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-13-the-end-of-borrowed-abstractions.html" aria-current="false" data-reveal=""
+                  >The End of Borrowed Abstractions</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-06-20-pi-dev-deepseek-v4-flash-daily-loop.html" aria-current="false" data-reveal=""
+                  >Pi and DeepSeek V4 Flash: The Daily Coding Loop That Costs Almost Nothing</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-07-05-css-properties-hierarchy.html" aria-current="false" data-reveal=""
+                  >CSS Properties Hierarchy (Or: How I Learned Custom Properties Can Replace Preprocessors)</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-08-06-css-grid-vs-flexbox-2026.html" aria-current="false" data-reveal=""
+                  >CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-08-10-nodejs-concurrency-event-loop.html" aria-current="false" data-reveal=""
+                  >Node.js Concurrency Is Not a Mystery - You Just Never Learned the Event Loop</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-08-12-the-bullshit-doesnt-scale.html" aria-current="false" data-reveal=""
+                  >The Bullshit Doesn't Scale</a
+                >
+              </li>
+
+              <li>
+                <a href="/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html" aria-current="false" data-reveal=""
+                  >A Palette Is Not a List of Colors</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="/posts/2026-09-06-classless-css-attributes-as-a-component-api.html"
+                  aria-current="page"
+                  data-reveal=""
+                  >Classless CSS: Attributes as a Component API (you are here)</a
+                >
+              </li>
+            </ol>
+          </section>
+        </nav>
+      </article>
+
+      <nav data-post-nav="" aria-label="Post navigation">
+        <a
+          data-post-nav-card=""
+          data-reveal=""
+          rel="prev"
+          href="/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html"
+        >
+          <span data-post-nav-label="">Previous</span>
+          <strong>A Palette Is Not a List of Colors</strong>
+        </a>
+
+        <a data-post-nav-card="" data-reveal="" rel="next" href="/posts/2026-09-10-pix-galaxy-mcp.html">
+          <span data-post-nav-label="">Next</span>
+          <strong>Deterministic LLM Code with pix-galaxy-mcp</strong>
+        </a>
+      </nav>
+    </main>
+
+    <footer role="contentinfo" data-site-footer="">
+      <div data-container="" data-footer-grid="">
+        <div data-footer-copy="">
+          <p data-footer-brand="">dout.dev</p>
+          <p>Independent writing about interfaces, systems, accessibility, and the texture of the modern web.</p>
+          <p>© 2026 dout.dev</p>
+        </div>
+        <nav data-footer-nav="" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/archive.html">Archive</a>
+          <a href="/search.html">Search</a>
+          <a href="/about.html">About</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/feed.rss">RSS</a>
+          <a href="/feed.json">JSON Feed</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="/scripts/main.js"></script>
+  </body>
+</html>

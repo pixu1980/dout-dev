@@ -449,6 +449,33 @@
       "fallbackPngPath": "/assets/og/posts/2026-08-12-the-bullshit-doesnt-scale-card.png",
       "fallbackSvgPath": "/assets/og/posts/2026-08-12-the-bullshit-doesnt-scale-card.svg"
     },
+    "post:2026-09-01-a-palette-is-not-a-list-of-colors": {
+      "kind": "post",
+      "slug": "2026-09-01-a-palette-is-not-a-list-of-colors",
+      "hash": "3377a99292fc8bb288d29e83b91bafab9b260199",
+      "pngPath": "/assets/og/posts/2026-09-01-a-palette-is-not-a-list-of-colors.png",
+      "svgPath": "/assets/og/posts/2026-09-01-a-palette-is-not-a-list-of-colors.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-09-01-a-palette-is-not-a-list-of-colors-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-09-01-a-palette-is-not-a-list-of-colors-card.svg"
+    },
+    "post:2026-09-06-classless-css-attributes-as-a-component-api": {
+      "kind": "post",
+      "slug": "2026-09-06-classless-css-attributes-as-a-component-api",
+      "hash": "f047a30b4e442027021a0a7241296514c7e48320",
+      "pngPath": "/assets/og/posts/2026-09-06-classless-css-attributes-as-a-component-api.png",
+      "svgPath": "/assets/og/posts/2026-09-06-classless-css-attributes-as-a-component-api.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-09-06-classless-css-attributes-as-a-component-api-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-09-06-classless-css-attributes-as-a-component-api-card.svg"
+    },
+    "post:2026-09-10-pix-galaxy-mcp": {
+      "kind": "post",
+      "slug": "2026-09-10-pix-galaxy-mcp",
+      "hash": "85e2acb8710d10bd54aaf00b28176f022f86ef2a",
+      "pngPath": "/assets/og/posts/2026-09-10-pix-galaxy-mcp.png",
+      "svgPath": "/assets/og/posts/2026-09-10-pix-galaxy-mcp.svg",
+      "fallbackPngPath": "/assets/og/posts/2026-09-10-pix-galaxy-mcp-card.png",
+      "fallbackSvgPath": "/assets/og/posts/2026-09-10-pix-galaxy-mcp-card.svg"
+    },
     "tag:making-of": {
       "kind": "tag",
       "slug": "making-of",
@@ -750,6 +777,55 @@
       "pngPath": "/assets/og/tags/engineering.png",
       "svgPath": "/assets/og/tags/engineering.svg"
     },
+    "tag:design-engineering": {
+      "kind": "tag",
+      "slug": "design-engineering",
+      "hash": "9a002a51c41f6d0d6c3617f1fe9a9c614a717658",
+      "pngPath": "/assets/og/tags/design-engineering.png",
+      "svgPath": "/assets/og/tags/design-engineering.svg"
+    },
+    "tag:color-theory": {
+      "kind": "tag",
+      "slug": "color-theory",
+      "hash": "5d716c4f58574a1db3ba2d0c564ce92e7a094bf7",
+      "pngPath": "/assets/og/tags/color-theory.png",
+      "svgPath": "/assets/og/tags/color-theory.svg"
+    },
+    "tag:frontend-architecture": {
+      "kind": "tag",
+      "slug": "frontend-architecture",
+      "hash": "517c721b95cc114f7514628c3a2ca387f5316eef",
+      "pngPath": "/assets/og/tags/frontend-architecture.png",
+      "svgPath": "/assets/og/tags/frontend-architecture.svg"
+    },
+    "tag:component-design": {
+      "kind": "tag",
+      "slug": "component-design",
+      "hash": "604aab58b614adb11bd6b79a635f1b0e00eedf50",
+      "pngPath": "/assets/og/tags/component-design.png",
+      "svgPath": "/assets/og/tags/component-design.svg"
+    },
+    "tag:mcp": {
+      "kind": "tag",
+      "slug": "mcp",
+      "hash": "ae8ee5015d71374eb82847448895beb57b9e080f",
+      "pngPath": "/assets/og/tags/mcp.png",
+      "svgPath": "/assets/og/tags/mcp.svg"
+    },
+    "tag:developer-experience": {
+      "kind": "tag",
+      "slug": "developer-experience",
+      "hash": "c1945440de3206eee83823d82be4132fa8819084",
+      "pngPath": "/assets/og/tags/developer-experience.png",
+      "svgPath": "/assets/og/tags/developer-experience.svg"
+    },
+    "tag:software-engineering": {
+      "kind": "tag",
+      "slug": "software-engineering",
+      "hash": "43db72800df694306566d9de2b6d2cea2e3945d9",
+      "pngPath": "/assets/og/tags/software-engineering.png",
+      "svgPath": "/assets/og/tags/software-engineering.svg"
+    },
     "month:2026-04": {
       "kind": "month",
       "slug": "2026-04",
@@ -784,6 +860,13 @@
       "hash": "2317ff7d193e81e2584f67bec55c3ca20df3661d",
       "pngPath": "/assets/og/months/2026-08.png",
       "svgPath": "/assets/og/months/2026-08.svg"
+    },
+    "month:2026-09": {
+      "kind": "month",
+      "slug": "2026-09",
+      "hash": "69ccf462a7b3a5b585102f5a154d6b7ee8693b39",
+      "pngPath": "/assets/og/months/2026-09.png",
+      "svgPath": "/assets/og/months/2026-09.svg"
     },
     "series:how-i-made-it": {
       "kind": "series",

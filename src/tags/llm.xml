@@ -6,7 +6,14 @@
     <description>RSS feed for posts tagged with llm</description>
     <atom:link href="https://dout.dev/tags/llm.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Thu, 30 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Sep 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Deterministic LLM Code with pix-galaxy-mcp</title>
+      <link>https://dout.dev/posts/2026-09-10-pix-galaxy-mcp.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-09-10-pix-galaxy-mcp.html</guid>
+      <pubDate>Thu, 10 Sep 2026 00:00:00 GMT</pubDate>
+      <description>A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.</description>
+    </item>
     <item>
       <title>Vanilla JS + LLM Is the Only Way Forward (The Frameworks Did Their Job - Now Let Them Rest)</title>
       <link>https://dout.dev/posts/2026-07-30-vanilla-js-plus-llm-is-the-only-way.html</link>

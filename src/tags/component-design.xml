@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>dout.dev - component-design</title>
+    <link>https://dout.dev/tags/component-design/</link>
+    <description>RSS feed for posts tagged with component-design</description>
+    <atom:link href="https://dout.dev/tags/component-design.xml" rel="self" type="application/rss+xml" />
+    <language>en</language>
+    <lastBuildDate>Sun, 06 Sep 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Classless CSS: Attributes as a Component API</title>
+      <link>https://dout.dev/posts/2026-09-06-classless-css-attributes-as-a-component-api.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-09-06-classless-css-attributes-as-a-component-api.html</guid>
+      <pubDate>Sun, 06 Sep 2026 00:00:00 GMT</pubDate>
+      <description>When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute.</description>
+    </item>
+  </channel>
+</rss>

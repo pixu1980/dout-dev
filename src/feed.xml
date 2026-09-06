@@ -6,7 +6,28 @@
     <description>Vanilla-first static blog with WCAG 2.2 AA accessibility</description>
     <atom:link href="https://dout.dev/feed.rss" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Wed, 12 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Sep 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Deterministic LLM Code with pix-galaxy-mcp</title>
+      <link>https://dout.dev/posts/2026-09-10-pix-galaxy-mcp.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-09-10-pix-galaxy-mcp.html</guid>
+      <pubDate>Thu, 10 Sep 2026 00:00:00 GMT</pubDate>
+      <description>A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.</description>
+    </item>
+    <item>
+      <title>Classless CSS: Attributes as a Component API</title>
+      <link>https://dout.dev/posts/2026-09-06-classless-css-attributes-as-a-component-api.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-09-06-classless-css-attributes-as-a-component-api.html</guid>
+      <pubDate>Sun, 06 Sep 2026 00:00:00 GMT</pubDate>
+      <description>When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute.</description>
+    </item>
+    <item>
+      <title>A Palette Is Not a List of Colors</title>
+      <link>https://dout.dev/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html</guid>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+      <description>The moment a color palette enters a design system, it stops being a collection of colors that look good together. It becomes a scale, and a scale needs a rule.</description>
+    </item>
     <item>
       <title>The Bullshit Doesn&apos;t Scale</title>
       <link>https://dout.dev/posts/2026-08-12-the-bullshit-doesnt-scale.html</link>
@@ -125,27 +146,6 @@
       <guid isPermaLink="true">https://dout.dev/posts/2026-06-30-honest-lazy-loading.html</guid>
       <pubDate>Tue, 30 Jun 2026 00:00:00 GMT</pubDate>
       <description>The two tools, in one paragraph</description>
-    </item>
-    <item>
-      <title>Accessible Scrollspy and Outline Without contenteditable (Yes, It Can Be Done)</title>
-      <link>https://dout.dev/posts/2026-06-27-accessible-scrollspy-outline.html</link>
-      <guid isPermaLink="true">https://dout.dev/posts/2026-06-27-accessible-scrollspy-outline.html</guid>
-      <pubDate>Sat, 27 Jun 2026 00:00:00 GMT</pubDate>
-      <description>The feature and its trap</description>
-    </item>
-    <item>
-      <title>A Custom Element for Syntax Highlight: Why I Wrote `pix-highlighter`</title>
-      <link>https://dout.dev/posts/2026-06-23-custom-element-syntax-highlight.html</link>
-      <guid isPermaLink="true">https://dout.dev/posts/2026-06-23-custom-element-syntax-highlight.html</guid>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 GMT</pubDate>
-      <description>The stack I did not want</description>
-    </item>
-    <item>
-      <title>Pi and DeepSeek V4 Flash: The Daily Coding Loop That Costs Almost Nothing</title>
-      <link>https://dout.dev/posts/2026-06-20-pi-dev-deepseek-v4-flash-daily-loop.html</link>
-      <guid isPermaLink="true">https://dout.dev/posts/2026-06-20-pi-dev-deepseek-v4-flash-daily-loop.html</guid>
-      <pubDate>Sat, 20 Jun 2026 00:00:00 GMT</pubDate>
-      <description>The headline numbers</description>
     </item>
   </channel>
 </rss>

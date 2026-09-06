@@ -6,7 +6,21 @@
     <description>RSS feed for posts tagged with css</description>
     <atom:link href="https://dout.dev/tags/css.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Thu, 06 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Sep 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Classless CSS: Attributes as a Component API</title>
+      <link>https://dout.dev/posts/2026-09-06-classless-css-attributes-as-a-component-api.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-09-06-classless-css-attributes-as-a-component-api.html</guid>
+      <pubDate>Sun, 06 Sep 2026 00:00:00 GMT</pubDate>
+      <description>When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute.</description>
+    </item>
+    <item>
+      <title>A Palette Is Not a List of Colors</title>
+      <link>https://dout.dev/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html</guid>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+      <description>The moment a color palette enters a design system, it stops being a collection of colors that look good together. It becomes a scale, and a scale needs a rule.</description>
+    </item>
     <item>
       <title>CSS Grid vs Flexbox in 2026 - Stop Guessing, Start Knowing</title>
       <link>https://dout.dev/posts/2026-08-06-css-grid-vs-flexbox-2026.html</link>

@@ -1758,12 +1758,55 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-09-10-pix-galaxy-mcp",
+        "title": "Deterministic LLM Code with pix-galaxy-mcp",
+        "date": "2026-09-10T00:00:00.000Z",
+        "dateString": "Thu Sep 10 2026",
+        "path": "./src/posts/2026-09-10-pix-galaxy-mcp.html",
+        "url": "/posts/2026-09-10-pix-galaxy-mcp/",
+        "excerpt": "A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.",
+        "coverImage": null,
+        "coverAlt": "Deterministic LLM Code with pix-galaxy-mcp",
+        "tags": [
+          {
+            "key": "ai",
+            "label": "ai",
+            "url": "./tags/ai.html"
+          },
+          {
+            "key": "mcp",
+            "label": "mcp",
+            "url": "./tags/mcp.html"
+          },
+          {
+            "key": "llm",
+            "label": "llm",
+            "url": "./tags/llm.html"
+          },
+          {
+            "key": "developer-experience",
+            "label": "developer-experience",
+            "url": "./tags/developer-experience.html"
+          },
+          {
+            "key": "software-engineering",
+            "label": "software-engineering",
+            "url": "./tags/software-engineering.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "ai",
     "slug": "ai",
     "url": "./tags/ai.html",
-    "count": 5
+    "count": 6
   },
   {
     "key": "workflow",
@@ -2110,12 +2153,60 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-09-06-classless-css-attributes-as-a-component-api",
+        "title": "Classless CSS: Attributes as a Component API",
+        "date": "2026-09-06T00:00:00.000Z",
+        "dateString": "Sun Sep 06 2026",
+        "path": "./src/posts/2026-09-06-classless-css-attributes-as-a-component-api.html",
+        "url": "/posts/2026-09-06-classless-css-attributes-as-a-component-api/",
+        "excerpt": "When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute.",
+        "coverImage": null,
+        "coverAlt": "Classless CSS: Attributes as a Component API",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "html",
+            "label": "html",
+            "url": "./tags/html.html"
+          },
+          {
+            "key": "javascript",
+            "label": "javascript",
+            "url": "./tags/javascript.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          },
+          {
+            "key": "component-design",
+            "label": "component-design",
+            "url": "./tags/component-design.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "html",
     "slug": "html",
     "url": "./tags/html.html",
-    "count": 5
+    "count": 6
   },
   {
     "key": "archives",
@@ -2660,12 +2751,60 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-09-01-a-palette-is-not-a-list-of-colors",
+        "title": "A Palette Is Not a List of Colors",
+        "date": "2026-09-01T00:00:00.000Z",
+        "dateString": "Tue Sep 01 2026",
+        "path": "./src/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html",
+        "url": "/posts/2026-09-01-a-palette-is-not-a-list-of-colors/",
+        "excerpt": "The moment a color palette enters a design system, it stops being a collection of colors that look good together. It becomes a scale, and a scale needs a rule.",
+        "coverImage": null,
+        "coverAlt": "A Palette Is Not a List of Colors",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "design-systems",
+            "label": "design-systems",
+            "url": "./tags/design-systems.html"
+          },
+          {
+            "key": "design-engineering",
+            "label": "design-engineering",
+            "url": "./tags/design-engineering.html"
+          },
+          {
+            "key": "accessibility",
+            "label": "accessibility",
+            "url": "./tags/accessibility.html"
+          },
+          {
+            "key": "color-theory",
+            "label": "color-theory",
+            "url": "./tags/color-theory.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "accessibility",
     "slug": "accessibility",
     "url": "./tags/accessibility.html",
-    "count": 9
+    "count": 10
   },
   {
     "key": "progressive-enhancement",
@@ -3258,12 +3397,60 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-09-01-a-palette-is-not-a-list-of-colors",
+        "title": "A Palette Is Not a List of Colors",
+        "date": "2026-09-01T00:00:00.000Z",
+        "dateString": "Tue Sep 01 2026",
+        "path": "./src/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html",
+        "url": "/posts/2026-09-01-a-palette-is-not-a-list-of-colors/",
+        "excerpt": "The moment a color palette enters a design system, it stops being a collection of colors that look good together. It becomes a scale, and a scale needs a rule.",
+        "coverImage": null,
+        "coverAlt": "A Palette Is Not a List of Colors",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "design-systems",
+            "label": "design-systems",
+            "url": "./tags/design-systems.html"
+          },
+          {
+            "key": "design-engineering",
+            "label": "design-engineering",
+            "url": "./tags/design-engineering.html"
+          },
+          {
+            "key": "accessibility",
+            "label": "accessibility",
+            "url": "./tags/accessibility.html"
+          },
+          {
+            "key": "color-theory",
+            "label": "color-theory",
+            "url": "./tags/color-theory.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "design-systems",
     "slug": "design-systems",
     "url": "./tags/design-systems.html",
-    "count": 2
+    "count": 3
   },
   {
     "key": "css",
@@ -3481,12 +3668,108 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-09-01-a-palette-is-not-a-list-of-colors",
+        "title": "A Palette Is Not a List of Colors",
+        "date": "2026-09-01T00:00:00.000Z",
+        "dateString": "Tue Sep 01 2026",
+        "path": "./src/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html",
+        "url": "/posts/2026-09-01-a-palette-is-not-a-list-of-colors/",
+        "excerpt": "The moment a color palette enters a design system, it stops being a collection of colors that look good together. It becomes a scale, and a scale needs a rule.",
+        "coverImage": null,
+        "coverAlt": "A Palette Is Not a List of Colors",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "design-systems",
+            "label": "design-systems",
+            "url": "./tags/design-systems.html"
+          },
+          {
+            "key": "design-engineering",
+            "label": "design-engineering",
+            "url": "./tags/design-engineering.html"
+          },
+          {
+            "key": "accessibility",
+            "label": "accessibility",
+            "url": "./tags/accessibility.html"
+          },
+          {
+            "key": "color-theory",
+            "label": "color-theory",
+            "url": "./tags/color-theory.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-09-06-classless-css-attributes-as-a-component-api",
+        "title": "Classless CSS: Attributes as a Component API",
+        "date": "2026-09-06T00:00:00.000Z",
+        "dateString": "Sun Sep 06 2026",
+        "path": "./src/posts/2026-09-06-classless-css-attributes-as-a-component-api.html",
+        "url": "/posts/2026-09-06-classless-css-attributes-as-a-component-api/",
+        "excerpt": "When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute.",
+        "coverImage": null,
+        "coverAlt": "Classless CSS: Attributes as a Component API",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "html",
+            "label": "html",
+            "url": "./tags/html.html"
+          },
+          {
+            "key": "javascript",
+            "label": "javascript",
+            "url": "./tags/javascript.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          },
+          {
+            "key": "component-design",
+            "label": "component-design",
+            "url": "./tags/component-design.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "css",
     "slug": "css",
     "url": "./tags/css.html",
-    "count": 6
+    "count": 8
   },
   {
     "key": "build-assets",
@@ -5111,12 +5394,55 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-09-10-pix-galaxy-mcp",
+        "title": "Deterministic LLM Code with pix-galaxy-mcp",
+        "date": "2026-09-10T00:00:00.000Z",
+        "dateString": "Thu Sep 10 2026",
+        "path": "./src/posts/2026-09-10-pix-galaxy-mcp.html",
+        "url": "/posts/2026-09-10-pix-galaxy-mcp/",
+        "excerpt": "A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.",
+        "coverImage": null,
+        "coverAlt": "Deterministic LLM Code with pix-galaxy-mcp",
+        "tags": [
+          {
+            "key": "ai",
+            "label": "ai",
+            "url": "./tags/ai.html"
+          },
+          {
+            "key": "mcp",
+            "label": "mcp",
+            "url": "./tags/mcp.html"
+          },
+          {
+            "key": "llm",
+            "label": "llm",
+            "url": "./tags/llm.html"
+          },
+          {
+            "key": "developer-experience",
+            "label": "developer-experience",
+            "url": "./tags/developer-experience.html"
+          },
+          {
+            "key": "software-engineering",
+            "label": "software-engineering",
+            "url": "./tags/software-engineering.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "llm",
     "slug": "llm",
     "url": "./tags/llm.html",
-    "count": 1
+    "count": 2
   },
   {
     "key": "web-standards",
@@ -5293,12 +5619,60 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-09-06-classless-css-attributes-as-a-component-api",
+        "title": "Classless CSS: Attributes as a Component API",
+        "date": "2026-09-06T00:00:00.000Z",
+        "dateString": "Sun Sep 06 2026",
+        "path": "./src/posts/2026-09-06-classless-css-attributes-as-a-component-api.html",
+        "url": "/posts/2026-09-06-classless-css-attributes-as-a-component-api/",
+        "excerpt": "When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute.",
+        "coverImage": null,
+        "coverAlt": "Classless CSS: Attributes as a Component API",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "html",
+            "label": "html",
+            "url": "./tags/html.html"
+          },
+          {
+            "key": "javascript",
+            "label": "javascript",
+            "url": "./tags/javascript.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          },
+          {
+            "key": "component-design",
+            "label": "component-design",
+            "url": "./tags/component-design.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "web-standards",
     "slug": "web-standards",
     "url": "./tags/web-standards.html",
-    "count": 4
+    "count": 5
   },
   {
     "key": "tailwind",
@@ -5611,12 +5985,60 @@
           "name": "Emiliano \"pixu1980\" Pisu",
           "url": "https://pixu.dev"
         }
+      },
+      {
+        "name": "2026-09-06-classless-css-attributes-as-a-component-api",
+        "title": "Classless CSS: Attributes as a Component API",
+        "date": "2026-09-06T00:00:00.000Z",
+        "dateString": "Sun Sep 06 2026",
+        "path": "./src/posts/2026-09-06-classless-css-attributes-as-a-component-api.html",
+        "url": "/posts/2026-09-06-classless-css-attributes-as-a-component-api/",
+        "excerpt": "When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute.",
+        "coverImage": null,
+        "coverAlt": "Classless CSS: Attributes as a Component API",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "html",
+            "label": "html",
+            "url": "./tags/html.html"
+          },
+          {
+            "key": "javascript",
+            "label": "javascript",
+            "url": "./tags/javascript.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          },
+          {
+            "key": "component-design",
+            "label": "component-design",
+            "url": "./tags/component-design.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
       }
     ],
     "name": "javascript",
     "slug": "javascript",
     "url": "./tags/javascript.html",
-    "count": 1
+    "count": 2
   },
   {
     "key": "culture",
@@ -5808,6 +6230,445 @@
     "name": "engineering",
     "slug": "engineering",
     "url": "./tags/engineering.html",
+    "count": 1
+  },
+  {
+    "key": "design-engineering",
+    "label": "design-engineering",
+    "posts": [
+      {
+        "name": "2026-09-01-a-palette-is-not-a-list-of-colors",
+        "title": "A Palette Is Not a List of Colors",
+        "date": "2026-09-01T00:00:00.000Z",
+        "dateString": "Tue Sep 01 2026",
+        "path": "./src/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html",
+        "url": "/posts/2026-09-01-a-palette-is-not-a-list-of-colors/",
+        "excerpt": "The moment a color palette enters a design system, it stops being a collection of colors that look good together. It becomes a scale, and a scale needs a rule.",
+        "coverImage": null,
+        "coverAlt": "A Palette Is Not a List of Colors",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "design-systems",
+            "label": "design-systems",
+            "url": "./tags/design-systems.html"
+          },
+          {
+            "key": "design-engineering",
+            "label": "design-engineering",
+            "url": "./tags/design-engineering.html"
+          },
+          {
+            "key": "accessibility",
+            "label": "accessibility",
+            "url": "./tags/accessibility.html"
+          },
+          {
+            "key": "color-theory",
+            "label": "color-theory",
+            "url": "./tags/color-theory.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "design-engineering",
+    "slug": "design-engineering",
+    "url": "./tags/design-engineering.html",
+    "count": 1
+  },
+  {
+    "key": "color-theory",
+    "label": "color-theory",
+    "posts": [
+      {
+        "name": "2026-09-01-a-palette-is-not-a-list-of-colors",
+        "title": "A Palette Is Not a List of Colors",
+        "date": "2026-09-01T00:00:00.000Z",
+        "dateString": "Tue Sep 01 2026",
+        "path": "./src/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html",
+        "url": "/posts/2026-09-01-a-palette-is-not-a-list-of-colors/",
+        "excerpt": "The moment a color palette enters a design system, it stops being a collection of colors that look good together. It becomes a scale, and a scale needs a rule.",
+        "coverImage": null,
+        "coverAlt": "A Palette Is Not a List of Colors",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "design-systems",
+            "label": "design-systems",
+            "url": "./tags/design-systems.html"
+          },
+          {
+            "key": "design-engineering",
+            "label": "design-engineering",
+            "url": "./tags/design-engineering.html"
+          },
+          {
+            "key": "accessibility",
+            "label": "accessibility",
+            "url": "./tags/accessibility.html"
+          },
+          {
+            "key": "color-theory",
+            "label": "color-theory",
+            "url": "./tags/color-theory.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "color-theory",
+    "slug": "color-theory",
+    "url": "./tags/color-theory.html",
+    "count": 1
+  },
+  {
+    "key": "frontend-architecture",
+    "label": "frontend-architecture",
+    "posts": [
+      {
+        "name": "2026-09-01-a-palette-is-not-a-list-of-colors",
+        "title": "A Palette Is Not a List of Colors",
+        "date": "2026-09-01T00:00:00.000Z",
+        "dateString": "Tue Sep 01 2026",
+        "path": "./src/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html",
+        "url": "/posts/2026-09-01-a-palette-is-not-a-list-of-colors/",
+        "excerpt": "The moment a color palette enters a design system, it stops being a collection of colors that look good together. It becomes a scale, and a scale needs a rule.",
+        "coverImage": null,
+        "coverAlt": "A Palette Is Not a List of Colors",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "design-systems",
+            "label": "design-systems",
+            "url": "./tags/design-systems.html"
+          },
+          {
+            "key": "design-engineering",
+            "label": "design-engineering",
+            "url": "./tags/design-engineering.html"
+          },
+          {
+            "key": "accessibility",
+            "label": "accessibility",
+            "url": "./tags/accessibility.html"
+          },
+          {
+            "key": "color-theory",
+            "label": "color-theory",
+            "url": "./tags/color-theory.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      },
+      {
+        "name": "2026-09-06-classless-css-attributes-as-a-component-api",
+        "title": "Classless CSS: Attributes as a Component API",
+        "date": "2026-09-06T00:00:00.000Z",
+        "dateString": "Sun Sep 06 2026",
+        "path": "./src/posts/2026-09-06-classless-css-attributes-as-a-component-api.html",
+        "url": "/posts/2026-09-06-classless-css-attributes-as-a-component-api/",
+        "excerpt": "When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute.",
+        "coverImage": null,
+        "coverAlt": "Classless CSS: Attributes as a Component API",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "html",
+            "label": "html",
+            "url": "./tags/html.html"
+          },
+          {
+            "key": "javascript",
+            "label": "javascript",
+            "url": "./tags/javascript.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          },
+          {
+            "key": "component-design",
+            "label": "component-design",
+            "url": "./tags/component-design.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "frontend-architecture",
+    "slug": "frontend-architecture",
+    "url": "./tags/frontend-architecture.html",
+    "count": 2
+  },
+  {
+    "key": "component-design",
+    "label": "component-design",
+    "posts": [
+      {
+        "name": "2026-09-06-classless-css-attributes-as-a-component-api",
+        "title": "Classless CSS: Attributes as a Component API",
+        "date": "2026-09-06T00:00:00.000Z",
+        "dateString": "Sun Sep 06 2026",
+        "path": "./src/posts/2026-09-06-classless-css-attributes-as-a-component-api.html",
+        "url": "/posts/2026-09-06-classless-css-attributes-as-a-component-api/",
+        "excerpt": "When I talk about classless CSS, I am not talking about a stylesheet that blindly targets every HTML element, and I am not proposing a religious ban on the class attribute.",
+        "coverImage": null,
+        "coverAlt": "Classless CSS: Attributes as a Component API",
+        "tags": [
+          {
+            "key": "css",
+            "label": "css",
+            "url": "./tags/css.html"
+          },
+          {
+            "key": "html",
+            "label": "html",
+            "url": "./tags/html.html"
+          },
+          {
+            "key": "javascript",
+            "label": "javascript",
+            "url": "./tags/javascript.html"
+          },
+          {
+            "key": "web-standards",
+            "label": "web-standards",
+            "url": "./tags/web-standards.html"
+          },
+          {
+            "key": "frontend-architecture",
+            "label": "frontend-architecture",
+            "url": "./tags/frontend-architecture.html"
+          },
+          {
+            "key": "component-design",
+            "label": "component-design",
+            "url": "./tags/component-design.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "component-design",
+    "slug": "component-design",
+    "url": "./tags/component-design.html",
+    "count": 1
+  },
+  {
+    "key": "mcp",
+    "label": "mcp",
+    "posts": [
+      {
+        "name": "2026-09-10-pix-galaxy-mcp",
+        "title": "Deterministic LLM Code with pix-galaxy-mcp",
+        "date": "2026-09-10T00:00:00.000Z",
+        "dateString": "Thu Sep 10 2026",
+        "path": "./src/posts/2026-09-10-pix-galaxy-mcp.html",
+        "url": "/posts/2026-09-10-pix-galaxy-mcp/",
+        "excerpt": "A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.",
+        "coverImage": null,
+        "coverAlt": "Deterministic LLM Code with pix-galaxy-mcp",
+        "tags": [
+          {
+            "key": "ai",
+            "label": "ai",
+            "url": "./tags/ai.html"
+          },
+          {
+            "key": "mcp",
+            "label": "mcp",
+            "url": "./tags/mcp.html"
+          },
+          {
+            "key": "llm",
+            "label": "llm",
+            "url": "./tags/llm.html"
+          },
+          {
+            "key": "developer-experience",
+            "label": "developer-experience",
+            "url": "./tags/developer-experience.html"
+          },
+          {
+            "key": "software-engineering",
+            "label": "software-engineering",
+            "url": "./tags/software-engineering.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "mcp",
+    "slug": "mcp",
+    "url": "./tags/mcp.html",
+    "count": 1
+  },
+  {
+    "key": "developer-experience",
+    "label": "developer-experience",
+    "posts": [
+      {
+        "name": "2026-09-10-pix-galaxy-mcp",
+        "title": "Deterministic LLM Code with pix-galaxy-mcp",
+        "date": "2026-09-10T00:00:00.000Z",
+        "dateString": "Thu Sep 10 2026",
+        "path": "./src/posts/2026-09-10-pix-galaxy-mcp.html",
+        "url": "/posts/2026-09-10-pix-galaxy-mcp/",
+        "excerpt": "A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.",
+        "coverImage": null,
+        "coverAlt": "Deterministic LLM Code with pix-galaxy-mcp",
+        "tags": [
+          {
+            "key": "ai",
+            "label": "ai",
+            "url": "./tags/ai.html"
+          },
+          {
+            "key": "mcp",
+            "label": "mcp",
+            "url": "./tags/mcp.html"
+          },
+          {
+            "key": "llm",
+            "label": "llm",
+            "url": "./tags/llm.html"
+          },
+          {
+            "key": "developer-experience",
+            "label": "developer-experience",
+            "url": "./tags/developer-experience.html"
+          },
+          {
+            "key": "software-engineering",
+            "label": "software-engineering",
+            "url": "./tags/software-engineering.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "developer-experience",
+    "slug": "developer-experience",
+    "url": "./tags/developer-experience.html",
+    "count": 1
+  },
+  {
+    "key": "software-engineering",
+    "label": "software-engineering",
+    "posts": [
+      {
+        "name": "2026-09-10-pix-galaxy-mcp",
+        "title": "Deterministic LLM Code with pix-galaxy-mcp",
+        "date": "2026-09-10T00:00:00.000Z",
+        "dateString": "Thu Sep 10 2026",
+        "path": "./src/posts/2026-09-10-pix-galaxy-mcp.html",
+        "url": "/posts/2026-09-10-pix-galaxy-mcp/",
+        "excerpt": "A coding agent may know your framework, write a correct function, and suggest a plausible architecture. That does not mean it will produce the right code for your project.",
+        "coverImage": null,
+        "coverAlt": "Deterministic LLM Code with pix-galaxy-mcp",
+        "tags": [
+          {
+            "key": "ai",
+            "label": "ai",
+            "url": "./tags/ai.html"
+          },
+          {
+            "key": "mcp",
+            "label": "mcp",
+            "url": "./tags/mcp.html"
+          },
+          {
+            "key": "llm",
+            "label": "llm",
+            "url": "./tags/llm.html"
+          },
+          {
+            "key": "developer-experience",
+            "label": "developer-experience",
+            "url": "./tags/developer-experience.html"
+          },
+          {
+            "key": "software-engineering",
+            "label": "software-engineering",
+            "url": "./tags/software-engineering.html"
+          }
+        ],
+        "pinned": false,
+        "author": {
+          "name": "Emiliano \"pixu1980\" Pisu",
+          "url": "https://pixu.dev"
+        }
+      }
+    ],
+    "name": "software-engineering",
+    "slug": "software-engineering",
+    "url": "./tags/software-engineering.html",
     "count": 1
   }
 ]

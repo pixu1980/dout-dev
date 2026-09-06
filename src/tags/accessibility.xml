@@ -6,7 +6,14 @@
     <description>RSS feed for posts tagged with accessibility</description>
     <atom:link href="https://dout.dev/tags/accessibility.xml" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <lastBuildDate>Sat, 25 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Sep 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>A Palette Is Not a List of Colors</title>
+      <link>https://dout.dev/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html</link>
+      <guid isPermaLink="true">https://dout.dev/posts/2026-09-01-a-palette-is-not-a-list-of-colors.html</guid>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+      <description>The moment a color palette enters a design system, it stops being a collection of colors that look good together. It becomes a scale, and a scale needs a rule.</description>
+    </item>
     <item>
       <title>Accessibility by Design (Not by Audit, Not by Checklist, by Design)</title>
       <link>https://dout.dev/posts/2026-07-25-accessibility-by-design.html</link>
